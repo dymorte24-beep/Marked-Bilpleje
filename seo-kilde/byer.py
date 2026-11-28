@@ -37,13 +37,15 @@ FAQ_GRATIS = ("Koster det noget at bruge FindBilplejere.dk?",
 BYER = {
     "odense": {
         "navn": "Odense",
-        "titel": "Bilpleje i Odense – lokale bilplejere til vask, polering og coating",
-        "beskrivelse": "Find bilpleje i Odense: lokale bilplejere til håndvask, indvendig rens, polering og keramisk coating. Se profiler og kontakt dem direkte. Gratis og uden mellemled.",
+        "titel": "Bilpleje i Odense – rengøring af bil, polering og coating",
+        "beskrivelse": "Find bilpleje i Odense: lokale bilplejere til rengøring af bil indvendigt og udvendigt, polering og keramisk coating. Se profiler og kontakt dem direkte. Gratis og uden mellemled.",
         "h1": "Bilpleje i Odense",
         "intro": "Her finder du bilplejere i Odense og omegn, fra Bolbro og Tarup til Hjallese og Odense SØ. Se hvad de tilbyder, og kontakt dem direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
             ("Hvad kan en bilplejer i Odense hjælpe med?", YDELSER + """
       <p>Bor du i Odense, er vinteren hård ved bilen. Vejsalt sætter sig på lak, fælge og undervogn, så det kan betale sig at få bilen vasket grundigt og beskyttet, før det for alvor bliver koldt. <a href="/guide/vask-bilen-om-vinteren/">Læs vores guide til vinter-vask</a>.</p>"""),
+            ("Rengøring af bil i Odense", """      <p>Mange søger ikke på "bilpleje", men på <strong>rengøring af bil</strong>. Det er det samme: bilplejerne i Odense klarer både indvendig rengøring af bilen (støvsugning, sæderens, pletter og lugt) og udvendig rengøring med skånsom håndvask, fælgrens og tørring.</p>
+      <p>Skal bilen bare være ren indeni, så sig det, når du kontakter bilplejeren. En indvendig rengøring er en mindre opgave end en fuld behandling med polering. Har bilen pletter, dyrehår eller lugt, så nævn det også, så bilplejeren kan tage det rigtige udstyr med. <a href="/guide/rengoering-af-bil/">Læs vores guide til rengøring af bil</a>.</p>"""),
             ("Polering og keramisk coating i Odense", """      <p>Polering og keramisk coating er nogle af de mest efterspurgte ydelser hos bilplejerne i Odense. De to ting hører ofte sammen: først poleres lakken, så fine ridser, swirls og mat lak forsvinder, og bagefter lægges coatingen på som et hårdt, blankt lag, der låser resultatet fast.</p>
       <p>En <strong>polering</strong> giver lakken dybde og glans igen og er et godt valg, hvis bilen er et par år gammel og har fået vaskehals-ridser. En <strong>keramisk coating</strong> beskytter lakken mod vejsalt, fugleklatter og sol i lang tid, og vand og snavs preller af, så bilen er meget lettere at holde ren. Et lettere alternativ er <strong>lakforsegling eller voks</strong>, der beskytter i nogle måneder.</p>
       <p>Spørg bilplejeren, hvor mange trin lakken skal poleres i, hvor længe coatingen holder, og om der følger en garanti med. Så kan du sammenligne tilbuddene på lige fod. <a href="/guide/polering-eller-coating/">Læs mere om polering eller coating</a>.</p>"""),
@@ -72,6 +74,7 @@ BYER = {
             ("Hvad koster bilpleje i Odense?", "Prisen afhænger af bilens størrelse, stand og hvad du vil have lavet. En udvendig håndvask koster typisk langt mindre end en polering eller en keramisk coating. Kontakt et par bilplejere direkte og beskriv din bil, så får du den mest præcise pris."),
             ("Hvad er forskellen på en vask, en polering og en coating?", "En vask fjerner snavs. En polering fjerner fine ridser og mat lak, så lakken skinner igen. En coating er et beskyttende lag oven på lakken, der gør bilen lettere at holde ren og beskytter mod vejsalt og vejr i måneder eller år."),
             ("Hvor holder keramisk coating i Odense?", "En keramisk coating holder typisk fra et til flere år, afhængigt af produktet, og hvordan bilen bliver vasket bagefter. Spørg bilplejeren, hvor længe deres coating holder, og hvordan du bedst vedligeholder den. Mange anbefaler en blid håndvask uden vaskehal."),
+            ("Kan jeg få min bil rengjort indvendigt i Odense?", "Ja. Bilplejerne i Odense tilbyder indvendig rengøring af bil, fx støvsugning, rens af sæder og tæpper og fjernelse af lugt. Se ydelserne på den enkelte bilplejers profil, og kontakt dem direkte."),
             ("Hvordan finder jeg billig bilpleje i Odense?", "Vælg kun de ydelser bilen har brug for, tøm bilen inden, og spørg efter en fast pakke. Kontakt gerne et par bilplejere direkte og beskriv bilen ens, så kan du sammenligne priserne. Det koster ikke noget at søge på FindBilplejere.dk."),
             ("Hvor ofte bør jeg få min bil plejet?", "De fleste har godt af en grundig rengøring et par gange om året, især før og efter vinteren, hvor vejsalt slider på lak og undervogn. Kører du meget, eller holder bilen udendørs, kan det betale sig oftere."),
             ("Kan en bilplejer komme ud til mig i Odense?", "Ja, nogle bilplejere tilbyder mobil bilpleje og kommer hjem til dig eller på arbejdspladsen. De er markeret med \"Kommer ud til dig\" i listen. Se på den enkelte bilplejers profil, hvilket område de dækker."),
