@@ -54,7 +54,7 @@ NAV = """<nav>
 """
 
 FOOTER = """<footer>
-  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · findbilplejere.dk
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
 </footer>
 """
 
@@ -105,7 +105,7 @@ def faq_html(faq):
     return schema, f'<div class="faq-list">\n{items}\n    </div>'
 
 
-def head(titel, beskrivelse, url, og_type="website", ekstra=""):
+def head(titel, beskrivelse, url, og_type="website", ekstra="", og_billede="/og-image.png"):
     return (
         HEAD_START
         + f"<title>{esc(titel)}</title>\n"
@@ -114,7 +114,7 @@ def head(titel, beskrivelse, url, og_type="website", ekstra=""):
         + f'<meta property="og:title" content="{esc(titel.split(" | ")[0])}">\n'
         + f'<meta property="og:description" content="{esc(beskrivelse)}">\n'
         + f'<meta property="og:url" content="{DOMÆNE}{url}">\n'
-        + f'<meta property="og:image" content="{DOMÆNE}/og-image.png">\n'
+        + f'<meta property="og:image" content="{DOMÆNE}{og_billede}">\n'
         + f'<meta property="og:type" content="{og_type}">\n'
         + HEAD_FÆLLES
         + ekstra
@@ -320,10 +320,254 @@ def byg_guide(g):
     skriv(f"guide/{g['slug']}/index.html", side)
 
 
+LEASING_SCRIPT = """<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/nyhedsbrev.js"></script>
+<script src="/js/geo.js"></script>
+<script>
+// Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
+document.querySelectorAll('.ls-soeg').forEach(function(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var felt = form.querySelector('input');
+    var t = felt.value.trim();
+    if (!t) { felt.focus(); return; }
+    await loadGeoData();
+    var hit = geoResolve(t);
+    var key = geoKeyFor(hit ? hit.navn : t);
+    if (!key) return;
+    try { gtag('event', 'leasing_soeg', { by: key }); } catch (x) {}
+    location.href = '/bilpleje/' + key + '/';
+  });
+});
+// Tjeklisten: sæt flueben og se hvor langt man er.
+(function(){
+  var bokse = document.querySelectorAll('.ls-tjek-item input');
+  var tal = document.getElementById('lsTjekTal');
+  var bar = document.getElementById('lsTjekBar');
+  function opdater(){
+    var n = 0; bokse.forEach(function(b){ if (b.checked) n++; });
+    tal.textContent = n + ' af ' + bokse.length + ' tjekket';
+    bar.style.width = (100 * n / bokse.length) + '%';
+  }
+  bokse.forEach(function(b){ b.addEventListener('change', opdater); });
+  opdater();
+})();
+// "Find bilplejer"-knapper i løsningskortene: hop op til søgefeltet.
+document.querySelectorAll('[data-til-soeg]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var f = document.getElementById('lsBy');
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function(){ f.focus({ preventScroll: true }); }, 400);
+  });
+});
+</script>
+"""
+
+
+def _soegeboks(id_):
+    return (f'<form class="ls-soeg" id="{id_}Form">\n'
+            f'        <input type="text" id="{id_}" placeholder="By eller postnr., fx Odense" autocomplete="address-level2" aria-label="By eller postnummer">\n'
+            '        <button type="submit" class="btn-primary">Find bilplejer</button>\n'
+            '      </form>\n')
+
+
+def byg_leasing():
+    """Landingsside til folk, der skal aflevere en leasing-, abonnements- eller lejebil.
+    Lavet så udlejere kan linke til den fra afleveringsmail/FAQ: findbilplejere.dk/leasing"""
+    import leasing as L
+    url = "/leasing/"
+    titel = "Aflevering af leasingbil: tjekliste og klargøring | FindBilplejere.dk"
+    beskrivelse = ("Skal leasingbilen, abonnementsbilen eller lejebilen afleveres? Tjek bilen med vores tjekliste, "
+                   "vælg den rette klargøring og find en bilplejer nær dig på Fyn og i resten af Danmark.")
+    krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Aflevering af bil", url)])
+    faq_schema, faq = faq_html(L.FAQ)
+    howto = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Sådan gør du leasingbilen klar til aflevering",
+        "inLanguage": "da",
+        "image": DOMÆNE + "/img/leasing/hero.jpg",
+        "step": [{"@type": "HowToStep", "position": i + 1, "name": navn, "text": tekst, "url": DOMÆNE + url + "#trin"}
+                 for i, (_, navn, _, tekst) in enumerate(L.TRIN)],
+    }
+
+    trin = "\n".join(
+        f'      <li class="ls-trin">\n'
+        f'        <div class="ls-trin-ikon">{ik}<span>{i + 1}</span></div>\n'
+        f'        <p class="ls-trin-naar">{esc(naar)}</p>\n'
+        f'        <h3>{esc(navn)}</h3>\n'
+        f'        <p>{esc(tekst)}</p>\n'
+        f'      </li>'
+        for i, (ik, navn, naar, tekst) in enumerate(L.TRIN))
+
+    kort = []
+    for l in L.LØSNINGER:
+        punkter = "\n".join(f'            <li>{L.IKON_TJEK}{esc(p)}</li>' for p in l["punkter"])
+        kort.append(
+            f'      <article class="ls-loesning{" ls-fremhaevet" if l["fremhævet"] else ""}">\n'
+            + ('        <span class="ls-maerke">Anbefalet</span>\n' if l["fremhævet"] else "")
+            + f'        <div class="ls-loesning-billede" style="background-image:url(\'{l["billede"]}\')"></div>\n'
+            f'        <div class="ls-loesning-krop">\n'
+            f'          <div class="ls-loesning-top"><h3>{esc(l["navn"])}</h3></div>\n'
+            f'          <p class="ls-passer"><strong>Passer til dig, hvis:</strong> {esc(l["passer"])}</p>\n'
+            f'          <ul>\n{punkter}\n          </ul>\n'
+            f'          <a href="#lsBy" class="ls-knap" data-til-soeg>Find bilplejer</a>\n'
+            f'        </div>\n'
+            f'      </article>')
+    løsninger = "\n".join(kort)
+
+    def løsning_klasse(t):
+        return "ls-tag-vaerksted" if t in ("Værksted", "Dækforhandler") else ("ls-tag-selv" if t == "Find frem" else "ls-tag-bilpleje")
+
+    zoner = []
+    for zone, punkter in L.TJEKLISTE:
+        rækker = "\n".join(
+            f'          <label class="ls-tjek-item"><input type="checkbox"><span class="ls-boks">{L.IKON_TJEK}</span>'
+            f'<span class="ls-tjek-tekst">{esc(p)}</span><span class="ls-tag {løsning_klasse(t)}">{esc(t)}</span></label>'
+            for p, t in punkter)
+        zoner.append(f'      <div class="ls-zone">\n        <h3>{esc(zone)}</h3>\n        <div class="ls-zone-liste">\n{rækker}\n        </div>\n      </div>')
+    tjekliste = "\n".join(zoner)
+
+    kan = "\n".join(f'          <li>{L.IKON_TJEK}{esc(x)}</li>' for x in L.KAN_KLARES)
+    vaerk = "\n".join(f'          <li>{L.IKON_SKRUE}{esc(x)}</li>' for x in L.VÆRKSTED)
+
+    side = (
+        head(titel, beskrivelse, url, ekstra=jsonld(faq_schema) + jsonld(howto) + jsonld(krumme_schema), og_billede="/img/leasing/hero.jpg")
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        # 1. Top med billede og søgning
+        + '<header class="ls-hero">\n  <div class="wrap">\n    ' + krumme.replace('class="breadcrumb"', 'class="breadcrumb ls-krumme"') + "\n"
+        + '    <p class="ls-eyebrow">Leasing · bilabonnement · langtidsleje</p>\n'
+        + "    <h1>Skal leasingbilen afleveres?<br><span>Få den klargjort først.</span></h1>\n"
+        + '    <p class="ls-hero-tekst">Bilen bliver gennemgået for skader og slid, når den afleveres. Følg 4 enkle trin, '
+          'tjek bilen selv, og find en bilplejer nær dig.</p>\n'
+        + "    " + _soegeboks("lsBy")
+        + '    <p class="ls-hero-small">Gratis for dig. Du kontakter bilplejeren direkte.</p>\n'
+        + "  </div>\n</header>\n\n"
+        # 2. Trin
+        + '<section class="ls-sektion" id="trin">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Sådan gør du</p>\n    <h2 class="ls-h2">4 trin til en nem aflevering</h2>\n'
+        + '    <ol class="ls-trin-liste">\n' + trin + "\n    </ol>\n  </div>\n</section>\n\n"
+        # 3. Løsninger
+        + '<section class="ls-sektion ls-lys">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Vælg din løsning</p>\n    <h2 class="ls-h2">Hvor meget skal bilen have?</h2>\n'
+        + '    <p class="ls-under">Tre typiske løsninger. Hvad den enkelte bilplejer tilbyder, aftaler du direkte med dem.</p>\n'
+        + '    <div class="ls-loesninger">\n' + løsninger + "\n    </div>\n  </div>\n</section>\n\n"
+        # 4. Tjekliste
+        + '<section class="ls-sektion">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Tjek bilen selv</p>\n    <h2 class="ls-h2">Gå bilen igennem i dagslys</h2>\n'
+        + '    <p class="ls-under">Sæt flueben ud for det, du har tjekket. Mærket viser, hvem der typisk kan løse det.</p>\n'
+        + '    <div class="ls-fremskridt"><div class="ls-fremskridt-bar"><span id="lsTjekBar"></span></div><span id="lsTjekTal"></span></div>\n'
+        + '    <div class="ls-zoner">\n' + tjekliste + "\n    </div>\n"
+        + '    <p class="ls-forklaring"><span class="ls-tag ls-tag-bilpleje">Bilplejer</span> kan klares af en bilplejer '
+          '<span class="ls-tag ls-tag-vaerksted">Værksted</span> kræver værksted eller dækforhandler '
+          '<span class="ls-tag ls-tag-selv">Find frem</span> klarer du selv</p>\n'
+        + "  </div>\n</section>\n\n"
+        # 5. Bilplejer eller værksted
+        + '<section class="ls-sektion ls-lys">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Bilplejer eller værksted?</p>\n    <h2 class="ls-h2">Hvad kan en bilplejer klare?</h2>\n'
+        + '    <div class="ls-to">\n'
+        + '      <div class="ls-to-kort ls-to-ja">\n        <h3>En bilplejer kan klare</h3>\n        <ul>\n' + kan + "\n        </ul>\n      </div>\n"
+        + '      <div class="ls-to-kort ls-to-nej">\n        <h3>Det kræver et værksted</h3>\n        <ul>\n' + vaerk + "\n        </ul>\n      </div>\n"
+        + "    </div>\n"
+        + '    <p class="ls-under" style="margin-top:18px;">Tip: Ridser du kan mærke med neglen, går for dybt til polering. Vil du læse mere, så se '
+          '<a href="/guide/aflevering-af-leasingbil/">guiden til aflevering af leasingbil</a>.</p>\n'
+        + "  </div>\n</section>\n\n"
+        # 6. CTA + FAQ + byer + partner
+        + '<section class="seo-page ls-bund">\n  <div class="wrap">\n'
+        + '    <div class="ls-cta">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
+          '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
+        + _soegeboks("lsBy2") + "    </div>\n\n"
+        + LEASING_MAILBOKS
+        + "    <h2>Klargøring af leasingbil før aflevering</h2>\n    <div class=\"seo-text\">\n" + L.SEO_TEKST + "\n    </div>\n\n"
+        + f"    <h2>Ofte stillede spørgsmål om aflevering af leasingbil</h2>\n    {faq}\n\n"
+        + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + "    <h2>Læs også</h2>\n    " + guide_links(["aflevering-af-leasingbil", "klargoering-foer-salg", "polering-eller-coating"]) + "\n\n"
+        + '    <div class="ls-partner">\n'
+          '      <h2>Udlejer eller sælger du biler?</h2>\n'
+          '      <p>Link gerne til denne side i jeres afleveringsmail eller FAQ, så jeres kunder nemt kan få bilen gjort klar. '
+          'Det er gratis, og I skal ikke gøre andet end at bruge linket <strong>findbilplejere.dk/leasing</strong>.</p>\n'
+          '      <p>Spørgsmål? Skriv til <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>.</p>\n'
+          '    </div>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n" + LEASING_SCRIPT + "\n</body>\n</html>\n"
+    )
+    skriv("leasing/index.html", side)
+
+
+# "Vil du have to-do-listen på mail?" Bruger samme tilmelding som forsiden (js/nyhedsbrev.js),
+# så samtykke-teksten gemmes ordret. Typen 'leasing' = send tjeklisten én gang.
+LEASING_MAILBOKS = """    <div class="ls-mail" id="mail">
+      <div class="ls-mail-tekst">
+        <p class="nb-eyebrow">Gratis på mail</p>
+        <h2>Vil du have to-do-listen på mail?</h2>
+        <p>Få de 4 trin og hele tjeklisten sendt til din mail, så du har den klar, når du går bilen igennem.</p>
+        <ul class="nb-points">
+          <li><strong>Tjekliste</strong> du kan krydse af ved bilen</li>
+          <li><strong>Hvad bilplejeren kan klare</strong>, og hvad der kræver værksted</li>
+          <li>Link til bilplejere nær dig</li>
+        </ul>
+      </div>
+      <form class="nb-form" data-kilde="leasing" data-tak="/leasing/tak/" novalidate>
+        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="nb-lbl" for="nbEmailLeasing">Din mail</label>
+        <input type="email" name="email" id="nbEmailLeasing" placeholder="navn@mail.dk" autocomplete="email" required>
+        <label class="nb-lbl" for="nbPostLeasing">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så vi kan vise bilplejere nær dig)</span></label>
+        <input type="text" name="postnummer" id="nbPostLeasing" placeholder="Fx 5000" inputmode="numeric" maxlength="4" autocomplete="postal-code">
+        <label class="nb-check"><input type="checkbox" name="interesse" value="leasing" checked><span class="nb-consent-text">Ja tak, send mig to-do-listen til aflevering af bilen på mail fra findbilplejere.dk.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="tilbud"><span class="nb-consent-text">Ja tak, giv mig besked på mail fra findbilplejere.dk, når en bilplejer i mit område kører et tilbud.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="saesontips"><span class="nb-consent-text">Ja tak, send mig sæsontips om, hvordan jeg plejer min bil bedst, på mail fra findbilplejere.dk.</span></label>
+        <button type="submit" class="btn-primary">Send mig listen</button>
+        <p class="nb-msg" role="alert"></p>
+        <p class="nb-small" data-vilkaar>To-do-listen sendes én gang. Tilbud og tips højst 2 mails om måneden, og kun hvis du har sat flueben. Afmeld med ét klik i hver mail. Læs vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+      </form>
+    </div>
+
+"""
+
+
+def byg_leasing_tak():
+    """Takkeside efter tilmelding til to-do-listen. noindex."""
+    import leasing as L
+    zoner = "\n".join(
+        f'      <div class="ls-zone">\n        <h3>{esc(z)}</h3>\n        <ul class="ls-tak-liste">\n'
+        + "\n".join(f'          <li><span class="ls-boks"></span>{esc(p)} <em>({esc(t)})</em></li>' for p, t in pk)
+        + "\n        </ul>\n      </div>" for z, pk in L.TJEKLISTE)
+    side = (
+        HEAD_START + "<title>Tak! To-do-listen er på vej | FindBilplejere.dk</title>\n"
+        + '<meta name="robots" content="noindex">\n' + HEAD_FÆLLES
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        + '<section class="seo-page">\n  <div class="wrap">\n'
+        + '    <div class="guide-tak">Tak! Du er skrevet op. To-do-listen er på vej til din mail i løbet af dagen. Kig også i spam/reklamer, hvis den ikke dukker op.</div>\n'
+        + "    <h1>Din to-do-liste til aflevering</h1>\n"
+        + '    <p class="intro">Her er listen allerede nu, så du kan gå i gang. Tag den med ud til bilen, eller print siden.</p>\n'
+        + '    <div class="ls-zoner">\n' + zoner + "\n    </div>\n"
+        + '    <div class="ls-cta" style="margin-top:32px;">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
+          '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
+        + _soegeboks("lsBy") + "    </div>\n"
+        + '    <p class="seo-cta"><a href="/leasing/">Tilbage til siden om aflevering af leasingbil</a> · <a href="#" onclick="window.print();return false;">Print listen</a></p>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n" + LEASING_SCRIPT_TAK + "\n</body>\n</html>\n"
+    )
+    skriv("leasing/tak/index.html", side)
+
+
+LEASING_SCRIPT_TAK = """<script src="/js/geo.js"></script>
+<script>
+document.querySelectorAll('.ls-soeg').forEach(function(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var t = form.querySelector('input').value.trim(); if (!t) return;
+    await loadGeoData(); var hit = geoResolve(t); var key = geoKeyFor(hit ? hit.navn : t);
+    if (key) location.href = '/bilpleje/' + key + '/';
+  });
+});
+</script>
+"""
+
+
 def byg_guide_oversigt():
     url = "/guide/"
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", url)])
-    kort = "\n".join(
+    kort = '      <a class="guide-kort" href="/leasing/"><strong>Aflevering af leasingbil: 4 trin og tjekliste</strong><span>Skal leasing-, abonnements- eller lejebilen afleveres? Følg 4 trin, kryds af på tjeklisten, og find en bilplejer nær dig.</span></a>\n' + "\n".join(
         f'      <a class="guide-kort" href="/guide/{g["slug"]}/"><strong>{esc(g["h1"])}</strong><span>{esc(g["beskrivelse"])}</span></a>'
         for g in GUIDES
     )
@@ -369,7 +613,7 @@ def byg_sitemap():
     """Sitemap med alle sider Google skal finde: forside, guides, faste bysider og
     statiske profiler (listen skrives af byg_profiler.js til profiler.json).
     Dynamiske bysider (bilpleje/by.html) er noindex og kommer ikke med."""
-    urls = [("/", None), ("/tips", None), ("/guide/", OPDATERET)]
+    urls = [("/", None), ("/tips", None), ("/leasing/", OPDATERET), ("/guide/", OPDATERET)]
     urls += [(f"/guide/{g['slug']}/", OPDATERET) for g in GUIDES]
     urls += [(f"/bilpleje/{k}/", OPDATERET) for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
@@ -390,4 +634,6 @@ if __name__ == "__main__":
     for g in GUIDES:
         byg_guide(g)
     byg_guide_oversigt()
+    byg_leasing()
+    byg_leasing_tak()
     byg_sitemap()

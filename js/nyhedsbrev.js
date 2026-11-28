@@ -38,7 +38,7 @@
       return;
     }
     if (typeof gtag === 'function') gtag('event', 'newsletter_signup', { kilde: form.dataset.kilde || location.pathname });
-    location.href = '/vinterguide.html?tak=1';
+    location.href = form.dataset.tak || '/vinterguide.html?tak=1';
   }
 
   document.querySelectorAll('form.nb-form').forEach(f => {

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18378049298');
+  gtag('config', 'G-KTK6266STG');
+</script>
+<script src="/js/kilde.js"></script>
+<title>Tak! To-do-listen er på vej | FindBilplejere.dk</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
+    <div class="nav-links">
+      <a href="/#search">Find en bilplejer</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#shops">For bilplejere</a>
+    </div>
+    <a href="/#search" class="nav-cta">Find bilplejer</a>
+  </div>
+</nav>
+
+<section class="seo-page">
+  <div class="wrap">
+    <div class="guide-tak">Tak! Du er skrevet op. To-do-listen er på vej til din mail i løbet af dagen. Kig også i spam/reklamer, hvis den ikke dukker op.</div>
+    <h1>Din to-do-liste til aflevering</h1>
+    <p class="intro">Her er listen allerede nu, så du kan gå i gang. Tag den med ud til bilen, eller print siden.</p>
+    <div class="ls-zoner">
+      <div class="ls-zone">
+        <h3>Udvendigt</h3>
+        <ul class="ls-tak-liste">
+          <li><span class="ls-boks"></span>Ridser og swirls i lakken <em>(Polering)</em></li>
+          <li><span class="ls-boks"></span>Stenslag på front og motorhjelm <em>(Værksted)</em></li>
+          <li><span class="ls-boks"></span>Buler i døre og skærme <em>(Værksted)</em></li>
+          <li><span class="ls-boks"></span>Snavs, fugleklatter og harpiks <em>(Vask)</em></li>
+        </ul>
+      </div>
+      <div class="ls-zone">
+        <h3>Fælge og dæk</h3>
+        <ul class="ls-tak-liste">
+          <li><span class="ls-boks"></span>Fastbrændt bremsestøv <em>(Fælgrens)</em></li>
+          <li><span class="ls-boks"></span>Kantskader på fælgene <em>(Værksted)</em></li>
+          <li><span class="ls-boks"></span>Slidte eller skadede dæk <em>(Dækforhandler)</em></li>
+        </ul>
+      </div>
+      <div class="ls-zone">
+        <h3>Indvendigt</h3>
+        <ul class="ls-tak-liste">
+          <li><span class="ls-boks"></span>Pletter på sæder og tæpper <em>(Rens)</em></li>
+          <li><span class="ls-boks"></span>Hundehår og sand <em>(Rens)</em></li>
+          <li><span class="ls-boks"></span>Lugt af røg, dyr eller mad <em>(Lugtfjerning)</em></li>
+          <li><span class="ls-boks"></span>Flænger eller huller i sæder <em>(Værksted)</em></li>
+        </ul>
+      </div>
+      <div class="ls-zone">
+        <h3>Udstyr</h3>
+        <ul class="ls-tak-liste">
+          <li><span class="ls-boks"></span>Ekstra nøgle <em>(Find frem)</em></li>
+          <li><span class="ls-boks"></span>Ladekabel og bagagerumsdækken <em>(Find frem)</em></li>
+          <li><span class="ls-boks"></span>Servicebog og papirer <em>(Find frem)</em></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ls-cta" style="margin-top:32px;">
+      <h2>Find en bilplejer, der kan gøre bilen klar</h2>
+      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>
+      <form class="ls-soeg" id="lsByForm">
+        <input type="text" id="lsBy" placeholder="By eller postnr., fx Odense" autocomplete="address-level2" aria-label="By eller postnummer">
+        <button type="submit" class="btn-primary">Find bilplejer</button>
+      </form>
+    </div>
+    <p class="seo-cta"><a href="/leasing/">Tilbage til siden om aflevering af leasingbil</a> · <a href="#" onclick="window.print();return false;">Print listen</a></p>
+  </div>
+</section>
+
+<footer>
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
+</footer>
+
+<script src="/js/geo.js"></script>
+<script>
+document.querySelectorAll('.ls-soeg').forEach(function(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var t = form.querySelector('input').value.trim(); if (!t) return;
+    await loadGeoData(); var hit = geoResolve(t); var key = geoKeyFor(hit ? hit.navn : t);
+    if (key) location.href = '/bilpleje/' + key + '/';
+  });
+});
+</script>
+
+</body>
+</html>
