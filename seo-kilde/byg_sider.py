@@ -320,7 +320,9 @@ def byg_guide(g):
     skriv(f"guide/{g['slug']}/index.html", side)
 
 
-LEASING_SCRIPT = """<script src="/js/geo.js"></script>
+LEASING_SCRIPT = """<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/nyhedsbrev.js"></script>
+<script src="/js/geo.js"></script>
 <script>
 // Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
 document.querySelectorAll('.ls-soeg').forEach(function(form){
@@ -476,6 +478,7 @@ def byg_leasing():
         + '    <div class="ls-cta">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
           '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
         + _soegeboks("lsBy2") + "    </div>\n\n"
+        + LEASING_MAILBOKS
         + "    <h2>Klargøring af leasingbil før aflevering</h2>\n    <div class=\"seo-text\">\n" + L.SEO_TEKST + "\n    </div>\n\n"
         + f"    <h2>Ofte stillede spørgsmål om aflevering af leasingbil</h2>\n    {faq}\n\n"
         + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
@@ -489,6 +492,76 @@ def byg_leasing():
         + "  </div>\n</section>\n\n" + FOOTER + "\n" + LEASING_SCRIPT + "\n</body>\n</html>\n"
     )
     skriv("leasing/index.html", side)
+
+
+# "Vil du have to-do-listen på mail?" Bruger samme tilmelding som forsiden (js/nyhedsbrev.js),
+# så samtykke-teksten gemmes ordret. Typen 'leasing' = send tjeklisten én gang.
+LEASING_MAILBOKS = """    <div class="ls-mail" id="mail">
+      <div class="ls-mail-tekst">
+        <p class="nb-eyebrow">Gratis på mail</p>
+        <h2>Vil du have to-do-listen på mail?</h2>
+        <p>Få de 4 trin og hele tjeklisten sendt til din mail, så du har den klar, når du går bilen igennem.</p>
+        <ul class="nb-points">
+          <li><strong>Tjekliste</strong> du kan krydse af ved bilen</li>
+          <li><strong>Hvad bilplejeren kan klare</strong>, og hvad der kræver værksted</li>
+          <li>Link til bilplejere nær dig</li>
+        </ul>
+      </div>
+      <form class="nb-form" data-kilde="leasing" data-tak="/leasing/tak/" novalidate>
+        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="nb-lbl" for="nbEmailLeasing">Din mail</label>
+        <input type="email" name="email" id="nbEmailLeasing" placeholder="navn@mail.dk" autocomplete="email" required>
+        <label class="nb-lbl" for="nbPostLeasing">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så vi kan vise bilplejere nær dig)</span></label>
+        <input type="text" name="postnummer" id="nbPostLeasing" placeholder="Fx 5000" inputmode="numeric" maxlength="4" autocomplete="postal-code">
+        <label class="nb-check"><input type="checkbox" name="interesse" value="leasing" checked><span class="nb-consent-text">Ja tak, send mig to-do-listen til aflevering af bilen på mail fra findbilplejere.dk.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="tilbud"><span class="nb-consent-text">Ja tak, giv mig besked på mail fra findbilplejere.dk, når en bilplejer i mit område kører et tilbud.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="saesontips"><span class="nb-consent-text">Ja tak, send mig sæsontips om, hvordan jeg plejer min bil bedst, på mail fra findbilplejere.dk.</span></label>
+        <button type="submit" class="btn-primary">Send mig listen</button>
+        <p class="nb-msg" role="alert"></p>
+        <p class="nb-small" data-vilkaar>To-do-listen sendes én gang. Tilbud og tips højst 2 mails om måneden, og kun hvis du har sat flueben. Afmeld med ét klik i hver mail. Læs vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+      </form>
+    </div>
+
+"""
+
+
+def byg_leasing_tak():
+    """Takkeside efter tilmelding til to-do-listen. noindex."""
+    import leasing as L
+    zoner = "\n".join(
+        f'      <div class="ls-zone">\n        <h3>{esc(z)}</h3>\n        <ul class="ls-tak-liste">\n'
+        + "\n".join(f'          <li><span class="ls-boks"></span>{esc(p)} <em>({esc(t)})</em></li>' for p, t in pk)
+        + "\n        </ul>\n      </div>" for z, pk in L.TJEKLISTE)
+    side = (
+        HEAD_START + "<title>Tak! To-do-listen er på vej | FindBilplejere.dk</title>\n"
+        + '<meta name="robots" content="noindex">\n' + HEAD_FÆLLES
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        + '<section class="seo-page">\n  <div class="wrap">\n'
+        + '    <div class="guide-tak">Tak! Du er skrevet op. To-do-listen er på vej til din mail i løbet af dagen. Kig også i spam/reklamer, hvis den ikke dukker op.</div>\n'
+        + "    <h1>Din to-do-liste til aflevering</h1>\n"
+        + '    <p class="intro">Her er listen allerede nu, så du kan gå i gang. Tag den med ud til bilen, eller print siden.</p>\n'
+        + '    <div class="ls-zoner">\n' + zoner + "\n    </div>\n"
+        + '    <div class="ls-cta" style="margin-top:32px;">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
+          '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
+        + _soegeboks("lsBy") + "    </div>\n"
+        + '    <p class="seo-cta"><a href="/leasing/">Tilbage til siden om aflevering af leasingbil</a> · <a href="#" onclick="window.print();return false;">Print listen</a></p>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n" + LEASING_SCRIPT_TAK + "\n</body>\n</html>\n"
+    )
+    skriv("leasing/tak/index.html", side)
+
+
+LEASING_SCRIPT_TAK = """<script src="/js/geo.js"></script>
+<script>
+document.querySelectorAll('.ls-soeg').forEach(function(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var t = form.querySelector('input').value.trim(); if (!t) return;
+    await loadGeoData(); var hit = geoResolve(t); var key = geoKeyFor(hit ? hit.navn : t);
+    if (key) location.href = '/bilpleje/' + key + '/';
+  });
+});
+</script>
+"""
 
 
 def byg_guide_oversigt():
@@ -562,4 +635,5 @@ if __name__ == "__main__":
         byg_guide(g)
     byg_guide_oversigt()
     byg_leasing()
+    byg_leasing_tak()
     byg_sitemap()

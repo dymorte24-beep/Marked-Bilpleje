@@ -357,6 +357,32 @@
       </form>
     </div>
 
+    <div class="ls-mail" id="mail">
+      <div class="ls-mail-tekst">
+        <p class="nb-eyebrow">Gratis på mail</p>
+        <h2>Vil du have to-do-listen på mail?</h2>
+        <p>Få de 4 trin og hele tjeklisten sendt til din mail, så du har den klar, når du går bilen igennem.</p>
+        <ul class="nb-points">
+          <li><strong>Tjekliste</strong> du kan krydse af ved bilen</li>
+          <li><strong>Hvad bilplejeren kan klare</strong>, og hvad der kræver værksted</li>
+          <li>Link til bilplejere nær dig</li>
+        </ul>
+      </div>
+      <form class="nb-form" data-kilde="leasing" data-tak="/leasing/tak/" novalidate>
+        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label class="nb-lbl" for="nbEmailLeasing">Din mail</label>
+        <input type="email" name="email" id="nbEmailLeasing" placeholder="navn@mail.dk" autocomplete="email" required>
+        <label class="nb-lbl" for="nbPostLeasing">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så vi kan vise bilplejere nær dig)</span></label>
+        <input type="text" name="postnummer" id="nbPostLeasing" placeholder="Fx 5000" inputmode="numeric" maxlength="4" autocomplete="postal-code">
+        <label class="nb-check"><input type="checkbox" name="interesse" value="leasing" checked><span class="nb-consent-text">Ja tak, send mig to-do-listen til aflevering af bilen på mail fra findbilplejere.dk.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="tilbud"><span class="nb-consent-text">Ja tak, giv mig besked på mail fra findbilplejere.dk, når en bilplejer i mit område kører et tilbud.</span></label>
+        <label class="nb-check"><input type="checkbox" name="interesse" value="saesontips"><span class="nb-consent-text">Ja tak, send mig sæsontips om, hvordan jeg plejer min bil bedst, på mail fra findbilplejere.dk.</span></label>
+        <button type="submit" class="btn-primary">Send mig listen</button>
+        <p class="nb-msg" role="alert"></p>
+        <p class="nb-small" data-vilkaar>To-do-listen sendes én gang. Tilbud og tips højst 2 mails om måneden, og kun hvis du har sat flueben. Afmeld med ét klik i hver mail. Læs vores <a href="/privatlivspolitik.html">privatlivspolitik</a>.</p>
+      </form>
+    </div>
+
     <h2>Klargøring af leasingbil før aflevering</h2>
     <div class="seo-text">
       <p>En <strong>klargøring af leasingbilen</strong> før aflevering handler om at give bilen den bedst mulige gennemgang. Når bilen er vasket, poleret og renset indvendigt, kan taksatoren se den, som den virkelig er, og mange små brugsspor er væk.</p>
@@ -425,6 +451,8 @@
   <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/js/nyhedsbrev.js"></script>
 <script src="/js/geo.js"></script>
 <script>
 // Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
