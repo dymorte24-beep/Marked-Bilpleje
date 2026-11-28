@@ -324,6 +324,23 @@ LEASING_SCRIPT = """<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase
 <script src="/js/nyhedsbrev.js"></script>
 <script src="/js/geo.js"></script>
 <script>
+// Tæl besøg og søgninger på leasing-siden, så de kan ses i admin -> Statistik -> Leasing-siden.
+// Gemmes i soegninger med ydelse 'leasing-besoeg' (by = hvor de kom fra) og 'leasing-soeg' (by = søgt by).
+function lsLog(by, ydelse){
+  try {
+    fetch('https://xeosltdpvkcaudiijtge.supabase.co/rest/v1/soegninger', {
+      method: 'POST', keepalive: true,
+      headers: { apikey: 'sb_publishable_iG0iWu8szH_7-uwErdxN9g_pE9YGFWd', Authorization: 'Bearer sb_publishable_iG0iWu8szH_7-uwErdxN9g_pE9YGFWd', 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify({ by: by, ydelse: ydelse })
+    }).catch(function(){});
+  } catch (e) {}
+}
+try {
+  if (!sessionStorage.getItem('fb_leasing_besoeg')) {
+    sessionStorage.setItem('fb_leasing_besoeg', '1');
+    lsLog(window.fbKilde ? window.fbKilde() : 'Ukendt', 'leasing-besoeg');
+  }
+} catch (e) {}
 // Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
 document.querySelectorAll('.ls-soeg').forEach(function(form){
   form.addEventListener('submit', async function(e){
@@ -336,6 +353,7 @@ document.querySelectorAll('.ls-soeg').forEach(function(form){
     var key = geoKeyFor(hit ? hit.navn : t);
     if (!key) return;
     try { gtag('event', 'leasing_soeg', { by: key }); } catch (x) {}
+    lsLog(key, 'leasing-soeg');
     location.href = '/bilpleje/' + key + '/';
   });
 });
