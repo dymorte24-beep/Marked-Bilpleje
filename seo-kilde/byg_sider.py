@@ -320,83 +320,153 @@ def byg_guide(g):
     skriv(f"guide/{g['slug']}/index.html", side)
 
 
-LEASING_FAQ = [
-    ("Gælder tjeklisten også for bilabonnement og lejebiler?",
-     "Ja. Leasing, bilabonnement og langtidsleje fungerer på samme måde ved afleveringen: bilen bliver gennemgået for skader og slid. Tjek din egen aftale for, hvad der regnes som normalt slid."),
-    ("Kan en bilplejer fjerne ridser før afleveringen?",
-     "Fine ridser i lakkens overflade kan ofte poleres væk. Ridser, du kan mærke med neglen, og buler kræver typisk et værksted."),
-    ("Skal bilen være rengjort, når den afleveres?",
-     "Det er en god idé. En beskidt bil kan skjule skader, og mange udlejere forventer, at bilen afleveres ren. En ren bil giver også en mere retvisende gennemgang."),
-    ("Hvordan finder jeg en bilplejer?",
-     "Skriv din by eller dit postnummer i feltet øverst på siden. Så ser du bilplejere i nærheden og kan kontakte dem direkte."),
-]
-
 LEASING_SCRIPT = """<script src="/js/geo.js"></script>
 <script>
 // Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
-document.getElementById('lsForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-  var t = document.getElementById('lsBy').value.trim();
-  if (!t) { document.getElementById('lsBy').focus(); return; }
-  await loadGeoData();
-  var hit = geoResolve(t);
-  var key = geoKeyFor(hit ? hit.navn : t);
-  if (!key) return;
-  try { gtag('event', 'leasing_soeg', { by: key }); } catch (x) {}
-  location.href = '/bilpleje/' + key + '/';
+document.querySelectorAll('.ls-soeg').forEach(function(form){
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var felt = form.querySelector('input');
+    var t = felt.value.trim();
+    if (!t) { felt.focus(); return; }
+    await loadGeoData();
+    var hit = geoResolve(t);
+    var key = geoKeyFor(hit ? hit.navn : t);
+    if (!key) return;
+    try { gtag('event', 'leasing_soeg', { by: key }); } catch (x) {}
+    location.href = '/bilpleje/' + key + '/';
+  });
+});
+// Tjeklisten: sæt flueben og se hvor langt man er.
+(function(){
+  var bokse = document.querySelectorAll('.ls-tjek-item input');
+  var tal = document.getElementById('lsTjekTal');
+  var bar = document.getElementById('lsTjekBar');
+  function opdater(){
+    var n = 0; bokse.forEach(function(b){ if (b.checked) n++; });
+    tal.textContent = n + ' af ' + bokse.length + ' tjekket';
+    bar.style.width = (100 * n / bokse.length) + '%';
+  }
+  bokse.forEach(function(b){ b.addEventListener('change', opdater); });
+  opdater();
+})();
+// "Find bilplejer"-knapper i løsningskortene: hop op til søgefeltet.
+document.querySelectorAll('[data-til-soeg]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    var f = document.getElementById('lsBy');
+    f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(function(){ f.focus({ preventScroll: true }); }, 400);
+  });
 });
 </script>
 """
 
 
+def _soegeboks(id_):
+    return (f'<form class="ls-soeg" id="{id_}Form">\n'
+            f'        <input type="text" id="{id_}" placeholder="By eller postnr., fx Odense" autocomplete="address-level2" aria-label="By eller postnummer">\n'
+            '        <button type="submit" class="btn-primary">Find bilplejer</button>\n'
+            '      </form>\n')
+
+
 def byg_leasing():
     """Landingsside til folk, der skal aflevere en leasing-, abonnements- eller lejebil.
     Lavet så udlejere kan linke til den fra afleveringsmail/FAQ: findbilplejere.dk/leasing"""
+    import leasing as L
     url = "/leasing/"
     titel = "Aflevering af leasingbil, abonnementsbil eller lejebil: tjekliste | FindBilplejere.dk"
-    beskrivelse = ("Skal du aflevere en leasingbil, abonnementsbil eller lejebil? Se en kort tjekliste til "
-                   "klargøring og find en bilplejer nær dig, der kan gøre bilen klar.")
+    beskrivelse = ("Skal du aflevere en leasingbil, abonnementsbil eller lejebil? Følg 4 enkle trin, tjek bilen selv "
+                   "og find en bilplejer nær dig, der kan gøre bilen klar.")
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Aflevering af bil", url)])
-    faq_schema, faq = faq_html(LEASING_FAQ)
+    faq_schema, faq = faq_html(L.FAQ)
+
+    trin = "\n".join(
+        f'      <li class="ls-trin">\n'
+        f'        <div class="ls-trin-ikon">{ik}<span>{i + 1}</span></div>\n'
+        f'        <p class="ls-trin-naar">{esc(naar)}</p>\n'
+        f'        <h3>{esc(navn)}</h3>\n'
+        f'        <p>{esc(tekst)}</p>\n'
+        f'      </li>'
+        for i, (ik, navn, naar, tekst) in enumerate(L.TRIN))
+
+    kort = []
+    for l in L.LØSNINGER:
+        punkter = "\n".join(f'            <li>{L.IKON_TJEK}{esc(p)}</li>' for p in l["punkter"])
+        kort.append(
+            f'      <article class="ls-loesning{" ls-fremhaevet" if l["fremhævet"] else ""}">\n'
+            + ('        <span class="ls-maerke">Anbefalet</span>\n' if l["fremhævet"] else "")
+            + f'        <div class="ls-loesning-billede" style="background-image:url(\'{l["billede"]}\')"></div>\n'
+            f'        <div class="ls-loesning-krop">\n'
+            f'          <div class="ls-loesning-top"><h3>{esc(l["navn"])}</h3><span class="ls-niveau" title="Prisniveau">{esc(l["niveau"])}</span></div>\n'
+            f'          <p class="ls-passer"><strong>Passer til dig, hvis:</strong> {esc(l["passer"])}</p>\n'
+            f'          <ul>\n{punkter}\n          </ul>\n'
+            f'          <a href="#lsBy" class="ls-knap" data-til-soeg>Find bilplejer</a>\n'
+            f'        </div>\n'
+            f'      </article>')
+    løsninger = "\n".join(kort)
+
+    def løsning_klasse(t):
+        return "ls-tag-vaerksted" if t in ("Værksted", "Dækforhandler") else ("ls-tag-selv" if t == "Find frem" else "ls-tag-bilpleje")
+
+    zoner = []
+    for zone, punkter in L.TJEKLISTE:
+        rækker = "\n".join(
+            f'          <label class="ls-tjek-item"><input type="checkbox"><span class="ls-boks">{L.IKON_TJEK}</span>'
+            f'<span class="ls-tjek-tekst">{esc(p)}</span><span class="ls-tag {løsning_klasse(t)}">{esc(t)}</span></label>'
+            for p, t in punkter)
+        zoner.append(f'      <div class="ls-zone">\n        <h3>{esc(zone)}</h3>\n        <div class="ls-zone-liste">\n{rækker}\n        </div>\n      </div>')
+    tjekliste = "\n".join(zoner)
+
+    kan = "\n".join(f'          <li>{L.IKON_TJEK}{esc(x)}</li>' for x in L.KAN_KLARES)
+    vaerk = "\n".join(f'          <li>{L.IKON_SKRUE}{esc(x)}</li>' for x in L.VÆRKSTED)
+
     side = (
         head(titel, beskrivelse, url, ekstra=jsonld(faq_schema) + jsonld(krumme_schema))
         + "</head>\n<body>\n\n" + NAV + "\n"
-        + '<section class="seo-page leasing-side">\n  <div class="wrap">\n    ' + krumme + "\n\n"
-        + '    <p class="nb-eyebrow">Leasing · bilabonnement · langtidsleje</p>\n'
-        + "    <h1>Skal bilen afleveres? Få den gjort klar først</h1>\n"
-        + '    <p class="intro">Når en leaset, abonneret eller lejet bil afleveres, bliver den gennemgået for skader og slid. '
-          'En ren og velplejet bil giver en mere retvisende gennemgang, og fine ridser og pletter kan ofte fjernes, før de bliver et problem.</p>\n\n'
-        + '    <form class="ls-soeg" id="lsForm">\n'
-          '      <label for="lsBy">Find en bilplejer nær dig</label>\n'
-          '      <div class="ls-soeg-row">\n'
-          '        <input type="text" id="lsBy" placeholder="By eller postnr., fx Odense" autocomplete="address-level2">\n'
-          '        <button type="submit" class="btn-primary">Find bilplejer</button>\n'
-          '      </div>\n'
-          '      <p class="ls-small">Gratis for dig. Du kontakter bilplejeren direkte.</p>\n'
-          '    </form>\n\n'
-        + "    <h2>Tjekliste før du afleverer bilen</h2>\n"
-        + '    <ol class="ls-tjek">\n'
-          '      <li><strong>Læs din aftale.</strong> Find udlejerens vejledning om normalt slid, så du ved, hvad bilen bliver vurderet ud fra.</li>\n'
-          '      <li><strong>Gå bilen igennem i dagslys.</strong> Kig efter ridser, stenslag, skader på fælge og pletter i kabinen.</li>\n'
-          '      <li><strong>Få bilen vasket og fælgene renset.</strong> Snavs kan skjule skader, og fastbrændt bremsestøv kan ligne skader.</li>\n'
-          '      <li><strong>Få fine ridser poleret.</strong> Overfladeridser og swirls kan ofte poleres væk. Dybe ridser og buler kræver et værksted.</li>\n'
-          '      <li><strong>Rens kabinen.</strong> Pletter på sæder, hundehår og lugt kan ofte fjernes med en grundig indvendig rens.</li>\n'
-          '      <li><strong>Find alt udstyr frem.</strong> Ekstra nøgle, ladekabel, bagagerumsdækken og andet, der hørte til bilen.</li>\n'
-          '      <li><strong>Tag dine egne billeder.</strong> Fotografér bilen grundigt, når du afleverer den.</li>\n'
-          '    </ol>\n\n'
-        + "    <h2>Hvad kan en bilplejer hjælpe med?</h2>\n"
-        + '    <div class="seo-text">\n'
-          '      <ul>\n'
-          '        <li><strong>Udvendig vask og fælgrens</strong>, så bilen står ren til gennemgangen.</li>\n'
-          '        <li><strong>Polering</strong> af fine ridser, swirls og mat lak.</li>\n'
-          '        <li><strong>Indvendig rens</strong> af sæder, tæpper og plastik, og fjernelse af pletter, hundehår og lugt.</li>\n'
-          '      </ul>\n'
-          '      <p>Book i god tid før afleveringen. Så er der plads til at få et værksted til at se på bilen, hvis noget ikke kan klares med polering og rens. '
-          'Vil du læse mere, så se vores <a href="/guide/aflevering-af-leasingbil/">guide til aflevering af leasingbil</a>.</p>\n'
-          '    </div>\n\n'
-        + '    <div class="guide-cta">\n      <h2>Få en professionel til at gøre bilen klar</h2>\n'
-          '      <p>Find en bilplejer i nærheden, se hvad de tilbyder, og kontakt dem direkte.</p>\n'
-          '      <a href="#lsForm" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
+        # 1. Top med billede og søgning
+        + '<header class="ls-hero">\n  <div class="wrap">\n    ' + krumme.replace('class="breadcrumb"', 'class="breadcrumb ls-krumme"') + "\n"
+        + '    <p class="ls-eyebrow">Leasing · bilabonnement · langtidsleje</p>\n'
+        + "    <h1>Skal bilen afleveres?<br><span>Få den gjort klar først.</span></h1>\n"
+        + '    <p class="ls-hero-tekst">Bilen bliver gennemgået for skader og slid, når den afleveres. Følg 4 enkle trin, '
+          'tjek bilen selv, og find en bilplejer nær dig.</p>\n'
+        + "    " + _soegeboks("lsBy")
+        + '    <p class="ls-hero-small">Gratis for dig. Du kontakter bilplejeren direkte.</p>\n'
+        + "  </div>\n</header>\n\n"
+        # 2. Trin
+        + '<section class="ls-sektion">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Sådan gør du</p>\n    <h2 class="ls-h2">4 trin til en nem aflevering</h2>\n'
+        + '    <ol class="ls-trin-liste">\n' + trin + "\n    </ol>\n  </div>\n</section>\n\n"
+        # 3. Løsninger
+        + '<section class="ls-sektion ls-lys">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Vælg din løsning</p>\n    <h2 class="ls-h2">Hvor meget skal bilen have?</h2>\n'
+        + '    <p class="ls-under">Tre typiske løsninger. Hvad den enkelte bilplejer tilbyder og tager for det, aftaler du direkte med dem.</p>\n'
+        + '    <div class="ls-loesninger">\n' + løsninger + "\n    </div>\n  </div>\n</section>\n\n"
+        # 4. Tjekliste
+        + '<section class="ls-sektion">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Tjek bilen selv</p>\n    <h2 class="ls-h2">Gå bilen igennem i dagslys</h2>\n'
+        + '    <p class="ls-under">Sæt flueben ud for det, du har tjekket. Mærket viser, hvem der typisk kan løse det.</p>\n'
+        + '    <div class="ls-fremskridt"><div class="ls-fremskridt-bar"><span id="lsTjekBar"></span></div><span id="lsTjekTal"></span></div>\n'
+        + '    <div class="ls-zoner">\n' + tjekliste + "\n    </div>\n"
+        + '    <p class="ls-forklaring"><span class="ls-tag ls-tag-bilpleje">Bilplejer</span> kan klares af en bilplejer '
+          '<span class="ls-tag ls-tag-vaerksted">Værksted</span> kræver værksted eller dækforhandler '
+          '<span class="ls-tag ls-tag-selv">Find frem</span> klarer du selv</p>\n'
+        + "  </div>\n</section>\n\n"
+        # 5. Bilplejer eller værksted
+        + '<section class="ls-sektion ls-lys">\n  <div class="wrap">\n'
+        + '    <p class="ls-label">Bilplejer eller værksted?</p>\n    <h2 class="ls-h2">Hvad kan en bilplejer klare?</h2>\n'
+        + '    <div class="ls-to">\n'
+        + '      <div class="ls-to-kort ls-to-ja">\n        <h3>En bilplejer kan klare</h3>\n        <ul>\n' + kan + "\n        </ul>\n      </div>\n"
+        + '      <div class="ls-to-kort ls-to-nej">\n        <h3>Det kræver et værksted</h3>\n        <ul>\n' + vaerk + "\n        </ul>\n      </div>\n"
+        + "    </div>\n"
+        + '    <p class="ls-under" style="margin-top:18px;">Tip: Ridser du kan mærke med neglen, går for dybt til polering. Vil du læse mere, så se '
+          '<a href="/guide/aflevering-af-leasingbil/">guiden til aflevering af leasingbil</a>.</p>\n'
+        + "  </div>\n</section>\n\n"
+        # 6. CTA + FAQ + byer + partner
+        + '<section class="seo-page ls-bund">\n  <div class="wrap">\n'
+        + '    <div class="ls-cta">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
+          '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
+        + _soegeboks("lsBy2") + "    </div>\n\n"
         + f"    <h2>Ofte stillede spørgsmål</h2>\n    {faq}\n\n"
         + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + '    <div class="ls-partner">\n'
