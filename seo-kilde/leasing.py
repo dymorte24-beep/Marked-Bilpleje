@@ -9,6 +9,12 @@ FAQ = [
      "Fine ridser i lakkens overflade kan ofte poleres væk. Ridser, du kan mærke med neglen, og buler kræver typisk et værksted."),
     ("Skal bilen være rengjort, når den afleveres?",
      "Det er en god idé. En beskidt bil kan skjule skader, og mange udlejere forventer, at bilen afleveres ren. En ren bil giver også en mere retvisende gennemgang."),
+    ("Hvad er normalt slid på en leasingbil?",
+     "Det står i din leasingaftale eller i leasingselskabets vejledning. Typisk regnes små brugsspor som normalt slid, mens ridser gennem lakken, buler, flænger og lugt ofte ikke gør."),
+    ("Hvornår skal leasingbilen klargøres?",
+     "Book bilplejeren gerne en til to uger før afleveringen. Så er der tid til at få et værksted til at se på bilen, hvis noget ikke kan klares med polering og rens."),
+    ("Kan stenslag fjernes før afleveringen?",
+     "Stenslag, der går gennem lakken, kræver typisk et værksted eller en lakreparation. En bilplejer kan rense og polere området, så det ser pænere ud, og fortælle dig, om det er værd at få repareret."),
     ("Hvilken løsning skal jeg vælge?",
      "Er bilen i god stand, er den billige løsning ofte nok. Har bilen fine ridser eller pletter, så vælg det almindelige tjek. Har bilen været hårdt brugt, eller vil du være helt sikker, så vælg den grundige løsning. Bilplejeren kan også se på bilen og give dig et råd."),
 ]
@@ -94,3 +100,7 @@ KAN_KLARES = ["Fine ridser og swirls i lakken", "Mat og kedelig lak", "Pletter p
               "Hundehår, sand og snavs", "Lugt i kabinen", "Fastbrændt bremsestøv på fælge"]
 VÆRKSTED = ["Ridser du kan mærke med neglen", "Buler", "Stenslag gennem lakken", "Kantskader på fælge",
             "Flænger i sæder", "Skader på ruder og lygter"]
+
+SEO_TEKST = """      <p>En <strong>klargøring af leasingbilen</strong> før aflevering handler om at give bilen den bedst mulige gennemgang. Når bilen er vasket, poleret og renset indvendigt, kan taksatoren se den, som den virkelig er, og mange små brugsspor er væk.</p>
+      <p>Det gælder også, hvis du skal <strong>aflevere en abonnementsbil</strong> eller en <strong>lejebil</strong>, som du har haft i flere måneder. Gennemgangen foregår på samme måde, og det er de samme ting, der bliver kigget efter: lak, fælge, kabine og udstyr.</p>
+      <p>På FindBilplejere.dk kan du finde bilplejere i <a href="/bilpleje/odense/">Odense</a>, <a href="/bilpleje/svendborg/">Svendborg</a> og resten af Fyn, og i flere byer i resten af Danmark. Se hvad hver bilplejer tilbyder, hvor de ligger, og kontakt dem direkte.</p>"""

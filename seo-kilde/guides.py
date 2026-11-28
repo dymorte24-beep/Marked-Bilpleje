@@ -123,7 +123,9 @@ GUIDES = [
         "beskrivelse": "Skal din leasingbil afleveres? Se hvad leasingselskabet kigger efter, og hvordan rengøring og polering kan hjælpe dig undgå en regning for skader.",
         "h1": "Aflever leasingbilen uden ekstra regning: tjekliste",
         "intro": "Når en leasingbil afleveres, bliver den gennemgået for skader og slid. Det, der regnes for mere end normalt slid, kan du få en regning for. Med lidt forberedelse kan du undgå mange af de typiske punkter.",
-        "brødtekst": """      <h2>Hvad kigger leasingselskabet efter?</h2>
+        "brødtekst": """      <p><strong>Vil du have det hele samlet?</strong> Se vores <a href="/leasing/">side om aflevering af leasingbil</a> med 4 trin, en tjekliste du kan krydse af, og bilplejere nær dig.</p>
+
+      <h2>Hvad kigger leasingselskabet efter?</h2>
       <p>Ved afleveringen bliver bilen typisk gennemgået af en uvildig taksator eller af leasingselskabet selv. De kigger efter ridser, buler, stenslag, skader på fælge, flænger og pletter i interiøret, lugt og manglende udstyr. Mange leasingselskaber har en vejledning om, hvad der regnes som normalt slid. Find den i din kontrakt eller spørg dit leasingselskab.</p>
 
       <h2>Tjekliste før aflevering</h2>

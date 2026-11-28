@@ -3,6 +3,10 @@
 https://bilpleje-dk.netlify.app/*  https://findbilplejere.dk/:splat  301!
 http://bilpleje-dk.netlify.app/*   https://findbilplejere.dk/:splat  301!
 
+# Korte alias til leasing-/afleveringssiden (fx i udlejeres mails)
+/aflevering  /leasing/  301!
+/leasing-aflevering  /leasing/  301!
+
 # SEO-OMDIRIGERINGER START (genereres af seo-kilde/byg_sider.py)
 /bilpleje/faaborg/  /bilpleje/svendborg/  301!
 /bilpleje/middelfart/  /bilpleje/vestfyn/  301!

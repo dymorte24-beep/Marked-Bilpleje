@@ -54,7 +54,7 @@ NAV = """<nav>
 """
 
 FOOTER = """<footer>
-  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · findbilplejere.dk
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
 </footer>
 """
 
@@ -105,7 +105,7 @@ def faq_html(faq):
     return schema, f'<div class="faq-list">\n{items}\n    </div>'
 
 
-def head(titel, beskrivelse, url, og_type="website", ekstra=""):
+def head(titel, beskrivelse, url, og_type="website", ekstra="", og_billede="/og-image.png"):
     return (
         HEAD_START
         + f"<title>{esc(titel)}</title>\n"
@@ -114,7 +114,7 @@ def head(titel, beskrivelse, url, og_type="website", ekstra=""):
         + f'<meta property="og:title" content="{esc(titel.split(" | ")[0])}">\n'
         + f'<meta property="og:description" content="{esc(beskrivelse)}">\n'
         + f'<meta property="og:url" content="{DOMÆNE}{url}">\n'
-        + f'<meta property="og:image" content="{DOMÆNE}/og-image.png">\n'
+        + f'<meta property="og:image" content="{DOMÆNE}{og_billede}">\n'
         + f'<meta property="og:type" content="{og_type}">\n'
         + HEAD_FÆLLES
         + ekstra
@@ -375,11 +375,20 @@ def byg_leasing():
     Lavet så udlejere kan linke til den fra afleveringsmail/FAQ: findbilplejere.dk/leasing"""
     import leasing as L
     url = "/leasing/"
-    titel = "Aflevering af leasingbil, abonnementsbil eller lejebil: tjekliste | FindBilplejere.dk"
-    beskrivelse = ("Skal du aflevere en leasingbil, abonnementsbil eller lejebil? Følg 4 enkle trin, tjek bilen selv "
-                   "og find en bilplejer nær dig, der kan gøre bilen klar.")
+    titel = "Aflevering af leasingbil: tjekliste og klargøring | FindBilplejere.dk"
+    beskrivelse = ("Skal leasingbilen, abonnementsbilen eller lejebilen afleveres? Tjek bilen med vores tjekliste, "
+                   "vælg den rette klargøring og find en bilplejer nær dig på Fyn og i resten af Danmark.")
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Aflevering af bil", url)])
     faq_schema, faq = faq_html(L.FAQ)
+    howto = {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "name": "Sådan gør du leasingbilen klar til aflevering",
+        "inLanguage": "da",
+        "image": DOMÆNE + "/img/leasing/hero.jpg",
+        "step": [{"@type": "HowToStep", "position": i + 1, "name": navn, "text": tekst, "url": DOMÆNE + url + "#trin"}
+                 for i, (_, navn, _, tekst) in enumerate(L.TRIN)],
+    }
 
     trin = "\n".join(
         f'      <li class="ls-trin">\n'
@@ -422,19 +431,19 @@ def byg_leasing():
     vaerk = "\n".join(f'          <li>{L.IKON_SKRUE}{esc(x)}</li>' for x in L.VÆRKSTED)
 
     side = (
-        head(titel, beskrivelse, url, ekstra=jsonld(faq_schema) + jsonld(krumme_schema))
+        head(titel, beskrivelse, url, ekstra=jsonld(faq_schema) + jsonld(howto) + jsonld(krumme_schema), og_billede="/img/leasing/hero.jpg")
         + "</head>\n<body>\n\n" + NAV + "\n"
         # 1. Top med billede og søgning
         + '<header class="ls-hero">\n  <div class="wrap">\n    ' + krumme.replace('class="breadcrumb"', 'class="breadcrumb ls-krumme"') + "\n"
         + '    <p class="ls-eyebrow">Leasing · bilabonnement · langtidsleje</p>\n'
-        + "    <h1>Skal bilen afleveres?<br><span>Få den gjort klar først.</span></h1>\n"
+        + "    <h1>Skal leasingbilen afleveres?<br><span>Få den klargjort først.</span></h1>\n"
         + '    <p class="ls-hero-tekst">Bilen bliver gennemgået for skader og slid, når den afleveres. Følg 4 enkle trin, '
           'tjek bilen selv, og find en bilplejer nær dig.</p>\n'
         + "    " + _soegeboks("lsBy")
         + '    <p class="ls-hero-small">Gratis for dig. Du kontakter bilplejeren direkte.</p>\n'
         + "  </div>\n</header>\n\n"
         # 2. Trin
-        + '<section class="ls-sektion">\n  <div class="wrap">\n'
+        + '<section class="ls-sektion" id="trin">\n  <div class="wrap">\n'
         + '    <p class="ls-label">Sådan gør du</p>\n    <h2 class="ls-h2">4 trin til en nem aflevering</h2>\n'
         + '    <ol class="ls-trin-liste">\n' + trin + "\n    </ol>\n  </div>\n</section>\n\n"
         # 3. Løsninger
@@ -467,8 +476,10 @@ def byg_leasing():
         + '    <div class="ls-cta">\n      <h2>Find en bilplejer, der kan gøre bilen klar</h2>\n'
           '      <p>Se hvad bilplejerne i nærheden tilbyder, og kontakt dem direkte.</p>\n      '
         + _soegeboks("lsBy2") + "    </div>\n\n"
-        + f"    <h2>Ofte stillede spørgsmål</h2>\n    {faq}\n\n"
+        + "    <h2>Klargøring af leasingbil før aflevering</h2>\n    <div class=\"seo-text\">\n" + L.SEO_TEKST + "\n    </div>\n\n"
+        + f"    <h2>Ofte stillede spørgsmål om aflevering af leasingbil</h2>\n    {faq}\n\n"
         + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + "    <h2>Læs også</h2>\n    " + guide_links(["aflevering-af-leasingbil", "klargoering-foer-salg", "polering-eller-coating"]) + "\n\n"
         + '    <div class="ls-partner">\n'
           '      <h2>Udlejer eller sælger du biler?</h2>\n'
           '      <p>Link gerne til denne side i jeres afleveringsmail eller FAQ, så jeres kunder nemt kan få bilen gjort klar. '
@@ -483,7 +494,7 @@ def byg_leasing():
 def byg_guide_oversigt():
     url = "/guide/"
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", url)])
-    kort = "\n".join(
+    kort = '      <a class="guide-kort" href="/leasing/"><strong>Aflevering af leasingbil: 4 trin og tjekliste</strong><span>Skal leasing-, abonnements- eller lejebilen afleveres? Følg 4 trin, kryds af på tjeklisten, og find en bilplejer nær dig.</span></a>\n' + "\n".join(
         f'      <a class="guide-kort" href="/guide/{g["slug"]}/"><strong>{esc(g["h1"])}</strong><span>{esc(g["beskrivelse"])}</span></a>'
         for g in GUIDES
     )
