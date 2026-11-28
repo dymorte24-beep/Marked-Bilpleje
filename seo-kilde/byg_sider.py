@@ -320,6 +320,96 @@ def byg_guide(g):
     skriv(f"guide/{g['slug']}/index.html", side)
 
 
+LEASING_FAQ = [
+    ("Gælder tjeklisten også for bilabonnement og lejebiler?",
+     "Ja. Leasing, bilabonnement og langtidsleje fungerer på samme måde ved afleveringen: bilen bliver gennemgået for skader og slid. Tjek din egen aftale for, hvad der regnes som normalt slid."),
+    ("Kan en bilplejer fjerne ridser før afleveringen?",
+     "Fine ridser i lakkens overflade kan ofte poleres væk. Ridser, du kan mærke med neglen, og buler kræver typisk et værksted."),
+    ("Skal bilen være rengjort, når den afleveres?",
+     "Det er en god idé. En beskidt bil kan skjule skader, og mange udlejere forventer, at bilen afleveres ren. En ren bil giver også en mere retvisende gennemgang."),
+    ("Hvordan finder jeg en bilplejer?",
+     "Skriv din by eller dit postnummer i feltet øverst på siden. Så ser du bilplejere i nærheden og kan kontakte dem direkte."),
+]
+
+LEASING_SCRIPT = """<script src="/js/geo.js"></script>
+<script>
+// Søg by/postnummer -> bysiden /bilpleje/{by}/ med de nærmeste bilplejere.
+document.getElementById('lsForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var t = document.getElementById('lsBy').value.trim();
+  if (!t) { document.getElementById('lsBy').focus(); return; }
+  await loadGeoData();
+  var hit = geoResolve(t);
+  var key = geoKeyFor(hit ? hit.navn : t);
+  if (!key) return;
+  try { gtag('event', 'leasing_soeg', { by: key }); } catch (x) {}
+  location.href = '/bilpleje/' + key + '/';
+});
+</script>
+"""
+
+
+def byg_leasing():
+    """Landingsside til folk, der skal aflevere en leasing-, abonnements- eller lejebil.
+    Lavet så udlejere kan linke til den fra afleveringsmail/FAQ: findbilplejere.dk/leasing"""
+    url = "/leasing/"
+    titel = "Aflevering af leasingbil, abonnementsbil eller lejebil: tjekliste | FindBilplejere.dk"
+    beskrivelse = ("Skal du aflevere en leasingbil, abonnementsbil eller lejebil? Se en kort tjekliste til "
+                   "klargøring og find en bilplejer nær dig, der kan gøre bilen klar.")
+    krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Aflevering af bil", url)])
+    faq_schema, faq = faq_html(LEASING_FAQ)
+    side = (
+        head(titel, beskrivelse, url, ekstra=jsonld(faq_schema) + jsonld(krumme_schema))
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        + '<section class="seo-page leasing-side">\n  <div class="wrap">\n    ' + krumme + "\n\n"
+        + '    <p class="nb-eyebrow">Leasing · bilabonnement · langtidsleje</p>\n'
+        + "    <h1>Skal bilen afleveres? Få den gjort klar først</h1>\n"
+        + '    <p class="intro">Når en leaset, abonneret eller lejet bil afleveres, bliver den gennemgået for skader og slid. '
+          'En ren og velplejet bil giver en mere retvisende gennemgang, og fine ridser og pletter kan ofte fjernes, før de bliver et problem.</p>\n\n'
+        + '    <form class="ls-soeg" id="lsForm">\n'
+          '      <label for="lsBy">Find en bilplejer nær dig</label>\n'
+          '      <div class="ls-soeg-row">\n'
+          '        <input type="text" id="lsBy" placeholder="By eller postnr., fx Odense" autocomplete="address-level2">\n'
+          '        <button type="submit" class="btn-primary">Find bilplejer</button>\n'
+          '      </div>\n'
+          '      <p class="ls-small">Gratis for dig. Du kontakter bilplejeren direkte.</p>\n'
+          '    </form>\n\n'
+        + "    <h2>Tjekliste før du afleverer bilen</h2>\n"
+        + '    <ol class="ls-tjek">\n'
+          '      <li><strong>Læs din aftale.</strong> Find udlejerens vejledning om normalt slid, så du ved, hvad bilen bliver vurderet ud fra.</li>\n'
+          '      <li><strong>Gå bilen igennem i dagslys.</strong> Kig efter ridser, stenslag, skader på fælge og pletter i kabinen.</li>\n'
+          '      <li><strong>Få bilen vasket og fælgene renset.</strong> Snavs kan skjule skader, og fastbrændt bremsestøv kan ligne skader.</li>\n'
+          '      <li><strong>Få fine ridser poleret.</strong> Overfladeridser og swirls kan ofte poleres væk. Dybe ridser og buler kræver et værksted.</li>\n'
+          '      <li><strong>Rens kabinen.</strong> Pletter på sæder, hundehår og lugt kan ofte fjernes med en grundig indvendig rens.</li>\n'
+          '      <li><strong>Find alt udstyr frem.</strong> Ekstra nøgle, ladekabel, bagagerumsdækken og andet, der hørte til bilen.</li>\n'
+          '      <li><strong>Tag dine egne billeder.</strong> Fotografér bilen grundigt, når du afleverer den.</li>\n'
+          '    </ol>\n\n'
+        + "    <h2>Hvad kan en bilplejer hjælpe med?</h2>\n"
+        + '    <div class="seo-text">\n'
+          '      <ul>\n'
+          '        <li><strong>Udvendig vask og fælgrens</strong>, så bilen står ren til gennemgangen.</li>\n'
+          '        <li><strong>Polering</strong> af fine ridser, swirls og mat lak.</li>\n'
+          '        <li><strong>Indvendig rens</strong> af sæder, tæpper og plastik, og fjernelse af pletter, hundehår og lugt.</li>\n'
+          '      </ul>\n'
+          '      <p>Book i god tid før afleveringen. Så er der plads til at få et værksted til at se på bilen, hvis noget ikke kan klares med polering og rens. '
+          'Vil du læse mere, så se vores <a href="/guide/aflevering-af-leasingbil/">guide til aflevering af leasingbil</a>.</p>\n'
+          '    </div>\n\n'
+        + '    <div class="guide-cta">\n      <h2>Få en professionel til at gøre bilen klar</h2>\n'
+          '      <p>Find en bilplejer i nærheden, se hvad de tilbyder, og kontakt dem direkte.</p>\n'
+          '      <a href="#lsForm" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
+        + f"    <h2>Ofte stillede spørgsmål</h2>\n    {faq}\n\n"
+        + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + '    <div class="ls-partner">\n'
+          '      <h2>Udlejer eller sælger du biler?</h2>\n'
+          '      <p>Link gerne til denne side i jeres afleveringsmail eller FAQ, så jeres kunder nemt kan få bilen gjort klar. '
+          'Det er gratis, og I skal ikke gøre andet end at bruge linket <strong>findbilplejere.dk/leasing</strong>.</p>\n'
+          '      <p>Spørgsmål? Skriv til <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>.</p>\n'
+          '    </div>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n" + LEASING_SCRIPT + "\n</body>\n</html>\n"
+    )
+    skriv("leasing/index.html", side)
+
+
 def byg_guide_oversigt():
     url = "/guide/"
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", url)])
@@ -369,7 +459,7 @@ def byg_sitemap():
     """Sitemap med alle sider Google skal finde: forside, guides, faste bysider og
     statiske profiler (listen skrives af byg_profiler.js til profiler.json).
     Dynamiske bysider (bilpleje/by.html) er noindex og kommer ikke med."""
-    urls = [("/", None), ("/tips", None), ("/guide/", OPDATERET)]
+    urls = [("/", None), ("/tips", None), ("/leasing/", OPDATERET), ("/guide/", OPDATERET)]
     urls += [(f"/guide/{g['slug']}/", OPDATERET) for g in GUIDES]
     urls += [(f"/bilpleje/{k}/", OPDATERET) for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
@@ -390,4 +480,5 @@ if __name__ == "__main__":
     for g in GUIDES:
         byg_guide(g)
     byg_guide_oversigt()
+    byg_leasing()
     byg_sitemap()

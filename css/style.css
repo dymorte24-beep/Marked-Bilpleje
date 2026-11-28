@@ -602,3 +602,19 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .afstand-tabel th, .afstand-tabel td{text-align:left; vertical-align:top; padding:10px 12px; border-bottom:1px solid var(--chrome-line);}
 .afstand-tabel thead th{font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);}
 .afstand-tabel tbody th{white-space:nowrap; width:1%;}
+/* Leasing-/afleveringssiden /leasing/ */
+.ls-soeg{background:var(--navy); border-radius:12px; padding:22px; max-width:640px; margin:0 0 8px; box-shadow:0 10px 30px rgba(16,24,40,0.15);}
+.ls-soeg label{display:block; color:var(--white); font-family:'Oswald',sans-serif; font-size:20px; margin-bottom:12px;}
+.ls-soeg-row{display:flex; gap:10px;}
+.ls-soeg input{flex:1; min-width:0; font-family:'Inter',sans-serif; font-size:16px; padding:12px 14px; border-radius:6px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.06); color:var(--white);}
+.ls-soeg input::placeholder{color:var(--chrome);}
+.ls-soeg .btn-primary{white-space:nowrap; padding:12px 20px;}
+.ls-small{color:var(--chrome); font-size:13px; margin-top:10px;}
+.ls-tjek{max-width:680px; margin:0 0 8px 22px; color:var(--text-muted); font-size:15px; line-height:1.6;}
+.ls-tjek li{margin-bottom:10px; padding-left:4px;}
+.ls-tjek strong{color:var(--navy);}
+.ls-partner{margin-top:40px; background:var(--gold-light); border-left:4px solid var(--gold); border-radius:8px; padding:18px 22px; max-width:680px; font-size:15px; color:#3A4150;}
+.ls-partner h2{margin:0 0 8px; font-size:18px;}
+.ls-partner p{margin-bottom:8px;}
+.ls-partner a{color:var(--navy); text-decoration:underline;}
+@media (max-width:560px){ .ls-soeg-row{flex-direction:column;} }
