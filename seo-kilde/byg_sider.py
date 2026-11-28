@@ -398,7 +398,7 @@ def byg_leasing():
             + ('        <span class="ls-maerke">Anbefalet</span>\n' if l["fremhævet"] else "")
             + f'        <div class="ls-loesning-billede" style="background-image:url(\'{l["billede"]}\')"></div>\n'
             f'        <div class="ls-loesning-krop">\n'
-            f'          <div class="ls-loesning-top"><h3>{esc(l["navn"])}</h3><span class="ls-niveau" title="Prisniveau">{esc(l["niveau"])}</span></div>\n'
+            f'          <div class="ls-loesning-top"><h3>{esc(l["navn"])}</h3></div>\n'
             f'          <p class="ls-passer"><strong>Passer til dig, hvis:</strong> {esc(l["passer"])}</p>\n'
             f'          <ul>\n{punkter}\n          </ul>\n'
             f'          <a href="#lsBy" class="ls-knap" data-til-soeg>Find bilplejer</a>\n'
@@ -440,7 +440,7 @@ def byg_leasing():
         # 3. Løsninger
         + '<section class="ls-sektion ls-lys">\n  <div class="wrap">\n'
         + '    <p class="ls-label">Vælg din løsning</p>\n    <h2 class="ls-h2">Hvor meget skal bilen have?</h2>\n'
-        + '    <p class="ls-under">Tre typiske løsninger. Hvad den enkelte bilplejer tilbyder og tager for det, aftaler du direkte med dem.</p>\n'
+        + '    <p class="ls-under">Tre typiske løsninger. Hvad den enkelte bilplejer tilbyder, aftaler du direkte med dem.</p>\n'
         + '    <div class="ls-loesninger">\n' + løsninger + "\n    </div>\n  </div>\n</section>\n\n"
         # 4. Tjekliste
         + '<section class="ls-sektion">\n  <div class="wrap">\n'
