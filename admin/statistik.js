@@ -78,7 +78,10 @@ async function loadStatistik(){
     ]);
     const shops = shopsRes.data || [];
     const isByknap = r => r.ydelse === 'by-knap';
-    const V = splitPeriods(views, startCur), C = splitPeriods(clicks, startCur), S = splitPeriods(searches.filter(r => !isByknap(r)), startCur);
+    const isLeasing = r => (r.ydelse || '').startsWith('leasing-');
+    const V = splitPeriods(views, startCur), C = splitPeriods(clicks, startCur), S = splitPeriods(searches.filter(r => !isByknap(r) && !isLeasing(r)), startCur);
+    const LB = splitPeriods(searches.filter(r => r.ydelse === 'leasing-besoeg'), startCur);
+    const LS = splitPeriods(searches.filter(r => r.ydelse === 'leasing-soeg'), startCur);
     const B = splitPeriods(searches.filter(isByknap), startCur);
     const tk = tkDays.data || [];
     const tkCur = tk.filter(d => d.dato >= dayKey(startCur)), tkPrev = tk.filter(d => d.dato < dayKey(startCur));
@@ -158,6 +161,30 @@ async function loadStatistik(){
     V.cur.forEach(r => { const k = r.kilde || 'Ukendt (før 15/11)'; kv[k] = (kv[k] || 0) + 1; });
     hBars('kildeBars', kc, 'Ingen kontaktklik i perioden endnu.', 8);
     hBars('kildeViewBars', kv, 'Ingen profilvisninger i perioden endnu.', 8);
+
+    // Leasing-siden (findbilplejere.dk/leasing)
+    const lsNb = await db.from('nyhedsbrev').select('interesser, tilmeldt_at, kilde').eq('kilde', 'leasing');
+    const lsTilm = (lsNb.data || []).filter(r => (r.interesser || []).includes('leasing'));
+    const lsTilmCur = lsTilm.filter(r => new Date(r.tilmeldt_at) >= startCur).length;
+    const lsTilmPrev = lsTilm.filter(r => new Date(r.tilmeldt_at) < startCur && new Date(r.tilmeldt_at) >= new Date(startCur.getTime() - (Date.now() - startCur.getTime()))).length;
+    const lpC = C.cur.filter(r => r.kilde === 'Leasing-partner').length, lpCp = C.prev.filter(r => r.kilde === 'Leasing-partner').length;
+    const lpV = V.cur.filter(r => r.kilde === 'Leasing-partner').length, lpVp = V.prev.filter(r => r.kilde === 'Leasing-partner').length;
+    const lsTiles = document.getElementById('leasingTiles');
+    if (lsTiles) {
+      const ny = 'Tælles fra 28/11';
+      lsTiles.innerHTML = [
+        { lbl:'Besøg på siden', val:LB.cur.length, sub:delta(LB.cur.length, LB.prev.length) || ny, accent:true },
+        { lbl:'Besøg via udlejere', val:LB.cur.filter(r => r.by === 'Leasing-partner').length, sub:'Fra mails og udlejernes sider' },
+        { lbl:'Søgninger på siden', val:LS.cur.length, sub:delta(LS.cur.length, LS.prev.length) || ny },
+        { lbl:'Tilmeldt to-do-listen', val:lsTilmCur, sub:delta(lsTilmCur, lsTilmPrev) || ny },
+        { lbl:'Profilvisninger herfra', val:lpV, sub:delta(lpV, lpVp) || ny },
+        { lbl:'Kontaktklik herfra', val:lpC, sub:delta(lpC, lpCp) || ny },
+      ].map(t => `<div class="st-tile${t.accent ? ' st-accent' : ''}"><div class="st-lbl">${t.lbl}</div><div class="st-val">${fmt(t.val)}</div><div class="st-sub">${t.sub || '&nbsp;'}</div></div>`).join('');
+      const lk = {}; LB.cur.forEach(r => { const k = r.by || 'Ukendt'; lk[k] = (lk[k] || 0) + 1; });
+      hBars('leasingKildeBars', lk, 'Ingen besøg i perioden endnu.', 8);
+      const lb = {}; LS.cur.forEach(r => { if (!r.by) return; const k = r.by.charAt(0).toUpperCase() + r.by.slice(1); lb[k] = (lb[k] || 0) + 1; });
+      hBars('leasingByBars', lb, 'Ingen søgninger i perioden endnu.', 8);
+    }
 
     // Google-annoncer
     const ad = adDays.data || [];
@@ -293,7 +320,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && st
 
 // ---- Mailliste (nyhedsbrev til bilejere) ----
 let nbRows = [];
-const NB_NAVN = { saesontips: 'Sæsontips', tilbud: 'Tilbud' };
+const NB_NAVN = { saesontips: 'Sæsontips', tilbud: 'Tilbud', leasing: 'To-do-liste (leasing)' };
 async function loadMailliste(){
   const { data, error } = await db.from('nyhedsbrev').select('email, postnummer, interesser, tilmeldt_at, afmeldt_at, afmeld_token').order('tilmeldt_at', { ascending:false });
   const h = document.getElementById('nbOverblik'); if (!h) return;
@@ -301,7 +328,7 @@ async function loadMailliste(){
   nbRows = data || [];
   const aktive = nbRows.filter(r => !r.afmeldt_at);
   const n = k => aktive.filter(r => (r.interesser || []).includes(k)).length;
-  h.textContent = `${aktive.length} aktive · ${n('saesontips')} vil have sæsontips · ${n('tilbud')} vil have tilbud · ${nbRows.length - aktive.length} afmeldt`;
+  h.textContent = `${aktive.length} aktive · ${n('saesontips')} vil have sæsontips · ${n('tilbud')} vil have tilbud · ${n('leasing')} har bedt om to-do-listen · ${nbRows.length - aktive.length} afmeldt`;
   const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
   document.getElementById('nbTable').innerHTML = aktive.slice(0, 50).map(r => `<tr><td>${esc(r.email)}</td><td class="hide-sm">${esc(r.postnummer || '')}</td><td>${(r.interesser || []).map(i => NB_NAVN[i] || i).join(', ')}</td><td class="st-num hide-sm">${new Date(r.tilmeldt_at).toLocaleDateString('da-DK')}</td></tr>`).join('') || '<tr><td colspan="4" style="color:#6B7280;">Ingen tilmeldte endnu</td></tr>';
 }

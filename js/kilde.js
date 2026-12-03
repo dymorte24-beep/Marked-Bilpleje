@@ -9,7 +9,14 @@
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
     var s = u || ref;
+    // Udlejere/forhandlere linker til findbilplejere.dk/leasing fra deres afleveringsmail/FAQ.
+    // Klik fra en mail har ofte ingen henviser, så første besøg direkte på /leasing tælles også som partner
+    // (men ikke når besøget kommer fra en søgemaskine eller et socialt medie).
+    if (/partner|leasing/.test(u)) return 'Leasing-partner';
+    if (!u && /^\/leasing/.test(location.pathname) && ref !== location.hostname &&
+        !/google\.|bing|duckduckgo|yahoo|ecosia|tiktok|instagram|facebook|fb\.|messenger/.test(ref)) return 'Leasing-partner';
     if (!s || ref === location.hostname) return u ? u : 'Direkte';
+    if (/deling/.test(u)) return 'Bilplejer delte';
     if (/google\./.test(s) || s === 'google') return 'Google';
     if (/tiktok/.test(s)) return 'TikTok';
     if (/instagram/.test(s)) return 'Instagram';

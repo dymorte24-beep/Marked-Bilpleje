@@ -3,6 +3,46 @@
 
 GUIDES = [
     {
+        "slug": "rengoering-af-bil",
+        "kort": "Rengøring af bil: ind- og udvendigt",
+        "titel": "Rengøring af bil: indvendig og udvendig rengøring trin for trin | FindBilplejere.dk",
+        "beskrivelse": "Sådan gør du bilen ren indvendigt og udvendigt, og hvornår det kan betale sig at få en professionel bilplejer til rengøring af bilen.",
+        "h1": "Rengøring af bil: sådan bliver den ren indeni og udenpå",
+        "intro": "En grundig rengøring af bilen handler om mere end en tur i vaskehallen. Her er en enkel plan for indvendig og udvendig rengøring, og hvornår det er klogt at lade en professionel bilplejer gøre det.",
+        "brødtekst": """      <h2>Indvendig rengøring af bil</h2>
+      <ul>
+        <li><strong>Tøm bilen helt.</strong> Tag måtter, barnestole og løse ting ud, så du kan komme til overalt.</li>
+        <li><strong>Støvsug oppefra og ned.</strong> Start med loft og sæder, og slut med gulvet. Brug et smalt mundstykke mellem sæderne og i sidelommerne.</li>
+        <li><strong>Rens plast og instrumentbord.</strong> Brug en mild rens og en mikrofiberklud. Undgå blanke midler på rattet og pedalerne, de bliver glatte.</li>
+        <li><strong>Pletter i sæder og tæpper.</strong> Dup med en tekstilrens, og tør godt efter. Er pletterne gamle, eller lugter bilen, kræver det en dybderens med tæpperenser.</li>
+        <li><strong>Ruder til sidst.</strong> Rens ruderne indvendigt med en ren klud, så du ikke smører støv ud på glasset.</li>
+      </ul>
+
+      <h2>Udvendig rengøring af bil</h2>
+      <ul>
+        <li><strong>Skyl først.</strong> Fjern det grove snavs med vand eller skum, før noget rører lakken.</li>
+        <li><strong>Håndvask med to spande.</strong> Én med sæbevand og én med rent vand til at skylle vaskehandsken. Så slæber du ikke grus rundt på lakken.</li>
+        <li><strong>Fælge og hjulkasser for sig.</strong> Brug en separat børste, så bremsestøv ikke kommer op på lakken.</li>
+        <li><strong>Tør med mikrofiber.</strong> Så undgår du kalkpletter.</li>
+      </ul>
+
+      <h2>Hvornår kan det betale sig at få en bilplejer?</h2>
+      <p>Rengøring af bilen kan sagtens klares selv. Men en bilplejer har udstyr, du sjældent har derhjemme: tæpperenser, damprens, ozon mod lugt og maskiner til polering. Det giver mening, hvis bilen skal sælges eller afleveres, hvis der er dyrehår, røg- eller madlugt, eller hvis du bare vil have den helt ren uden at bruge en weekend på det. <a href="/guide/klargoering-foer-salg/">Se vores tjekliste før salg</a>.</p>
+
+      <h2>Hvad skal du spørge om, når du bestiller?</h2>
+      <ul>
+        <li>Er det kun indvendig, kun udvendig, eller begge dele?</li>
+        <li>Bliver sæderne dybderenset, eller kun støvsuget?</li>
+        <li>Hvor lang tid tager det, og kan bilplejeren komme ud til dig?</li>
+      </ul>""",
+        "faq": [
+            ("Hvor lang tid tager en indvendig rengøring af bil?", "En almindelig indvendig rengøring tager typisk et par timer. En dybderens af sæder og tæpper tager længere, fordi stoffet skal tørre bagefter."),
+            ("Kan en bilplejer fjerne lugt fra bilen?", "Ja. En grundig indvendig rens fjerner det meste. Ved røg- eller dyrelugt bruger mange bilplejere ozonbehandling."),
+            ("Er vaskehal nok til rengøring af bilen udvendigt?", "En vaskehal fjerner det meste snavs, men børsterne kan give fine ridser. En håndvask hos en bilplejer er mere skånsom og kommer ind alle steder."),
+        ],
+        "cta": "Find en bilplejer tæt på dig, der kan klare både indvendig og udvendig rengøring af bilen.",
+    },
+    {
         "slug": "vask-bilen-om-vinteren",
         "kort": "Vask bilen om vinteren",
         "titel": "Vask bilen om vinteren: sådan beskytter du den mod vejsalt | FindBilplejere.dk",
@@ -123,7 +163,9 @@ GUIDES = [
         "beskrivelse": "Skal din leasingbil afleveres? Se hvad leasingselskabet kigger efter, og hvordan rengøring og polering kan hjælpe dig undgå en regning for skader.",
         "h1": "Aflever leasingbilen uden ekstra regning: tjekliste",
         "intro": "Når en leasingbil afleveres, bliver den gennemgået for skader og slid. Det, der regnes for mere end normalt slid, kan du få en regning for. Med lidt forberedelse kan du undgå mange af de typiske punkter.",
-        "brødtekst": """      <h2>Hvad kigger leasingselskabet efter?</h2>
+        "brødtekst": """      <p><strong>Vil du have det hele samlet?</strong> Se vores <a href="/leasing/">side om aflevering af leasingbil</a> med 4 trin, en tjekliste du kan krydse af, og bilplejere nær dig.</p>
+
+      <h2>Hvad kigger leasingselskabet efter?</h2>
       <p>Ved afleveringen bliver bilen typisk gennemgået af en uvildig taksator eller af leasingselskabet selv. De kigger efter ridser, buler, stenslag, skader på fælge, flænger og pletter i interiøret, lugt og manglende udstyr. Mange leasingselskaber har en vejledning om, hvad der regnes som normalt slid. Find den i din kontrakt eller spørg dit leasingselskab.</p>
 
       <h2>Tjekliste før aflevering</h2>

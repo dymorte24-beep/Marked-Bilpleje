@@ -384,3 +384,17 @@ Inspireret af kardet.com, men med eget brand og egne tekster. Toppen er nu: Dani
 - Ny bilplejer: **MN Auto Care** (Odense N, Magnus Nohr, mnautocare.dk). Komplet profil gratis, prisniveau Mellem (fra 800 kr., komplet klargøring fra 1.480 kr.), ingen Trustpilot-side fundet.
 - Ny kolonne `shops.kun_erhverv` (boolean, SQL: `supabase/2026-11-16-kun-erhverv.sql`). Sæt flueben i admin ("Kun erhvervskunder").
 - Når den er slået til: navy mærke **"Kun erhverv"** på søgekort (forside + by-sider) og øverst på profilen, plus en kort forklaring på profilen om at privatpersoner ikke kan bestille.
+
+## 2026-11-26 — Stamkunde-appen: nyt lyst Apple-look + SMS-loft
+- /app/ har fået et lyst, enkelt look som iPhone-Indstillinger: lysegrå baggrund, hvide grupperede kort, store titler, farvede ikon-firkanter. Lille findbilplejere-logo i hjørnet (`app/logo.png`).
+- Faner: I dag · Kalender (månedsoversigt med prikker + dagens aftaler) · Kunder (A-Z, søg, filtre) · Statistik (uge/måned, job pr. uge) · Automatik (alle indstillinger som rækker; detaljer åbner i ark).
+- SMS-loft i edge-funktionen `stamkunde-send` (`overLoft`): højst 100 SMS pr. bilplejer og 300 i alt pr. kalendermåned. Over loftet bliver SMS'en sprunget over. Deployet som version 8. Appen viser "X af 100 SMS brugt" under Automatik.
+
+## 2026-11-27 — "Glemt adgangskode?" i appen virker nu hele vejen
+- Før: /app/ sendte kun mailen (resetPasswordForEmail), men havde ingen skærm til at vælge ny kode.
+- Nu: kommer man fra linket (type=recovery), viser appen "Vælg ny adgangskode" (mindst 8 tegn, skriv to gange) og gemmer med `db.auth.updateUser({ password })`. Udløbet link giver en klar besked på login-siden.
+- Sikkerhedsnet: hvis Supabase sender linket til Site URL i stedet for /app/ (fx fordi /app/ ikke står under Redirect URLs), sender forsiden, /admin/ og /butik-panel/ folk videre til /app/ med det samme.
+
+## 2026-11-27 — Appen overskriver ikke længere nyere indstillinger
+- Før gemte appen hele sin kopi af `sk_indstillinger`-rækken (upsert). En app, der havde stået åben, kunne derfor skrive gamle værdier oven i ændringer lavet andre steder (sket for NSJ: Trustpilot/testtilstand blev sat tilbage).
+- Nu gemmer `gemIndRaekke()` kun de felter, brugeren ændrer (PATCH på shop_id). Kun allerførste gang (ingen række endnu) indsættes en hel række.
