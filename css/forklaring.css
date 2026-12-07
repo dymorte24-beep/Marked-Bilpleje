@@ -1,0 +1,108 @@
+/* Animerede forklaringstegninger til "Hvad er X?"-siderne (/guide/hvad-er-...). */
+.fx{margin:26px 0 30px; background:#fff; border:1px solid #E6E1D6; border-radius:14px; padding:16px 16px 12px; max-width:720px;}
+.fx-kicker{font:600 11px/1 'JetBrains Mono',monospace; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-dark); margin:0 0 6px;}
+.fx-titel{font:600 17px/1.3 'Inter',sans-serif; color:var(--navy); margin:0 0 12px;}
+.fx svg{display:block; width:100%; height:auto; font-family:'Inter',sans-serif;}
+.fx figcaption{font-size:14px; line-height:1.55; color:var(--text-muted); margin-top:10px;}
+.fx .t{font-size:13px; font-weight:600;}
+.fx .ts{font-size:11.5px; font-weight:500;}
+.fx .th{font-size:14px; font-weight:700; fill:#101828;}
+
+/* Lag der glider på plads (fx coating, PPF, folie) */
+.fx-nyt{transform-box:fill-box; transform-origin:left center; animation:fx-ind 7s ease-in-out infinite;}
+@keyframes fx-ind{0%,8%{transform:scaleX(0); opacity:.4} 30%,88%{transform:scaleX(1); opacity:1} 100%{transform:scaleX(1); opacity:0}}
+.fx-nyt-tekst{animation:fx-tekst-ind 7s ease-in-out infinite;}
+@keyframes fx-tekst-ind{0%,25%{opacity:0} 35%,88%{opacity:1} 100%{opacity:0}}
+
+/* Vanddråbe: flad uden beskyttelse, perler af med beskyttelse */
+.fx-draabe-flad{transform-box:fill-box; transform-origin:50% 100%; animation:fx-flad 6s ease-in infinite;}
+@keyframes fx-flad{0%{transform:translateY(-105px); opacity:0} 8%{opacity:1} 30%{transform:translateY(0) scale(1,1)} 42%,88%{transform:translateY(0) scale(2.4,.32); opacity:1} 100%{transform:translateY(0) scale(2.4,.32); opacity:0}}
+.fx-draabe-rul{transform-box:fill-box; transform-origin:50% 100%; animation:fx-rul 6s ease-in infinite;}
+@keyframes fx-rul{0%{transform:translateY(-105px); opacity:0} 8%{opacity:1} 30%{transform:translateY(0) scale(1,1)} 36%{transform:translateY(0) scale(1.12,.86)} 44%{transform:translate(0,0) scale(1,1)} 80%{transform:translate(120px,0); opacity:1} 86%,100%{transform:translate(130px,0); opacity:0}}
+.fx-snavs{animation:fx-snavs 6s linear infinite;}
+@keyframes fx-snavs{0%,40%{opacity:0} 50%,90%{opacity:1} 100%{opacity:0}}
+
+/* Polering: rondel kører hen over, ridser forsvinder */
+.fx-rondel{animation:fx-rondel 7s ease-in-out infinite;}
+@keyframes fx-rondel{0%,10%{transform:translateX(0)} 60%{transform:translateX(300px)} 70%,100%{transform:translateX(300px); opacity:0}}
+.fx-ridse{animation:7s linear infinite;}
+.fx-ridse.r1{animation-name:fx-r1}.fx-ridse.r2{animation-name:fx-r2}.fx-ridse.r3{animation-name:fx-r3}.fx-ridse.r4{animation-name:fx-r4}.fx-ridse.r5{animation-name:fx-r5}
+@keyframes fx-r1{0%,16%{opacity:1} 20%,92%{opacity:0} 100%{opacity:1}}
+@keyframes fx-r2{0%,24%{opacity:1} 28%,92%{opacity:0} 100%{opacity:1}}
+@keyframes fx-r3{0%,32%{opacity:1} 36%,92%{opacity:0} 100%{opacity:1}}
+@keyframes fx-r4{0%,40%{opacity:1} 44%,92%{opacity:0} 100%{opacity:1}}
+@keyframes fx-r5{0%,48%{opacity:1} 52%,92%{opacity:0} 100%{opacity:1}}
+
+/* Lysstråler der tegner sig selv */
+.fx-straale{stroke-dasharray:220; stroke-dashoffset:220; animation:fx-straale 5s ease-out infinite;}
+.fx-straale.s2{animation-delay:.9s}.fx-straale.s3{animation-delay:1.1s}.fx-straale.s4{animation-delay:1.3s}
+@keyframes fx-straale{0%{stroke-dashoffset:220; opacity:1} 40%,80%{stroke-dashoffset:0; opacity:1} 100%{stroke-dashoffset:0; opacity:0}}
+
+/* PPF: sten der rammer lakken */
+.fx-sten-ind{animation:fx-sten-ind 5s ease-in infinite;}
+@keyframes fx-sten-ind{0%{transform:translate(-70px,-90px); opacity:0} 8%{opacity:1} 35%{transform:translate(0,0)} 45%,100%{transform:translate(0,0); opacity:0}}
+.fx-sten-preller{animation:fx-sten-preller 5s ease-in infinite;}
+@keyframes fx-sten-preller{0%{transform:translate(-70px,-90px); opacity:0} 8%{opacity:1} 35%{transform:translate(0,0)} 60%{transform:translate(70px,-80px); opacity:1} 70%,100%{transform:translate(80px,-90px); opacity:0}}
+.fx-skade{animation:fx-skade 5s linear infinite;}
+@keyframes fx-skade{0%,34%{opacity:0} 36%,92%{opacity:1} 100%{opacity:0}}
+.fx-hel{animation:fx-hel 5s linear infinite;}
+@keyframes fx-hel{0%,34%{opacity:0} 36%{opacity:1} 75%,100%{opacity:0}}
+
+/* Folie der trækkes på og af */
+.fx-folie-wipe{animation:fx-folie 8s ease-in-out infinite;}
+@keyframes fx-folie{0%,8%{transform:scaleX(0)} 38%,60%{transform:scaleX(1)} 90%,100%{transform:scaleX(0)}}
+.fx-folie-tekst-paa{animation:fx-paa 8s linear infinite;}
+@keyframes fx-paa{0%,30%{opacity:0} 38%,60%{opacity:1} 66%,100%{opacity:0}}
+.fx-folie-tekst-af{animation:fx-af 8s linear infinite;}
+@keyframes fx-af{0%,80%{opacity:0} 88%,96%{opacity:1} 100%{opacity:0}}
+
+/* Lakrens: ler der glider og tager snavset med */
+.fx-ler{animation:fx-ler 7s ease-in-out infinite;}
+@keyframes fx-ler{0%,8%{transform:translateX(0)} 62%{transform:translateX(290px)} 72%,100%{transform:translateX(290px); opacity:0}}
+.fx-ler-snavs{animation:fx-ler-snavs 7s linear infinite;}
+@keyframes fx-ler-snavs{0%,20%{opacity:0} 50%,66%{opacity:1} 72%,100%{opacity:0}}
+
+/* Ozon */
+.fx-lugt{animation:fx-lugt 9s ease-in-out infinite;}
+.fx-lugt.l2{animation-delay:-.6s}.fx-lugt.l3{animation-delay:-1.2s}.fx-lugt.l4{animation-delay:-1.8s}.fx-lugt.l5{animation-delay:-.3s}
+@keyframes fx-lugt{0%{transform:translateY(0); opacity:1} 15%{transform:translateY(-6px)} 30%{transform:translateY(4px); opacity:1} 50%{transform:translateY(-3px); opacity:0} 92%{opacity:0} 100%{transform:translateY(0); opacity:1}}
+.fx-ozon{animation:fx-ozon 9s ease-in-out infinite;}
+@keyframes fx-ozon{0%,22%{opacity:0; transform:translateX(-30px)} 32%,58%{opacity:1; transform:translateX(0)} 66%,100%{opacity:0; transform:translateX(0)}}
+.fx-frisk{animation:fx-frisk 9s ease-in-out infinite;}
+@keyframes fx-frisk{0%,64%{opacity:0; transform:translateX(0)} 72%,88%{opacity:1} 96%,100%{opacity:0; transform:translateX(40px)}}
+.fx-fase{opacity:0; animation:9s linear infinite;}
+.fx-fase.f1{animation-name:fx-f1}.fx-fase.f2{animation-name:fx-f2}.fx-fase.f3{animation-name:fx-f3}
+@keyframes fx-f1{0%,22%{opacity:1} 26%,100%{opacity:0}}
+@keyframes fx-f2{0%,24%{opacity:0} 28%,60%{opacity:1} 64%,100%{opacity:0}}
+@keyframes fx-f3{0%,62%{opacity:0} 66%,96%{opacity:1} 100%{opacity:0}}
+
+/* Holdbarheds-søjler */
+.fx-soejle{transform-box:fill-box; transform-origin:left center; animation:fx-soejle 7s ease-out infinite;}
+.fx-soejle.b2{animation-delay:.4s}.fx-soejle.b3{animation-delay:.8s}
+@keyframes fx-soejle{0%{transform:scaleX(0)} 30%,100%{transform:scaleX(1)}}
+
+/* Trin for trin: hvert trin lyser op på skift */
+.fx-trin{list-style:none; margin:0; padding:0; counter-reset:fxtrin;}
+.fx-trin li{counter-increment:fxtrin; position:relative; padding:10px 12px 10px 52px; margin:0 0 8px; border:1px solid #E6E1D6; border-radius:10px; background:#FAF8F3; color:var(--text-muted); font-size:14.5px; line-height:1.45; animation:fx-trin 9s infinite; animation-delay:calc(var(--i) * 1.5s);}
+.fx-trin li strong{color:var(--navy);}
+.fx-trin li::before{content:counter(fxtrin); position:absolute; left:12px; top:50%; transform:translateY(-50%); width:28px; height:28px; border-radius:50%; background:#fff; border:2px solid var(--gold); color:var(--navy); font:700 14px/24px 'Inter',sans-serif; text-align:center; animation:fx-trin-tal 9s infinite; animation-delay:calc(var(--i) * 1.5s);}
+@keyframes fx-trin{0%,15%{background:var(--gold-light); border-color:var(--gold);} 18%,100%{background:#FAF8F3; border-color:#E6E1D6;}}
+@keyframes fx-trin-tal{0%,15%{background:var(--gold); color:#fff;} 18%,100%{background:#fff; color:var(--navy);}}
+
+@media (prefers-reduced-motion: reduce){
+  .fx *, .fx *::before{animation:none !important;}
+  .fx .fx-skjul-stille{display:none;}
+  .fx .fx-fase.f3{opacity:1;}
+}
+
+/* Samleside /behandlinger/ */
+.beh-liste{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px; margin:8px 0 34px;}
+.beh-kort{display:flex; flex-direction:column; gap:6px; background:#fff; border:1px solid #E6E1D6; border-radius:14px; padding:14px 16px 16px; transition:border-color .2s ease, transform .2s ease;}
+.beh-kort:hover{border-color:var(--gold); transform:translateY(-2px);}
+.beh-tegning{background:#FAF8F3; border-radius:10px; padding:10px; margin-bottom:6px; height:150px; display:flex; align-items:center;}
+.beh-tegning svg{width:100%; height:100%; display:block; font-family:'Inter',sans-serif;}
+.beh-kort .t{font-size:13px; font-weight:600;} .beh-kort .ts{font-size:11.5px; font-weight:500;} .beh-kort .th{font-size:14px; font-weight:700; fill:#101828;}
+.beh-kort strong{font-family:'Oswald',sans-serif; font-size:19px; color:var(--navy); font-weight:600;}
+.beh-kort span{font-size:14px; color:var(--text-muted); line-height:1.5;}
+.beh-kort em{font-style:normal; font-weight:600; font-size:14px; color:var(--gold-dark); margin-top:auto;}
+@media (prefers-reduced-motion: reduce){.beh-kort *{animation:none !important;}}
