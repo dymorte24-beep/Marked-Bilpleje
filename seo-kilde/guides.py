@@ -189,4 +189,68 @@ GUIDES = [
         ],
         "cta": "En bilplejer kan polere fine ridser væk og rense bilen indvendigt, så den er klar til afleveringen.",
     },
+    {
+        "slug": "hvad-er-keramisk-coating",
+        "type": "forklaring",
+        "kort": "Hvad er keramisk coating?",
+        "titel": "Hvad er keramisk coating? Sådan virker det på bilen | FindBilplejere.dk",
+        "beskrivelse": "Hvad er keramisk coating, hvordan virker det, og hvor længe holder det? Forklaret enkelt, så du ved, hvad du får, når en bilplejer coater din bil.",
+        "h1": "Hvad er keramisk coating?",
+        "intro": "Keramisk coating er en flydende lakbeskyttelse, der hærder til et hårdt, glat og glasagtigt lag oven på bilens lak. Det giver dyb glans, får vand og snavs til at glide af og beskytter lakken i flere år. Her er den enkle forklaring på, hvad det er, og hvad du skal vide, før du får det lavet.",
+        "brødtekst": """      <h2>Keramisk coating kort fortalt</h2>
+      <ul>
+        <li><strong>Hvad:</strong> en væske med keramiske stoffer (typisk siliciumdioxid, SiO2), der binder sig til lakken.</li>
+        <li><strong>Hvad gør den:</strong> lægger et tyndt, hårdt lag, der beskytter mod vejsalt, fugleklatter, UV-lys og snavs.</li>
+        <li><strong>Hvor længe holder den:</strong> typisk fra et til flere år, afhængigt af produktet og hvordan bilen bliver vasket.</li>
+        <li><strong>Hvem laver den:</strong> de fleste professionelle bilplejere. Det kræver et rent, tørt lokale og en grundig forbehandling af lakken.</li>
+      </ul>
+
+      <h2>Hvordan virker keramisk coating?</h2>
+      <p>Coatingen lægges på lakken som en tynd væske, panel for panel. Når den hærder, binder den sig til lakkens overflade og danner et lag, der er hårdere og glattere end lakken selv. Laget er så tyndt, at du ikke kan se det, men du kan mærke det: lakken føles glat som glas.</p>
+      <p>Fordi overfladen er så glat, får snavs og vand svært ved at hænge fast. Vandet perler af og tager meget af snavset med sig. Det kaldes en hydrofob effekt, og det er grunden til, at en coatet bil er langt nemmere at vaske.</p>
+
+      <h2>Sådan foregår en keramisk coating hos en bilplejer</h2>
+      <ul>
+        <li><strong>1. Grundig vask.</strong> Bilen bliver håndvasket, også fælge, dørkarme og sprækker.</li>
+        <li><strong>2. Lakrens.</strong> Med lakrens (clay) og rensemidler fjernes flyverust, tjære og andet, der sidder fast i lakken.</li>
+        <li><strong>3. Polering.</strong> Coatingen forsegler lakken, som den er. Derfor bliver fine ridser og swirls næsten altid poleret væk først, så de ikke bliver "låst inde" under coatingen.</li>
+        <li><strong>4. Affedtning.</strong> Alle rester af polermiddel og fedt fjernes, så coatingen kan binde ordentligt til lakken.</li>
+        <li><strong>5. Påføring.</strong> Coatingen lægges på panel for panel og poleres af med mikrofiber.</li>
+        <li><strong>6. Hærdning.</strong> Bilen skal stå tørt, mens coatingen hærder. Nogle bilplejere bruger varmelamper for at gøre det hurtigere.</li>
+      </ul>
+      <p>Derfor tager en keramisk coating typisk fra en hel dag til et par dage hos bilplejeren. Det meste af tiden går med forarbejdet, ikke med selve coatingen.</p>
+
+      <h2>Fordele ved keramisk coating</h2>
+      <ul>
+        <li><strong>Lettere at vaske.</strong> Snavs og insekter sidder løsere, og bilen bliver hurtigere ren.</li>
+        <li><strong>Beskytter mod vejsalt og fugleklatter.</strong> Laget tager imod, så lakken ikke bliver angrebet så hurtigt. <a href="/guide/vask-bilen-om-vinteren/">Læs om vinter og vejsalt</a>.</li>
+        <li><strong>Holder glansen.</strong> Lakken bliver ikke så hurtigt mat og falmet af sol og vejr.</li>
+        <li><strong>Holder længe.</strong> Hvor en voks holder uger til få måneder, holder en coating typisk i år.</li>
+      </ul>
+
+      <h2>Hvad keramisk coating ikke kan</h2>
+      <ul>
+        <li><strong>Den gør ikke bilen ridsefri.</strong> Den gør lakken mere modstandsdygtig over for fine vaskeridser, men nøgleridser og dybe ridser kan den ikke stoppe.</li>
+        <li><strong>Den stopper ikke stenslag.</strong> Vil du beskytte fronten mod stenslag, er det en lakbeskyttelsesfilm (PPF), du skal spørge efter.</li>
+        <li><strong>Bilen skal stadig vaskes.</strong> Den bliver bare meget nemmere at vaske, og den skal helst vaskes skånsomt.</li>
+      </ul>
+
+      <h2>Sådan passer du på en coatet bil</h2>
+      <ul>
+        <li>Lad coatingen hærde. Vask ikke bilen med sæbe den første tid efter behandlingen. Spørg bilplejeren, hvor længe.</li>
+        <li>Håndvask med en mild, pH-neutral bilshampoo. Undgå vaskehaller med børster, de slider på laget.</li>
+        <li>Få den efterset. Mange coatings holder bedst, hvis bilplejeren ser bilen igen og fornyer toplaget. Ved nogle produkter er det et krav for, at garantien gælder.</li>
+      </ul>
+
+      <h2>Er keramisk coating noget for min bil?</h2>
+      <p>Coating giver mest mening, hvis bilen er ny eller nyere, eller hvis du gerne vil holde den pæn i flere år uden at vokse den hele tiden. Er lakken mat eller fuld af ridser, starter man med en polering, og så kan coatingen holde resultatet. Skal bilen bare skinne til et salg, er en polering og en voks ofte nok. <a href="/guide/polering-eller-coating/">Se forskellen på polering, voks og coating</a>.</p>
+      <p>Spørg bilplejeren, hvilket produkt de bruger, hvor længe det holder, og hvad der er med i forarbejdet. En god bilplejer kigger på lakken først og fortæller ærligt, hvad der kan betale sig.</p>""",
+        "faq": [
+            ("Hvor længe holder keramisk coating?", "Typisk fra et til flere år. Det afhænger af produktet, af hvor meget bilen kører, og af hvordan den bliver vasket. Håndvask og jævnlige eftersyn får den til at holde længst."),
+            ("Kan man selv lægge keramisk coating på bilen?", "Der findes coatings til gør-det-selv, men resultatet står og falder med forarbejdet: vask, lakrens, polering og affedtning. Uden poleremaskine og et tørt lokale bliver det sjældent lige så godt, og ridser bliver låst inde under laget."),
+            ("Kan man køre bilen i vaskehal efter keramisk coating?", "Det kan man godt, men børstevask slider på laget og giver fine ridser. En håndvask med mild bilshampoo holder coatingen pæn længst."),
+            ("Hvad er forskellen på keramisk coating og lakforsegling?", "Begge beskytter lakken. En keramisk coating er hårdere og holder typisk i år. En lakforsegling (sealant) er lettere at lægge på og holder typisk i måneder."),
+        ],
+        "cta": "Find en bilplejer tæt på dig, der kan se på din lak og lave en keramisk coating, der holder.",
+    },
 ]

@@ -301,11 +301,20 @@ def byg_guide(g):
         ekstra = jsonld(artikel) + jsonld(faq_schema) + jsonld(krumme_schema)
         faq_blok = f"    <h2>Ofte stillede spørgsmål</h2>\n    {faq}\n\n"
     andre = [x["slug"] for x in GUIDES if x["slug"] != g["slug"]]
+    forklaring = g.get("type") == "forklaring"
+    if forklaring:
+        # "Hvad er X?"-sider søges i hele landet, så link til alle faste bysider.
+        alle = FYN_BYER_ORDEN + [k for k in BYER if k not in FYN_BYER_ORDEN]
+        by_blok = ("    <h2>Find en bilplejer nær dig</h2>\n    <div class=\"related-links\">\n      "
+                   + "\n      ".join(f'<a href="/bilpleje/{k}/">Bilpleje {esc(i_navn(BYER[k]))}</a>' for k in alle)
+                   + "\n    </div>\n\n")
+    else:
+        by_blok = "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
     side = (
         head(g["titel"], g["beskrivelse"], url, og_type="article", ekstra=ekstra)
         + "</head>\n<body>\n\n" + NAV + "\n"
         + '<section class="seo-page guide-artikel">\n  <div class="wrap">\n    ' + krumme + "\n\n"
-        + '    <p class="nb-eyebrow">Guide</p>\n'
+        + f'    <p class="nb-eyebrow">{"Forklaret enkelt" if forklaring else "Guide"}</p>\n'
         + f"    <h1>{esc(g['h1'])}</h1>\n"
         + f"    <p class=\"intro\">{g['intro']}</p>\n\n"
         + '    <div class="seo-text">\n' + g["brødtekst"] + "\n    </div>\n\n"
@@ -313,7 +322,7 @@ def byg_guide(g):
         + '    <div class="guide-cta">\n      <h2>Få en professionel til at gøre det ordentligt</h2>\n'
         + f"      <p>{esc(g['cta'])}</p>\n"
         + '      <a href="/#search" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
-        + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + by_blok
         + "    <h2>Flere guides</h2>\n    " + guide_links(andre) + "\n"
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )
