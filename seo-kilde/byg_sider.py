@@ -9,6 +9,7 @@ databasen af js/by-side.js, så den altid er opdateret.
 import json, os, html, math, re, shutil, urllib.request
 from byer import BYER, FYN_BYER_ORDEN, ANDRE_BYER_ORDEN, OMDIRIGERINGER
 from guides import GUIDES
+import figurer
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMÆNE = "https://findbilplejere.dk"
@@ -45,6 +46,7 @@ NAV = """<nav>
     <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
       <a href="/#search">Find en bilplejer</a>
+      <a href="/behandlinger/">Behandlinger</a>
       <a href="/guide/">Guides</a>
       <a href="/#shops">For bilplejere</a>
     </div>
@@ -54,7 +56,7 @@ NAV = """<nav>
 """
 
 FOOTER = """<footer>
-  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
 </footer>
 """
 
@@ -280,7 +282,10 @@ def byg_by(key):
 
 def byg_guide(g):
     url = f"/guide/{g['slug']}/"
-    krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", "/guide/"), (g["kort"], url)])
+    if g.get("type") == "forklaring":
+        krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Behandlinger", "/behandlinger/"), (g["kort"], url)])
+    else:
+        krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", "/guide/"), (g["kort"], url)])
     artikel = {
         "@context": "https://schema.org",
         "@type": "Article",
@@ -301,8 +306,12 @@ def byg_guide(g):
         ekstra = jsonld(artikel) + jsonld(faq_schema) + jsonld(krumme_schema)
         faq_blok = f"    <h2>Ofte stillede spørgsmål</h2>\n    {faq}\n\n"
     andre = [x["slug"] for x in GUIDES if x["slug"] != g["slug"]]
+    if g.get("type") == "forklaring":
+        andre.sort(key=lambda x: next(y for y in GUIDES if y["slug"] == x).get("type") != "forklaring")
     forklaring = g.get("type") == "forklaring"
+    brødtekst = figurer.indsæt(g["brødtekst"])
     if forklaring:
+        ekstra = '<link rel="stylesheet" href="/css/forklaring.css">\n' + ekstra
         # "Hvad er X?"-sider søges i hele landet, så link til alle faste bysider.
         alle = FYN_BYER_ORDEN + [k for k in BYER if k not in FYN_BYER_ORDEN]
         by_blok = ("    <h2>Find en bilplejer nær dig</h2>\n    <div class=\"related-links\">\n      "
@@ -317,13 +326,13 @@ def byg_guide(g):
         + f'    <p class="nb-eyebrow">{"Forklaret enkelt" if forklaring else "Guide"}</p>\n'
         + f"    <h1>{esc(g['h1'])}</h1>\n"
         + f"    <p class=\"intro\">{g['intro']}</p>\n\n"
-        + '    <div class="seo-text">\n' + g["brødtekst"] + "\n    </div>\n\n"
+        + '    <div class="seo-text">\n' + brødtekst + "\n    </div>\n\n"
         + faq_blok
         + '    <div class="guide-cta">\n      <h2>Få en professionel til at gøre det ordentligt</h2>\n'
         + f"      <p>{esc(g['cta'])}</p>\n"
         + '      <a href="/#search" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
         + by_blok
-        + "    <h2>Flere guides</h2>\n    " + guide_links(andre) + "\n"
+        + ("    <h2>Flere behandlinger forklaret</h2>\n" if forklaring else "    <h2>Flere guides</h2>\n") + "    " + guide_links(andre) + "\n"
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )
     skriv(f"guide/{g['slug']}/index.html", side)
@@ -596,7 +605,7 @@ def byg_guide_oversigt():
     krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Guides", url)])
     kort = '      <a class="guide-kort" href="/leasing/"><strong>Aflevering af leasingbil: 4 trin og tjekliste</strong><span>Skal leasing-, abonnements- eller lejebilen afleveres? Følg 4 trin, kryds af på tjeklisten, og find en bilplejer nær dig.</span></a>\n' + "\n".join(
         f'      <a class="guide-kort" href="/guide/{g["slug"]}/"><strong>{esc(g["h1"])}</strong><span>{esc(g["beskrivelse"])}</span></a>'
-        for g in GUIDES
+        for g in GUIDES if g.get("type") != "forklaring"
     )
     side = (
         head("Guides til bilpleje: vask, polering, coating og salg | FindBilplejere.dk",
@@ -607,11 +616,52 @@ def byg_guide_oversigt():
         + "    <h1>Guides til bilpleje</h1>\n"
         + '    <p class="intro">Korte, ærlige guides til dig, der vil passe godt på bilen. Skrevet af FindBilplejere.dk ud fra hvad professionelle bilplejere anbefaler.</p>\n\n'
         + '    <div class="guide-kort-liste">\n' + kort + "\n    </div>\n\n"
+        + '    <p class="seo-cta">Hvad er coating, polering og PPF? <a href="/behandlinger/">Se bilplejerens behandlinger forklaret</a>.</p>\n\n'
         + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + '    <p class="seo-cta">Vil du have sæsontips på mail? <a href="/tips">Tilmeld dig gratis her</a>.</p>\n'
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )
     skriv("guide/index.html", side)
+
+
+def byg_behandlinger():
+    """Samleside /behandlinger/: alle "Hvad er X?"-sider med en lille animeret tegning hver."""
+    url = "/behandlinger/"
+    krumme_schema, krumme = brødkrummer([("Forside", "/"), ("Behandlinger", url)])
+    import re
+    kort = []
+    for g in GUIDES:
+        if g.get("type") != "forklaring":
+            continue
+        m = re.search(r"<!--FIG:([a-z\-]+)-->", g["brødtekst"])
+        tegning = ""
+        if m:
+            tegning = re.search(r"<svg.*?</svg>", figurer.FIGURER[m.group(1)](), re.S).group(0)
+            tegning = tegning.replace('id="', 'id="h-').replace("url(#", "url(#h-")
+        kort.append(
+            f'      <a class="beh-kort" href="/guide/{g["slug"]}/"><div class="beh-tegning">{tegning}</div>'
+            f'<strong>{esc(g["kort"])}</strong><span>{esc(g["intro"].split(". ")[0])}.</span><em>Se forklaringen</em></a>'
+        )
+    liste = [{"@type": "ListItem", "position": i + 1, "url": f"{DOMÆNE}/guide/{g['slug']}/", "name": g["kort"]}
+             for i, g in enumerate(x for x in GUIDES if x.get("type") == "forklaring")]
+    samling = {"@context": "https://schema.org", "@type": "ItemList", "name": "Bilplejerens behandlinger forklaret", "itemListElement": liste}
+    side = (
+        head("Bilplejerens behandlinger forklaret: coating, polering, PPF og mere | FindBilplejere.dk",
+             "Hvad er keramisk coating, polering, PPF, lakforsegling, foliering, lakrens, ozon og solfilm? Se hver behandling forklaret enkelt med animerede tegninger.",
+             url, ekstra='<link rel="stylesheet" href="/css/forklaring.css">\n' + jsonld(samling) + jsonld(krumme_schema))
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
+        + '    <p class="nb-eyebrow">Forklaret enkelt</p>\n'
+        + "    <h1>Hvad laver en bilplejer?</h1>\n"
+        + '    <p class="intro">Coating, polering, PPF, lakrens? Her er bilplejerens behandlinger forklaret enkelt, med tegninger der viser, hvad der sker med bilen. Vælg den, du vil vide mere om.</p>\n\n'
+        + '    <div class="beh-liste">\n' + "\n".join(kort) + "\n    </div>\n\n"
+        + '    <div class="guide-cta">\n      <h2>Klar til at få det lavet?</h2>\n'
+        + "      <p>Find en bilplejer tæt på dig, og kontakt dem direkte. Det er gratis for dig.</p>\n"
+        + '      <a href="/#search" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
+        + '    <p class="seo-cta">Vil du have gode råd til vask, salg og aflevering? <a href="/guide/">Se vores guides</a>.</p>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
+    )
+    skriv("behandlinger/index.html", side)
 
 
 def omdirigeringer():
@@ -640,7 +690,7 @@ def byg_sitemap():
     """Sitemap med alle sider Google skal finde: forside, guides, faste bysider og
     statiske profiler (listen skrives af byg_profiler.js til profiler.json).
     Dynamiske bysider (bilpleje/by.html) er noindex og kommer ikke med."""
-    urls = [("/", None), ("/tips", None), ("/leasing/", OPDATERET), ("/guide/", OPDATERET)]
+    urls = [("/", None), ("/tips", None), ("/leasing/", OPDATERET), ("/guide/", OPDATERET), ("/behandlinger/", OPDATERET)]
     urls += [(f"/guide/{g['slug']}/", OPDATERET) for g in GUIDES]
     urls += [(f"/bilpleje/{k}/", OPDATERET) for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
@@ -661,6 +711,7 @@ if __name__ == "__main__":
     for g in GUIDES:
         byg_guide(g)
     byg_guide_oversigt()
+    byg_behandlinger()
     byg_leasing()
     byg_leasing_tak()
     byg_sitemap()
