@@ -74,7 +74,7 @@ BYER = {
             ("Hvad koster bilpleje i Odense?", "Prisen afhænger af bilens størrelse, stand og hvad du vil have lavet. En udvendig håndvask koster typisk langt mindre end en polering eller en keramisk coating. Kontakt et par bilplejere direkte og beskriv din bil, så får du den mest præcise pris."),
             ("Hvad er forskellen på en vask, en polering og en coating?", "En vask fjerner snavs. En polering fjerner fine ridser og mat lak, så lakken skinner igen. En coating er et beskyttende lag oven på lakken, der gør bilen lettere at holde ren og beskytter mod vejsalt og vejr i måneder eller år."),
             ("Hvor holder keramisk coating i Odense?", "En keramisk coating holder typisk fra et til flere år, afhængigt af produktet, og hvordan bilen bliver vasket bagefter. Spørg bilplejeren, hvor længe deres coating holder, og hvordan du bedst vedligeholder den. Mange anbefaler en blid håndvask uden vaskehal."),
-            ("Kan jeg få min bil rengjort indvendigt i Odense?", "Ja. Bilplejerne i Odense tilbyder indvendig rengøring af bil, fx støvsugning, rens af sæder og tæpper og fjernelse af lugt. Se ydelserne på den enkelte bilplejers profil, og kontakt dem direkte."),
+            ("Kan jeg få indvendig rengøring af bil i Odense og på Fyn?", "Ja. Bilplejerne i Odense og på Fyn tilbyder indvendig rengøring af bil, fx støvsugning, rens af sæder og tæpper og fjernelse af lugt. Se ydelserne på den enkelte bilplejers profil, og kontakt dem direkte."),
             ("Hvordan finder jeg billig bilpleje i Odense?", "Vælg kun de ydelser bilen har brug for, tøm bilen inden, og spørg efter en fast pakke. Kontakt gerne et par bilplejere direkte og beskriv bilen ens, så kan du sammenligne priserne. Det koster ikke noget at søge på FindBilplejere.dk."),
             ("Hvor ofte bør jeg få min bil plejet?", "De fleste har godt af en grundig rengøring et par gange om året, især før og efter vinteren, hvor vejsalt slider på lak og undervogn. Kører du meget, eller holder bilen udendørs, kan det betale sig oftere."),
             ("Kan en bilplejer komme ud til mig i Odense?", "Ja, nogle bilplejere tilbyder mobil bilpleje og kommer hjem til dig eller på arbejdspladsen. De er markeret med \"Kommer ud til dig\" i listen. Se på den enkelte bilplejers profil, hvilket område de dækker."),
@@ -90,10 +90,10 @@ BYER = {
         "beskrivelse": "Find bilpleje i Svendborg, Faaborg og på Sydfyn: rengøring af bil, indvendig rengøring, bilvask og polering. Kontakt lokale bilplejere direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Svendborg og Faaborg",
         "afstand_fra": ["Svendborg", "Faaborg", "Kværndrup", "Gudme"],
-        "intro": "Find en bilplejer i Svendborg og på Sydfyn, også hvis du bor i Faaborg, på Tåsinge eller i Ollerup, Skårup eller Vester Skerninge. Se ydelser og kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
+        "intro": "Find en bilplejer til bilvask, rengøring af bil og polering i Svendborg og på Sydfyn, også hvis du bor i Faaborg, på Tåsinge eller i Ollerup, Skårup eller Vester Skerninge. Se ydelser og kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
             ("Havneby, salt luft og bakker", """      <p>Svendborg ligger helt ned til Svendborgsund, og mange bor tæt på vandet. Den salte luft fra havet og vejsaltet om vinteren er en hård kombination for lak, fælge og undervogn. En grundig vask og et beskyttende lag voks eller coating gør stor forskel for, hvor længe bilen holder sig pæn.</p>
-      <p>Om sommeren kommer mange turister og sejlere til byen, og mange lokale bruger bilen til at trække båd eller campingvogn. Har du kørt ned ad en slæbested-rampe med saltvand, så skyl bilen og trailerens hjul godt bagefter.</p>"""),
+      <p>Om sommeren kommer mange turister og sejlere til byen, og mange lokale bruger bilen til at trække båd eller campingvogn. Har du kørt ned ad en slæbested-rampe med saltvand, så skyl bilen og trailerens hjul godt bagefter. En vaskehal i Svendborg fjerner det groveste, men en bilvask i hånden kommer ind alle steder.</p>"""),
             ("Faaborg: landeveje, mudder og kystluft", """      <p>Omkring Faaborg kører de fleste på landeveje mellem marker, skov og Svanninge Bakker. Det betyder mudder, grus og jord i hjulkasser og på dørkarme, især i efteråret og vinteren. Ved kysten kommer den salte havluft oveni.</p>
       <p>En grundig undervognsvask og en rens af hjulkasserne fjerner det, du ikke selv kan se. Og en god indvendig rens tager det sand og den jord, der bliver båret ind i bilen. Der er endnu ingen bilplejer med adresse i selve Faaborg på FindBilplejere.dk, men der er cirka 20 km til både Svendborg og Årslev, og nogle bilplejere kører ud.</p>"""),
             ("Rengøring og polering af bil på Sydfyn", YDELSER),
@@ -114,7 +114,7 @@ BYER = {
         "beskrivelse": "Find bilpleje i Ringe og på Midtfyn: rengøring af bil indvendig og udvendig, bilvask, polering og klargøring. Kontakt bilplejeren direkte, gratis.",
         "h1": "Bilpleje og rengøring af bil i Ringe og på Midtfyn",
         "afstand_fra": ["Ringe", "Årslev", "Kværndrup", "Ryslinge"],
-        "intro": "Find en bilplejer i Ringe og på Midtfyn, fx Kværndrup, Ryslinge, Årslev og Nr. Lyndelse. Se ydelser og kontakt bilplejeren direkte. Gratis og uden mellemled.",
+        "intro": "Find en bilplejer til rengøring af bil, bilvask og polering i Ringe og på Midtfyn, fx Kværndrup, Ryslinge, Årslev og Nr. Lyndelse. Se ydelser og kontakt bilplejeren direkte. Gratis og uden mellemled.",
         "sektioner": [
             ("Midt på Fyn, midt mellem det hele", """      <p>Ringe ligger midt på Fyn ved motorvejen mellem Odense og Svendborg, og mange herfra pendler i begge retninger. Det betyder mange kilometer, og både motorvej og landeveje sætter deres spor på lakken.</p>
       <p>Fra Ringe er der kort vej til bilplejere både i byen, i Årslev og i Odense. Vi viser dem sorteret efter afstand, så du kan vælge den, der passer dig bedst.</p>"""),
@@ -198,11 +198,11 @@ BYER["vestfyn"] = {
     "beskrivelse": "Bilpleje, rengøring og polering af bil på Vestfyn: Middelfart, Assens, Aarup, Glamsbjerg og Vissenbjerg. Se afstand til nærmeste bilplejer. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Vestfyn",
     "afstand_fra": ["Middelfart", "Assens", "Aarup", "Glamsbjerg", "Vissenbjerg", "Haarby"],
-    "intro": "Bor du i Middelfart, Assens, Aarup, Glamsbjerg, Vissenbjerg eller Haarby, finder du her de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "intro": "Skal bilen gøres ren eller poleres, og bor du i Middelfart, Assens, Aarup, Glamsbjerg, Vissenbjerg eller Haarby? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Ærligt svar: få bilplejere på Vestfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse på Vestfyn på FindBilplejere.dk. Derfor har vi samlet Middelfart, Assens og oplandet på én side i stedet for at lave en tom side for hver by. Tabellen ovenfor viser, hvor langt der er fra din by til de nærmeste bilplejere, så du kan se, om turen er værd at tage, eller om du skal vælge en, der kommer ud til dig.</p>
       <p>Fra det meste af Vestfyn er der 20 til 40 km til bilplejerne i Odense og Årslev. Mange afleverer bilen om morgenen på vej til arbejde og henter den igen om eftermiddagen.</p>"""),
-        ("Middelfart: pendlerbil over Lillebælt", """      <p>Mange i Middelfart kører dagligt over Lillebæltsbroen til Fredericia, Kolding og Vejle. Det giver mange kilometer på motorvejen, og det kan ses på lakken: stenslag, insekter, tjære og vejsalt. En professionel vask og en beskyttelse af lakken holder bilen pæn, også når den bliver brugt meget. <a href="/guide/polering-eller-coating/">Læs om forskellen på voks og coating</a>.</p>
+        ("Middelfart og Strib: pendlerbil over Lillebælt", """      <p>Mange i Middelfart og Strib kører dagligt over Lillebæltsbroen til Fredericia, Kolding og Vejle. Det giver mange kilometer på motorvejen, og det kan ses på lakken: stenslag, insekter, tjære og vejsalt. En professionel vask og en beskyttelse af lakken holder bilen pæn, også når den bliver brugt meget. <a href="/guide/polering-eller-coating/">Læs om forskellen på voks og coating</a>.</p>
       <p>Arbejder du i Trekantområdet, kan en bilplejer i Jylland også ligge tæt på din arbejdsplads. Søg på din arbejdsby på forsiden.</p>"""),
         ("Assens og oplandet: kystluft og markveje", """      <p>Assens ligger ud til Lillebælt med havn og lystbådehavn, og oplandet omkring Glamsbjerg, Haarby og Aarup er præget af landbrug. Bilerne kører både i salt kystluft og på veje med jord og grus fra markerne. Det kan betale sig at få bilen vasket grundigt et par gange om året og få lakken beskyttet med voks eller coating, så snavset ikke sidder så hårdt fast.</p>"""),
         ("Hvad kan en bilplejer hjælpe med?", YDELSER),
@@ -224,7 +224,7 @@ BYER["nordfyn"] = {
     "beskrivelse": "Bilpleje, rengøring og polering af bil på Nordfyn: Bogense, Otterup og Søndersø. Se afstand til nærmeste bilplejer, og kontakt dem direkte. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Nordfyn",
     "afstand_fra": ["Bogense", "Otterup", "Søndersø", "Morud"],
-    "intro": "Bor du i Bogense, Otterup, Søndersø eller Morud, finder du her de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
+    "intro": "Skal bilen gøres ren eller poleres, og bor du i Bogense, Otterup, Søndersø eller Morud? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Ærligt svar: ingen bilplejer på Nordfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse på Nordfyn på FindBilplejere.dk. Derfor har vi én side for hele Nordfyn i stedet for en tom side pr. by. Fra Otterup og Søndersø er der kun omkring 20 km til bilplejerne i Odense N og Odense NV, og fra Bogense knap 30 km.</p>
       <p>Mange på Nordfyn arbejder i Odense. Så er det nemt at aflevere bilen hos en bilplejer i den nordlige del af byen om morgenen og hente den efter arbejde.</p>"""),
@@ -247,11 +247,11 @@ BYER["ostfyn"] = {
     "beskrivelse": "Bilpleje, rengøring af bil og polering af bil på Østfyn: Nyborg, Kerteminde, Munkebo, Langeskov og Ullerslev. Se nærmeste bilplejer. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Østfyn",
     "afstand_fra": ["Nyborg", "Kerteminde", "Munkebo", "Langeskov", "Ullerslev"],
-    "intro": "Bor du i Nyborg, Kerteminde, Munkebo, Langeskov eller Ullerslev, finder du her de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
+    "intro": "Skal bilen gøres ren eller poleres, og bor du i Nyborg, Kerteminde, Munkebo, Langeskov eller Ullerslev? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Ærligt svar: ingen bilplejer på Østfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse i Nyborg eller Kerteminde på FindBilplejere.dk. Derfor har vi én side for Østfyn i stedet for en tom side pr. by. Fra Munkebo og Langeskov er der under 15 km til bilplejerne i Odense, og fra Nyborg og Kerteminde 25 til 30 km.</p>"""),
-        ("Nyborg: mange kilometer ved Storebælt", """      <p>Mange i Nyborg pendler over Storebæltsbroen eller ad E20 mod Odense og Jylland. Mange kilometer på motorvejen betyder stenslag og fine ridser i fronten, insekter om sommeren og et tykt lag salt om vinteren. En bilplejer kan rense fronten for insekter og tjære, polere fine ridser væk og lægge en coating eller voks på, så bilen er nemmere at vaske selv mellem besøgene.</p>"""),
-        ("Kerteminde: salt havluft", """      <p>Kerteminde ligger ved fjorden og Storebælt, og mange bor tæt på vandet. Havluften indeholder salt, som sætter sig på lak og blanke metaldele, og om vinteren kommer vejsaltet oveni. En regelmæssig vask fjerner saltet, før det gør skade. <a href="/guide/vask-bilen-om-vinteren/">Se vores guide til vinter-vask</a>.</p>"""),
+        ("Rengøring og polering af bil i Nyborg", """      <p>Mange i Nyborg pendler over Storebæltsbroen eller ad E20 mod Odense og Jylland. Mange kilometer på motorvejen betyder stenslag og fine ridser i fronten, insekter om sommeren og et tykt lag salt om vinteren. En bilplejer kan stå for rengøring af bilen indvendigt og udvendigt, rense fronten for insekter og tjære, polere fine ridser væk og lægge en coating eller voks på, så bilen er nemmere at vaske selv mellem besøgene.</p>"""),
+        ("Bilrengøring i Kerteminde: salt havluft", """      <p>Kerteminde ligger ved fjorden og Storebælt, og mange bor tæt på vandet. Havluften indeholder salt, som sætter sig på lak og blanke metaldele, og om vinteren kommer vejsaltet oveni. En regelmæssig vask fjerner saltet, før det gør skade. <a href="/guide/vask-bilen-om-vinteren/">Se vores guide til vinter-vask</a>.</p>"""),
         ("Hvad kan en bilplejer hjælpe med?", YDELSER),
     ],
     "faq": [
@@ -271,7 +271,7 @@ BYER["aarhus"] = {
     "beskrivelse": "Find bilpleje og autopleje i Aarhus: rengøring af bil, polering af bil, klargøring og coating i Aarhus, Brabrand og Højbjerg. Kontakt bilplejeren direkte. Gratis.",
     "h1": "Bilpleje og rengøring af bil i Aarhus",
     "afstand_fra": ["Aarhus", "Brabrand", "Højbjerg", "Åbyhøj", "Risskov", "Tilst"],
-    "intro": "Her finder du bilplejere i Aarhus og omegn, fra Brabrand og Tilst i vest til Højbjerg i syd og Risskov i nord. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "intro": "Søger du bilpleje, autopleje eller rengøring af bil i Aarhus? Her finder du bilplejere i Aarhus og omegn, fra Brabrand og Tilst i vest til Højbjerg i syd og Risskov i nord. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Bilpleje i hele Aarhus", """      <p>Aarhus er Danmarks næststørste by, og bilplejerne ligger spredt fra centrum til forstæderne. Nogle har værksted i erhvervsområderne i Brabrand og Højbjerg, andre er mobile og kommer ud til dig hjemme eller på arbejdspladsen. Vi viser altid de bilplejere, der ligger tættest på, så du ikke skal krydse byen.</p>
       <p>Bor du i midtbyen uden egen garage, kan en mobil bilplejer være en god løsning. De er markeret med "Kommer ud til dig" i listen.</p>"""),
