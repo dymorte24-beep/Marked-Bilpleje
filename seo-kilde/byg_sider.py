@@ -608,12 +608,12 @@ def byg_guide_oversigt():
         for g in GUIDES if g.get("type") != "forklaring"
     )
     side = (
-        head("Guides til bilpleje: vask, polering, coating og salg | FindBilplejere.dk",
-             "Gratis guides til bilejere: vask om vinteren, polering eller coating, klargøring før salg og aflevering af leasingbil.", url,
+        head("Guides til bilpleje og rengøring af bil: vask, polering og klargøring | FindBilplejere.dk",
+             "Gratis guides til bilejere: rengøring af bil, bilvask om vinteren, polering eller coating, klargøring af bil før salg og aflevering af leasingbil.", url,
              ekstra=jsonld(krumme_schema))
         + "</head>\n<body>\n\n" + NAV + "\n"
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
-        + "    <h1>Guides til bilpleje</h1>\n"
+        + "    <h1>Guides til bilpleje og rengøring af bil</h1>\n"
         + '    <p class="intro">Korte, ærlige guides til dig, der vil passe godt på bilen. Skrevet af FindBilplejere.dk ud fra hvad professionelle bilplejere anbefaler.</p>\n\n'
         + '    <div class="guide-kort-liste">\n' + kort + "\n    </div>\n\n"
         + '    <p class="seo-cta">Hvad er coating, polering og PPF? <a href="/behandlinger/">Se bilplejerens behandlinger forklaret</a>.</p>\n\n'
