@@ -187,7 +187,7 @@ def butikker():
     global _BUTIKKER
     if _BUTIKKER is None:
         req = urllib.request.Request(
-            SUPABASE_URL + "/rest/v1/shops?select=name,city,services,profile_url&godkendt=eq.true",
+            SUPABASE_URL + "/rest/v1/shops?select=name,city,services,profile_url,review_rating,review_count,review_source,review_visible&godkendt=eq.true",
             headers={"apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY})
         try:
             alle = json.load(urllib.request.urlopen(req, timeout=20))
@@ -244,10 +244,67 @@ def by_links(udelad):
     return '<div class="related-links">\n      ' + "\n      ".join(out) + "\n    </div>"
 
 
-def nabo_links(naboer):
-    out = [f'<a href="/bilpleje/{k}/">Bilpleje i {esc(n)}</a>' for k, n in naboer]
-    out.append('<a href="/bilpleje/odense/">Bilpleje i Odense</a>')
+def side_geo(key):
+    return geo(BYER[key].get("origin", key))
+
+
+def nabo_links(key, antal=5):
+    """De nærmeste andre bysider på samme landsdel (kun sider vi selv har)."""
+    g = side_geo(key)
+    andre = []
+    for k in BYER:
+        if k == key:
+            continue
+        gk = side_geo(k)
+        if g and gk and landsdel(gk["nr"]) == landsdel(g["nr"]):
+            andre.append((km(g, gk), k))
+    out = [f'<a href="/bilpleje/{k}/">Bilpleje {esc(i_navn(BYER[k]))}</a>' for _, k in sorted(andre)[:antal]]
+    if not out:
+        out = ['<a href="/bilpleje/odense/">Bilpleje i Odense</a>', '<a href="/bilpleje/aarhus/">Bilpleje i Aarhus</a>']
     return '<div class="related-links">\n      ' + "\n      ".join(out) + "\n    </div>"
+
+
+BEDST_MIN_ANTAL, BEDST_MIN_STJERNER, BEDST_KM = 5, 4.0, 40
+
+
+def bedst_bedoemte(key):
+    """Ærlig liste over de bedst bedømte bilplejere tæt på byen, efter Trustpilot."""
+    b = BYER[key]
+    g = side_geo(key)
+    if not g:
+        return ""
+    kandidater = []
+    for s in butikker():
+        if not s.get("review_visible") or (s.get("review_source") or "").lower() != "trustpilot":
+            continue
+        try:
+            st, n = float(s.get("review_rating") or 0), int(s.get("review_count") or 0)
+        except (TypeError, ValueError):
+            continue
+        if n < BEDST_MIN_ANTAL or st < BEDST_MIN_STJERNER:
+            continue
+        if landsdel(s["_geo"]["nr"]) != landsdel(g["nr"]):
+            continue
+        afst = km(g, s["_geo"])
+        if afst > BEDST_KM:
+            continue
+        kandidater.append((-st, -n, afst, s))
+    if not kandidater:
+        return ""
+    rækker = []
+    for i, (_, _, afst, s) in enumerate(sorted(kandidater, key=lambda x: x[:3])[:5], 1):
+        navn = esc(s["name"])
+        if s.get("profile_url"):
+            navn = f'<a href="/{esc(s["profile_url"])}">{navn}</a>'
+        st = f'{float(s["review_rating"]):.1f}'.replace(".", ",")
+        sted = "i byen" if afst < 3 else f"{afst} km væk"
+        rækker.append(f'        <li><strong>{navn}</strong> ({esc(s["city"])}, {sted}): {st} af 5 stjerner på Trustpilot ud fra {int(s["review_count"])} anmeldelser</li>')
+    return (
+        f"    <h2>Bedst bedømte bilplejere {esc(i_navn(b))} og omegn</h2>\n"
+        '    <div class="seo-text">\n      <ol class="bedst-liste">\n' + "\n".join(rækker) + "\n      </ol>\n"
+        f'      <p class="seo-note">Sorteret efter bedømmelse på Trustpilot. Vi viser kun bilplejere inden for {BEDST_KM} km med mindst {BEDST_MIN_ANTAL} anmeldelser og {int(BEDST_MIN_STJERNER)} stjerner. Pladsen på listen afgøres kun af anmeldelserne.</p>\n'
+        "    </div>\n\n"
+    )
 
 
 def byg_by(key):
@@ -268,11 +325,12 @@ def byg_by(key):
         + f'    <div id="cityContent" data-static data-city="{b.get('origin', key)}">\n      <p class="intro">Henter bilplejere…</p>\n    </div>\n'
         + f'    <p class="seo-note">Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
         + afstand_tabel(b)
+        + bedst_bedoemte(key)
         + sektioner
         + f"    <h2>Ofte stillede spørgsmål om bilpleje og rengøring af bil {esc(i_navn(b))}</h2>\n    {faq}\n\n"
         + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(b.get("guides", [g["slug"] for g in GUIDES][:3])) + "\n\n"
         + (("    <h2>Bilpleje og rengøring af bil i andre byer på Fyn</h2>\n    " + by_links(key)) if key in FYN_BYER_ORDEN
-           else ("    <h2>Bilpleje i nærheden</h2>\n    " + nabo_links(b.get("naboer", []))))
+           else ("    <h2>Bilpleje i nærheden</h2>\n    " + nabo_links(key)))
         + "\n\n"
         + f'    <p class="seo-cta">Er du bilplejer {esc(i_navn(b))}? <a href="/#shops">Bliv listet gratis på FindBilplejere.dk</a>.</p>\n'
         + "  </div>\n</section>\n\n" + FOOTER + "\n" + BY_SCRIPTS + "\n</body>\n</html>\n"
