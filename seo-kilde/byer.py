@@ -318,3 +318,9 @@ BYER["herning"] = {
     "guides": ["polering-eller-coating", "klargoering-foer-salg", "aflevering-af-leasingbil", "vask-bilen-om-vinteren"],
     "naboer": [("vinderup", "Vinderup"), ("aarhus", "Aarhus")],
 }
+
+# ---------- Byer med mindst én live bilplejer (egen tekst i byer_flere.py) ----------
+from byer_flere import sider as _flere
+for _k, _b in _flere(YDELSER, FAQ_GRATIS).items():
+    BYER[_k] = _b
+    ANDRE_BYER_ORDEN.append(_k)
