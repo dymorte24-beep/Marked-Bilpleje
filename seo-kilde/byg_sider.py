@@ -269,9 +269,9 @@ def byg_by(key):
         + f'    <p class="seo-note">Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
         + afstand_tabel(b)
         + sektioner
-        + f"    <h2>Ofte stillede spørgsmål om bilpleje {esc(i_navn(b))}</h2>\n    {faq}\n\n"
+        + f"    <h2>Ofte stillede spørgsmål om bilpleje og rengøring af bil {esc(i_navn(b))}</h2>\n    {faq}\n\n"
         + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(b.get("guides", [g["slug"] for g in GUIDES][:3])) + "\n\n"
-        + (("    <h2>Bilpleje i andre byer på Fyn</h2>\n    " + by_links(key)) if key in FYN_BYER_ORDEN
+        + (("    <h2>Bilpleje og rengøring af bil i andre byer på Fyn</h2>\n    " + by_links(key)) if key in FYN_BYER_ORDEN
            else ("    <h2>Bilpleje i nærheden</h2>\n    " + nabo_links(b.get("naboer", []))))
         + "\n\n"
         + f'    <p class="seo-cta">Er du bilplejer {esc(i_navn(b))}? <a href="/#shops">Bliv listet gratis på FindBilplejere.dk</a>.</p>\n'
@@ -318,7 +318,7 @@ def byg_guide(g):
                    + "\n      ".join(f'<a href="/bilpleje/{k}/">Bilpleje {esc(i_navn(BYER[k]))}</a>' for k in alle)
                    + "\n    </div>\n\n")
     else:
-        by_blok = "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        by_blok = "    <h2>Find bilpleje og rengøring af bil på Fyn</h2>\n    " + by_links(None) + "\n\n"
     side = (
         head(g["titel"], g["beskrivelse"], url, og_type="article", ekstra=ekstra)
         + "</head>\n<body>\n\n" + NAV + "\n"
@@ -517,7 +517,7 @@ def byg_leasing():
         + LEASING_MAILBOKS
         + "    <h2>Klargøring af leasingbil før aflevering</h2>\n    <div class=\"seo-text\">\n" + L.SEO_TEKST + "\n    </div>\n\n"
         + f"    <h2>Ofte stillede spørgsmål om aflevering af leasingbil</h2>\n    {faq}\n\n"
-        + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + "    <h2>Find bilpleje og rengøring af bil på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + "    <h2>Læs også</h2>\n    " + guide_links(["aflevering-af-leasingbil", "klargoering-foer-salg", "polering-eller-coating"]) + "\n\n"
         + '    <div class="ls-partner">\n'
           '      <h2>Udlejer eller sælger du biler?</h2>\n'
@@ -608,16 +608,16 @@ def byg_guide_oversigt():
         for g in GUIDES if g.get("type") != "forklaring"
     )
     side = (
-        head("Guides til bilpleje: vask, polering, coating og salg | FindBilplejere.dk",
-             "Gratis guides til bilejere: vask om vinteren, polering eller coating, klargøring før salg og aflevering af leasingbil.", url,
+        head("Guides til bilpleje og rengøring af bil: vask, polering og klargøring | FindBilplejere.dk",
+             "Gratis guides til bilejere: rengøring af bil, bilvask om vinteren, polering eller coating, klargøring af bil før salg og aflevering af leasingbil.", url,
              ekstra=jsonld(krumme_schema))
         + "</head>\n<body>\n\n" + NAV + "\n"
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
-        + "    <h1>Guides til bilpleje</h1>\n"
+        + "    <h1>Guides til bilpleje og rengøring af bil</h1>\n"
         + '    <p class="intro">Korte, ærlige guides til dig, der vil passe godt på bilen. Skrevet af FindBilplejere.dk ud fra hvad professionelle bilplejere anbefaler.</p>\n\n'
         + '    <div class="guide-kort-liste">\n' + kort + "\n    </div>\n\n"
         + '    <p class="seo-cta">Hvad er coating, polering og PPF? <a href="/behandlinger/">Se bilplejerens behandlinger forklaret</a>.</p>\n\n'
-        + "    <h2>Find en bilplejer på Fyn</h2>\n    " + by_links(None) + "\n\n"
+        + "    <h2>Find bilpleje og rengøring af bil på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + '    <p class="seo-cta">Vil du have sæsontips på mail? <a href="/tips">Tilmeld dig gratis her</a>.</p>\n'
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )

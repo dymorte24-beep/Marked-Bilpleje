@@ -48,10 +48,10 @@ GUIDES = [
     },
     {
         "slug": "vask-bilen-om-vinteren",
-        "kort": "Vask bilen om vinteren",
-        "titel": "Vask bilen om vinteren: sådan beskytter du den mod vejsalt | FindBilplejere.dk",
-        "beskrivelse": "Hvor ofte skal bilen vaskes om vinteren, og hvordan undgår du rust og ridser fra vejsalt? En enkel guide til vinter-vask.",
-        "h1": "Vask bilen om vinteren: sådan beskytter du den mod vejsalt",
+        "kort": "Bilvask om vinteren",
+        "titel": "Bilvask om vinteren: sådan beskytter du bilen mod vejsalt | FindBilplejere.dk",
+        "beskrivelse": "Hvor ofte skal bilen vaskes om vinteren, og hvordan undgår du rust og ridser fra vejsalt? En enkel guide til bilvask og vask af bilen om vinteren.",
+        "h1": "Bilvask om vinteren: sådan beskytter du bilen mod vejsalt",
         "intro": "Mange lader bilen være beskidt hele vinteren, fordi det alligevel bliver snavset igen. Men det er netop om vinteren, vasken gør mest gavn. Her er hvorfor, og hvordan du gør det rigtigt.",
         "brødtekst": """      <h2>Hvorfor er vejsalt så slemt?</h2>
       <p>Vejsalt blandet med vand og snavs bliver til en saltlage, der sætter sig i alle sprækker, på undervognen, i hjulkasserne og på bremserne. Salt får metal til at ruste hurtigere, og en lille skade i lakken, fx et stenslag, kan blive til en rustplet, hvis saltet får lov at sidde.</p>
@@ -84,9 +84,9 @@ GUIDES = [
     {
         "slug": "polering-eller-coating",
         "kort": "Polering eller coating?",
-        "titel": "Polering, voks eller coating: hvad er forskellen? | FindBilplejere.dk",
-        "beskrivelse": "Hvad er forskellen på polering, voks og keramisk coating, og hvad skal du vælge til din bil? Forklaret enkelt.",
-        "h1": "Polering, voks eller coating: hvad er forskellen?",
+        "titel": "Polering af bil, voks eller coating: hvad er forskellen? | FindBilplejere.dk",
+        "beskrivelse": "Hvad er forskellen på polering af bil, voks og keramisk coating, og hvad skal du vælge til din bil? Forklaret enkelt.",
+        "h1": "Polering af bil, voks eller coating: hvad er forskellen?",
         "intro": "Polering, voks, sealant og keramisk coating bliver ofte blandet sammen. De gør noget helt forskelligt. Her er den korte forklaring, så du ved, hvad du skal spørge efter hos bilplejeren.",
         "brødtekst": """      <h2>Polering: fjerner ridser og giver glansen tilbage</h2>
       <p>En polering fjerner et meget tyndt lag af lakken med en poleremaskine og polermiddel. Det tager fine ridser, swirls (de runde ridser, du ser i solen) og mat, oxideret lak væk. Bagefter skinner lakken som ny.</p>
@@ -120,10 +120,10 @@ GUIDES = [
     },
     {
         "slug": "klargoering-foer-salg",
-        "kort": "Klargør bilen før salg",
-        "titel": "Klargør bilen før salg: tjekliste der gør den lettere at sælge | FindBilplejere.dk",
-        "beskrivelse": "Skal du sælge din bil? Med en grundig rengøring, polering og gode billeder ser bilen bedre ud for køberne. Her er tjeklisten.",
-        "h1": "Klargør bilen før salg: tjekliste der gør den lettere at sælge",
+        "kort": "Klargøring af bil før salg",
+        "titel": "Klargøring af bil før salg: tjekliste der gør den lettere at sælge | FindBilplejere.dk",
+        "beskrivelse": "Skal du sælge din bil? Med klargøring af bilen, en grundig rengøring, polering og gode billeder ser bilen bedre ud for køberne. Her er tjeklisten.",
+        "h1": "Klargøring af bil før salg: tjekliste der gør den lettere at sælge",
         "intro": "Købere bedømmer en brugt bil på få sekunder ud fra billederne. En ren, duftfri bil med skinnende lak ser bedre vedligeholdt ud og vækker tillid. Her er, hvad du skal gøre, før bilen sættes til salg.",
         "brødtekst": """      <h2>1. Gør bilen ren indvendig</h2>
       <p>Det indvendige betyder ofte mest. Støvsug alt, også under sæderne og i bagagerummet. Rens plast, rat og gearknop, og fjern pletter fra sæder og loft. Fjern alle personlige ting, så køberen kan se sig selv i bilen.</p>
