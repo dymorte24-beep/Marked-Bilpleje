@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
 <title>MN Auto Care – bilpleje i Odense N | FindBilplejere.dk</title>
 <meta name="description" content="Professionel bilpleje og klargøring for erhverv i Odense" id="metaDescription">
@@ -301,8 +302,13 @@
     </div>
   <div class="profile-section pf-card">
     <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Nistedvej 48, 5270 Odense N</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Odense og omegn</span></div><div class="pf-info-row is-today"><span class="pf-info-label">Man–fre</span><span class="pf-info-value">08:00–16:00</span></div><div class="pf-info-row"><span class="pf-info-label">Lør</span><span class="pf-info-value">Efter aftale</span></div><div class="pf-info-row"><span class="pf-info-label">Søn</span><span class="pf-info-value">Lukket</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">+45 52 30 83 06</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">info@mnautocare.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://mnautocare.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;MN Auto Care&quot;, 'website')">mnautocare.dk</a></span></div></div>
-  </div></div>
+    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Nistedvej 48, 5270 Odense N</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Odense og omegn</span></div><div class="pf-info-row"><span class="pf-info-label">Man–fre</span><span class="pf-info-value">08:00–16:00</span></div><div class="pf-info-row is-today"><span class="pf-info-label">Lør</span><span class="pf-info-value">Efter aftale</span></div><div class="pf-info-row"><span class="pf-info-label">Søn</span><span class="pf-info-value">Lukket</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">+45 52 30 83 06</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">info@mnautocare.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://mnautocare.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;MN Auto Care&quot;, 'website')">mnautocare.dk</a></span></div></div>
+  </div>
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20MN%20Auto%20Care">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  </div>
     <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ)</a><a href="/bilpleje/odense/bilplejen-dk/">Bilplejen.dk (Odense NV)</a><a href="/bilpleje/bellinge/cleantech-bilpleje/">Cleantech Bilpleje (Odense S)</a><a href="/bilpleje/odense/">Alle bilplejere i Odense N</a></div></div></div>
   </div>
 </section>
@@ -516,6 +522,7 @@ async function loadShop(){
         <p class="pf-stars">${starsGlyphs}</p>
         <p>${shop.review_count} anmeldelser${shop.review_source ? ' på ' + shop.review_source : ''}</p>
         ${shop.review_url ? `<a href="${shop.review_url}" target="_blank" rel="noopener">Se anmeldelser</a>` : ''}
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra ${shop.review_source || 'Trustpilot'}. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   ` : '';
@@ -539,7 +546,16 @@ async function loadShop(){
     </div>
   `;
 
-  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml;
+  // Ret eller fjern profil (GDPR: indsigelse og rettelse). Vises på alle profiler.
+  const retEmne = encodeURIComponent('Ret eller fjern profil: ' + shop.name);
+  const retHtml = `
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=${retEmne}">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  `;
+
+  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml + retHtml;
 
   // Sticky mobile CTA
   const stickyCta = document.getElementById('stickyCta');

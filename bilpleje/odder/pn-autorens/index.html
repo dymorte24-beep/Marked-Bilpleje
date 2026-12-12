@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
 <title>PN Autorens – bilpleje i Odder | FindBilplejere.dk</title>
 <meta name="description" content="Bilpleje, polering og keramisk coating i Odder. Altid gratis lånebil" id="metaDescription">
@@ -298,7 +299,12 @@
   <div class="profile-section pf-card">
     <h2>Åbningstider og kontakt</h2>
     <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Rønhøjvej 3, 8300 Odder</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Odder og omegn</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">23 93 40 67</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">peter@pnautorens.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://www.pnautorens.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;PN Autorens&quot;, 'website')">www.pnautorens.dk</a></span></div></div>
-  </div></div>
+  </div>
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20PN%20Autorens">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  </div>
     <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/hovedgard/j-o-bilpleje/">J/O-Bilpleje (Hovedgård, 16 km)</a><a href="/bilpleje/aarhus/hojbjerg-bilpleje/">Højbjerg Bilpleje (Højbjerg, 20 km)</a><a href="/bilpleje/hasselager/jj-detailing/">JJ Detailing (Hasselager, 22 km)</a><a href="/bilpleje/odder/">Alle bilplejere i Odder</a></div></div></div>
   </div>
 </section>
@@ -512,6 +518,7 @@ async function loadShop(){
         <p class="pf-stars">${starsGlyphs}</p>
         <p>${shop.review_count} anmeldelser${shop.review_source ? ' på ' + shop.review_source : ''}</p>
         ${shop.review_url ? `<a href="${shop.review_url}" target="_blank" rel="noopener">Se anmeldelser</a>` : ''}
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra ${shop.review_source || 'Trustpilot'}. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   ` : '';
@@ -535,7 +542,16 @@ async function loadShop(){
     </div>
   `;
 
-  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml;
+  // Ret eller fjern profil (GDPR: indsigelse og rettelse). Vises på alle profiler.
+  const retEmne = encodeURIComponent('Ret eller fjern profil: ' + shop.name);
+  const retHtml = `
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=${retEmne}">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  `;
+
+  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml + retHtml;
 
   // Sticky mobile CTA
   const stickyCta = document.getElementById('stickyCta');

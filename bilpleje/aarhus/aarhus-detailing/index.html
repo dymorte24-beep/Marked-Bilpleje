@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
 <title>Aarhus Detailing – bilpleje i Brabrand | FindBilplejere.dk</title>
 <meta name="description" content="Professionel bilpleje til både privat og erhverv" id="metaDescription">
@@ -307,12 +308,18 @@
         <p class="pf-stars">★★★★★</p>
         <p>43 anmeldelser på Trustpilot</p>
         <a href="https://dk.trustpilot.com/review/aarhusdetailing.dk" target="_blank" rel="noopener">Se anmeldelser</a>
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   </div><div>
     <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Rosbjergvej 21D, 8220 Brabrand</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Aarhus og omegn</span></div><div class="pf-info-row is-today"><span class="pf-info-label">Man–fre</span><span class="pf-info-value">08:00–18:00</span></div><div class="pf-info-row"><span class="pf-info-label">Lør–søn</span><span class="pf-info-value">12:00–16:00</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">55 55 82 20</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">hej@aarhusdetailing.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://www.aarhusdetailing.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aarhus Detailing&quot;, 'website')">www.aarhusdetailing.dk</a></span></div><div class="pf-info-row"><span class="pf-info-label">Instagram</span><span class="pf-info-value"><a href="https://www.instagram.com/aarhusdetailing/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aarhus Detailing&quot;, 'instagram')">Se profil</a></span></div></div>
-  </div></div></div>
+    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Rosbjergvej 21D, 8220 Brabrand</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Aarhus og omegn</span></div><div class="pf-info-row"><span class="pf-info-label">Man–fre</span><span class="pf-info-value">08:00–18:00</span></div><div class="pf-info-row is-today"><span class="pf-info-label">Lør–søn</span><span class="pf-info-value">12:00–16:00</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">55 55 82 20</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">hej@aarhusdetailing.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://www.aarhusdetailing.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aarhus Detailing&quot;, 'website')">www.aarhusdetailing.dk</a></span></div><div class="pf-info-row"><span class="pf-info-label">Instagram</span><span class="pf-info-value"><a href="https://www.instagram.com/aarhusdetailing/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aarhus Detailing&quot;, 'instagram')">Se profil</a></span></div></div>
+  </div></div>
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20Aarhus%20Detailing">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  </div>
     <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/aarhus/pro-detailing/">Pro Detailing (Brabrand)</a><a href="/bilpleje/hasselager/jj-detailing/">JJ Detailing (Hasselager, 6 km)</a><a href="/bilpleje/aarhus/final-shine/">Final Shine (Aarhus, 13 km)</a><a href="/bilpleje/aarhus/">Alle bilplejere i Brabrand</a></div></div></div>
   </div>
 </section>
@@ -526,6 +533,7 @@ async function loadShop(){
         <p class="pf-stars">${starsGlyphs}</p>
         <p>${shop.review_count} anmeldelser${shop.review_source ? ' på ' + shop.review_source : ''}</p>
         ${shop.review_url ? `<a href="${shop.review_url}" target="_blank" rel="noopener">Se anmeldelser</a>` : ''}
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra ${shop.review_source || 'Trustpilot'}. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   ` : '';
@@ -549,7 +557,16 @@ async function loadShop(){
     </div>
   `;
 
-  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml;
+  // Ret eller fjern profil (GDPR: indsigelse og rettelse). Vises på alle profiler.
+  const retEmne = encodeURIComponent('Ret eller fjern profil: ' + shop.name);
+  const retHtml = `
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=${retEmne}">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  `;
+
+  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml + retHtml;
 
   // Sticky mobile CTA
   const stickyCta = document.getElementById('stickyCta');
