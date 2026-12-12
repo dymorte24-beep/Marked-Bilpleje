@@ -14,8 +14,8 @@
 </script>
 <script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
-<title>Aabybro Bilpleje – bilpleje i Aabybro | FindBilplejere.dk</title>
-<meta name="description" content="Certificeret FEYNLAB-installatør med speciale i coating — dækker hele Nordjylland" id="metaDescription">
+<title>Aabybro Bilpleje – bilpleje i Aabybro | FindBilplejere</title>
+<meta name="description" content="Aabybro Bilpleje i Aabybro: keramisk coating, polering, indvendig rens. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -179,8 +179,9 @@
   .pf-info-row{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--chrome-line); font-size:14px;}
   .pf-info-row:last-child{border-bottom:none;}
   .pf-info-row.is-today{font-weight:700; color:var(--navy);}
-  .pf-info-label{color:var(--text-muted); flex-shrink:0;}
-  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere;}
+  .pf-info-list{margin:0;}
+  .pf-info-label{color:var(--text-muted); flex-shrink:0; margin:0;}
+  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere; margin:0;}
 
   /* ENTRANCE ANIMATION */
   .pf-hero, .profile-section{
@@ -193,8 +194,8 @@
   }
 </style>
 <link rel="canonical" href="https://findbilplejere.dk/bilpleje/aabybro/aabybro-bilpleje/">
-<meta property="og:title" content="Aabybro Bilpleje">
-<meta property="og:description" content="Certificeret FEYNLAB-installatør med speciale i coating — dækker hele Nordjylland">
+<meta property="og:title" content="Aabybro Bilpleje – bilpleje i Aabybro">
+<meta property="og:description" content="Aabybro Bilpleje i Aabybro: keramisk coating, polering, indvendig rens. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled.">
 <meta property="og:url" content="https://findbilplejere.dk/bilpleje/aabybro/aabybro-bilpleje/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -225,6 +226,32 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Forside",
+   "item": "https://findbilplejere.dk/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Bilpleje i Aabybro",
+   "item": "https://findbilplejere.dk/bilpleje/aabybro/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Aabybro Bilpleje",
+   "item": "https://findbilplejere.dk/bilpleje/aabybro/aabybro-bilpleje/"
+  }
+ ]
+}
+</script>
 </head>
 <body class="has-sticky-cta">
 
@@ -241,10 +268,7 @@
 
 <section class="seo-page">
   <div class="wrap pf-wrap">
-    <div class="breadcrumb" id="breadcrumb">
-    <a href="/index.html">Forside</a><span class="sep">/</span>
-    <a href="/bilpleje/aabybro/">Aabybro</a><span class="sep">/</span>Aabybro Bilpleje
-  </div>
+    <div class="breadcrumb" id="breadcrumb" data-static="1"><a href="/">Forside</a><span class="sep">/</span><a href="/bilpleje/aabybro/">Bilpleje i Aabybro</a><span class="sep">/</span>Aabybro Bilpleje</div>
 
     <div id="shopContent">
     <div class="pf-hero">
@@ -274,7 +298,7 @@
     <div class="profile-section pf-card">
       <h2>Om Aabybro Bilpleje</h2>
       <p class="pf-about-text is-clamped">Aabybro Bilpleje v/ Oliver Berg Porsborg tilbyder bilvask, bilpolering (1-, 2- og 3-trins), keramisk coating samt coating af fælge og ruder. Virksomheden udfører også indvendig og udvendig rengøring, komplet bilklargøring og salgsklargøring af biler og varevogne. Derudover indgås erhvervsaftaler for firmabiler og flåder, udbedres forsikringsskader, og der tilbydes pakkeløsninger. Aabybro Bilpleje er certificeret FEYNLAB-installatør og dækker hele Nordjylland.</p>
-      <button class="pf-readmore" onclick="toggleAbout(this)">Læs mere</button>
+      <button class="pf-readmore" aria-expanded="false" onclick="toggleAbout(this)">Læs hele beskrivelsen</button>
     </div>
   
     <div class="profile-section pf-card">
@@ -285,7 +309,7 @@
     <div class="profile-section pf-quote">
       <div>
         <h2>Få en pris</h2>
-        <p class="pf-quote-level">Prisniveau: <span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> <span class="pf-quote-level-name">Mellem</span></p>
+        <p class="pf-quote-level">Prisniveau: <span class="pf-quote-level-name">Mellem (2 af 3)</span></p>
         <p>Prisen afhænger af bilen og behandlingen. Kontakt Aabybro Bilpleje direkte og få en pris på lige netop din bil.</p>
       </div>
       <div class="pf-quote-actions">
@@ -311,15 +335,15 @@
       </div>
     </div>
   </div><div>
-    <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Fristrupvej 15 B, 9440 Aabybro</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Hele Nordjylland</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">60 14 26 78</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">kontakt@aabybrobilpleje.dk</span></div><div class="pf-info-row"><span class="pf-info-label">Hjemmeside</span><span class="pf-info-value"><a href="https://aabybrobilpleje.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aabybro Bilpleje&quot;, 'website')">aabybrobilpleje.dk</a></span></div></div>
+    <h2>Kontakt</h2>
+    <dl class="pf-info-list"><div class="pf-info-row"><dt class="pf-info-label">Adresse</dt> <dd class="pf-info-value">Fristrupvej 15 B, 9440 Aabybro</dd></div><div class="pf-info-row"><dt class="pf-info-label">Dækningsområde</dt> <dd class="pf-info-value">Hele Nordjylland</dd></div><div class="pf-info-row"><dt class="pf-info-label">Telefon</dt> <dd class="pf-info-value">60 14 26 78</dd></div><div class="pf-info-row"><dt class="pf-info-label">E-mail</dt> <dd class="pf-info-value">kontakt@aabybrobilpleje.dk</dd></div><div class="pf-info-row"><dt class="pf-info-label">Hjemmeside</dt> <dd class="pf-info-value"><a href="https://aabybrobilpleje.dk/" target="_blank" rel="noopener" onclick="trackContact(&quot;Aabybro Bilpleje&quot;, 'website')">aabybrobilpleje.dk</a></dd></div></dl>
   </div></div>
     <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
       <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
       Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20Aabybro%20Bilpleje">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
     </div>
   </div>
-    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/aalborg/mycarcare/">MyCarcare (Aalborg, 13 km)</a><a href="/bilpleje/vinderup/vinderup-autoklargoering/">Vinderup Autoklargøring (Vinderup, 96 km)</a><a href="/bilpleje/trustrup/daily-autocare/">Daily Autocare (Trustrup, 107 km)</a><a href="/bilpleje/aabybro/">Alle bilplejere i Aabybro</a></div></div></div>
+    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/aalborg/mycarcare/">MyCarcare (Aalborg, 13 km)</a><a href="/bilpleje/vinderup/vinderup-autoklargoering/">Vinderup Autoklargøring (Vinderup, 96 km)</a><a href="/bilpleje/djursland/daily-autocare/">Daily Autocare (Trustrup, 107 km)</a><a href="/bilpleje/aabybro/">Alle bilplejere i Aabybro</a></div></div></div>
   </div>
 </section>
 
@@ -341,7 +365,8 @@ const JS_DAY_TO_KEY = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag',
 function toggleAbout(btn){
   const p = btn.previousElementSibling;
   const collapsed = p.classList.toggle('is-clamped') === false;
-  btn.textContent = collapsed ? 'Vis mindre' : 'Læs mere';
+  btn.textContent = collapsed ? 'Vis mindre' : 'Læs hele beskrivelsen';
+  btn.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
 }
 
 function extractLeadSentence(description, limit = 160){
@@ -387,7 +412,7 @@ function socialUrl(kind, v){
 
 function infoRow(label, value, extraClass){
   if (!value) return '';
-  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><span class="pf-info-label">${label}</span><span class="pf-info-value">${value}</span></div>`;
+  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><dt class="pf-info-label">${label}</dt> <dd class="pf-info-value">${value}</dd></div>`;
 }
 
 async function loadShop(){
@@ -408,13 +433,18 @@ async function loadShop(){
     if (error) console.error('Kunne ikke logge profilvisning', error);
   });
 
-  document.title = shop.name + ' – bilpleje i ' + shop.city + ' | FindBilplejere.dk';
-  const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
-  document.getElementById('metaDescription').setAttribute('content', metaDesc);
-  breadcrumb.innerHTML = `
-    <a href="/index.html">Forside</a><span class="sep">/</span>
-    <a href="/bilpleje/${shop.city_key}/">${shop.city}</a><span class="sep">/</span>${shop.name}
-  `;
+  // Den statiske udgave (byg_profiler.js) har allerede titel, beskrivelse og
+  // brødkrumme, der passer med adressen. Kun sider uden den får dem fra JS.
+  if (!breadcrumb.dataset.static) {
+    document.title = shop.name + ' i ' + shop.city + ' | FindBilplejere';
+    const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
+    document.getElementById('metaDescription').setAttribute('content', metaDesc);
+    const mappe = path.split('/')[1];
+    breadcrumb.innerHTML = `
+      <a href="/">Forside</a><span class="sep">/</span>
+      <a href="/bilpleje/${mappe}/">Bilpleje</a><span class="sep">/</span>${shop.name}
+    `;
+  }
 
   const hasReview = shop.review_rating && shop.review_count && shop.review_visible !== false;
   const isMobile = (shop.services || []).some(s => String(s).toLowerCase().includes('mobil'));
@@ -469,7 +499,7 @@ async function loadShop(){
     <div class="profile-section pf-card">
       <h2>Om ${shop.name}</h2>
       <p class="pf-about-text${shop.description.length > 420 ? ' is-clamped' : ''}">${shop.description}</p>
-      ${shop.description.length > 420 ? '<button class="pf-readmore" onclick="toggleAbout(this)">Læs mere</button>' : ''}
+      ${shop.description.length > 420 ? '<button class="pf-readmore" aria-expanded="false" onclick="toggleAbout(this)">Læs hele beskrivelsen</button>' : ''}
     </div>
   ` : '';
 
@@ -486,7 +516,7 @@ async function loadShop(){
     <div class="profile-section pf-quote">
       <div>
         <h2>Få en pris</h2>
-        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: ${priceLevelHtml(shop.price_level)} <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]}</span></p>` : ''}
+        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]} (${shop.price_level} af 3)</span></p>` : ''}
         <p>Prisen afhænger af bilen og behandlingen. Kontakt ${shop.name} direkte og få en pris på lige netop din bil.</p>
       </div>
       <div class="pf-quote-actions">
@@ -537,8 +567,8 @@ async function loadShop(){
     </div>
   ` : '';
   const infoInner = infoRowsHtml ? `
-    <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list">${infoRowsHtml}</div>
+    <h2>${hoursRowsHtml ? 'Åbningstider og kontakt' : 'Kontakt'}</h2>
+    <dl class="pf-info-list">${infoRowsHtml}</dl>
   ` : '';
 
   let reviewsInfoHtml = '';

@@ -80,7 +80,7 @@ function renderShops(list, originName, ads){
       <div class="card-body">
         <div class="card-title-row">
           <div class="card-name">${shop.name}</div>
-          ${shop._distanceKm != null ? `<div class="card-distance">${shop._distanceKm} km fra ${originName}</div>` : ''}
+          ${shop._distanceKm != null ? `<div class="card-distance">${afstandTekst(shop._distanceKm, originName)}</div>` : ''}
         </div>
         ${(shop.reviewRating && shop.reviewCount && shop.reviewVisible !== false) ? `<div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> ${shop.reviewRating} <span class="card-rating-count">(${shop.reviewCount} anmeldelser${shop.reviewSource ? ' på ' + shop.reviewSource : ''})</span></div>` : ''}
         <div class="card-meta">${shop.city} · ${formatServicesPreview(shop.services)}</div>

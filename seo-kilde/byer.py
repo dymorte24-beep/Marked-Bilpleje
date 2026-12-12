@@ -13,6 +13,17 @@ ANDRE_BYER_ORDEN = ["birkerod", "aabybro"]
 FYN_BYER_ORDEN = ["odense", "svendborg", "ringe", "vestfyn", "nordfyn", "ostfyn"]
 
 # Gamle bysider -> ny side (skrives til _redirects af byg_sider.py)
+# Profiler i en by uden egen byside flyttes ind under nærmeste byside, så
+# brødkrummen passer med adressen (Martins gennemgang, T9). byg_sider.py skriver
+# 301-omdirigeringer for hele den gamle mappe.
+PROFIL_FLYT = {
+    "bellinge": "odense",
+    "arslev": "ringe",
+    "hesselager": "svendborg",
+    "hasselager": "aarhus",
+    "trustrup": "djursland",
+}
+
 OMDIRIGERINGER = {
     "faaborg": "svendborg",
     "middelfart": "vestfyn",
@@ -88,12 +99,12 @@ BYER = {
         "navn": "Svendborg",
         "titel": "Bilpleje i Svendborg – rengøring af bil, bilvask og polering på Sydfyn",
         "beskrivelse": "Find bilpleje i Svendborg, Faaborg og på Sydfyn: rengøring af bil, indvendig rengøring, bilvask og polering. Kontakt lokale bilplejere direkte. Gratis.",
-        "h1": "Bilpleje og rengøring af bil i Svendborg og Faaborg",
+        "h1": "Bilpleje og rengøring af bil i Svendborg og på Sydfyn",
         "afstand_fra": ["Svendborg", "Faaborg", "Kværndrup", "Gudme"],
         "intro": "Find en bilplejer til bilvask, rengøring af bil og polering i Svendborg og på Sydfyn, også hvis du bor i Faaborg, på Tåsinge eller i Ollerup, Skårup eller Vester Skerninge. Se ydelser og kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
             ("Havneby, salt luft og bakker", """      <p>Svendborg ligger helt ned til Svendborgsund, og mange bor tæt på vandet. Den salte luft fra havet og vejsaltet om vinteren er en hård kombination for lak, fælge og undervogn. En grundig vask og et beskyttende lag voks eller coating gør stor forskel for, hvor længe bilen holder sig pæn.</p>
-      <p>Om sommeren kommer mange turister og sejlere til byen, og mange lokale bruger bilen til at trække båd eller campingvogn. Har du kørt ned ad en slæbested-rampe med saltvand, så skyl bilen og trailerens hjul godt bagefter. En vaskehal i Svendborg fjerner det groveste, men en bilvask i hånden kommer ind alle steder.</p>"""),
+      <p>Om sommeren kommer mange turister og sejlere til byen, og mange lokale bruger bilen til at trække båd eller campingvogn. Har du kørt ned ad en slæbested-rampe med saltvand, så skyl bilen og trailerens hjul godt bagefter. En vaskehal i Svendborg fjerner det groveste, men en bilvask i hånden når også de steder, som børsterne ikke kommer til.</p>"""),
             ("Faaborg: landeveje, mudder og kystluft", """      <p>Omkring Faaborg kører de fleste på landeveje mellem marker, skov og Svanninge Bakker. Det betyder mudder, grus og jord i hjulkasser og på dørkarme, især i efteråret og vinteren. Ved kysten kommer den salte havluft oveni.</p>
       <p>En grundig undervognsvask og en rens af hjulkasserne fjerner det, du ikke selv kan se. Og en god indvendig rens tager det sand og den jord, der bliver båret ind i bilen. Der er endnu ingen bilplejer med adresse i selve Faaborg på FindBilplejere.dk, men der er cirka 20 km til både Svendborg og Årslev, og nogle bilplejere kører ud.</p>"""),
             ("Rengøring og polering af bil på Sydfyn", YDELSER),
@@ -194,13 +205,14 @@ BYER["vestfyn"] = {
     "navn": "Vestfyn",
     "praep": "på",
     "origin": "aarup",
+    "titel_kort": "Bilpleje i Middelfart, Assens og Aarup",
     "titel": "Bilpleje på Vestfyn – rengøring af bil i Middelfart, Assens og Aarup",
     "beskrivelse": "Bilpleje, rengøring og polering af bil på Vestfyn: Middelfart, Assens, Aarup, Glamsbjerg og Vissenbjerg. Se afstand til nærmeste bilplejer. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Vestfyn",
     "afstand_fra": ["Middelfart", "Assens", "Aarup", "Glamsbjerg", "Vissenbjerg", "Haarby"],
     "intro": "Skal bilen gøres ren eller poleres, og bor du i Middelfart, Assens, Aarup, Glamsbjerg, Vissenbjerg eller Haarby? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
-        ("Ærligt svar: få bilplejere på Vestfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse på Vestfyn på FindBilplejere.dk. Derfor har vi samlet Middelfart, Assens og oplandet på én side i stedet for at lave en tom side for hver by. Tabellen ovenfor viser, hvor langt der er fra din by til de nærmeste bilplejere, så du kan se, om turen er værd at tage, eller om du skal vælge en, der kommer ud til dig.</p>
+        ("Ærligt svar: få bilplejere på Vestfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse på Vestfyn på FindBilplejere.dk. Derfor har vi samlet Middelfart, Assens og oplandet på én side i stedet for at lave en tom side for hver by. Tabellen ovenfor viser de nærmeste bilplejere fra din by, så du kan se, om turen er værd at tage, eller om du skal vælge en, der kommer ud til dig.</p>
       <p>Fra det meste af Vestfyn er der 20 til 40 km til bilplejerne i Odense og Årslev. Mange afleverer bilen om morgenen på vej til arbejde og henter den igen om eftermiddagen.</p>"""),
         ("Middelfart og Strib: pendlerbil over Lillebælt", """      <p>Mange i Middelfart og Strib kører dagligt over Lillebæltsbroen til Fredericia, Kolding og Vejle. Det giver mange kilometer på motorvejen, og det kan ses på lakken: stenslag, insekter, tjære og vejsalt. En professionel vask og en beskyttelse af lakken holder bilen pæn, også når den bliver brugt meget. <a href="/guide/polering-eller-coating/">Læs om forskellen på voks og coating</a>.</p>
       <p>Arbejder du i Trekantområdet, kan en bilplejer i Jylland også ligge tæt på din arbejdsplads. Søg på din arbejdsby på forsiden.</p>"""),
@@ -208,7 +220,7 @@ BYER["vestfyn"] = {
         ("Hvad kan en bilplejer hjælpe med?", YDELSER),
     ],
     "faq": [
-        ("Er der en bilplejer i Middelfart eller Assens?", "Der er endnu ingen bilplejer med adresse i Middelfart eller Assens på FindBilplejere.dk. Se tabellen på siden for afstanden til de nærmeste. Er du selv bilplejer på Vestfyn, kan du blive listet gratis."),
+        ("Er der en bilplejer i Middelfart eller Assens?", "Der er endnu ingen bilplejer med adresse i Middelfart eller Assens på FindBilplejere.dk. Se de nærmeste i tabellen på siden. Er du selv bilplejer på Vestfyn, kan du blive listet gratis."),
         ("Kan jeg få bilen plejet, mens jeg er på arbejde?", "Mange bilplejere tilbyder, at du afleverer bilen om morgenen og henter den efter arbejde. Nogle kommer også ud til dig. Spørg bilplejeren, hvad der passer bedst."),
         ("Kan en bilplejer rense hundehår ud af bilen?", "Ja, de fleste bilplejere tilbyder indvendig rens, og mange har særligt udstyr til at få hundehår ud af tæpper og sæder."),
         ("Hvornår skal jeg have lagt coating på?", "Det bedste tidspunkt er før vinteren, så lakken er beskyttet mod vejsalt. Coating kan dog lægges på hele året, så længe bilen kan stå tørt og varmt, mens den hærder."),
@@ -220,6 +232,7 @@ BYER["nordfyn"] = {
     "navn": "Nordfyn",
     "praep": "på",
     "origin": "otterup",
+    "titel_kort": "Bilpleje i Bogense, Otterup og Søndersø",
     "titel": "Bilpleje på Nordfyn – rengøring af bil i Bogense, Otterup og Søndersø",
     "beskrivelse": "Bilpleje, rengøring og polering af bil på Nordfyn: Bogense, Otterup og Søndersø. Se afstand til nærmeste bilplejer, og kontakt dem direkte. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Nordfyn",
@@ -243,6 +256,7 @@ BYER["ostfyn"] = {
     "navn": "Østfyn",
     "praep": "på",
     "origin": "langeskov",
+    "titel_kort": "Rengøring af bil i Nyborg og Kerteminde",
     "titel": "Bilpleje på Østfyn – rengøring og polering af bil i Nyborg og Kerteminde",
     "beskrivelse": "Bilpleje, rengøring af bil og polering af bil på Østfyn: Nyborg, Kerteminde, Munkebo, Langeskov og Ullerslev. Se nærmeste bilplejer. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Østfyn",
@@ -255,7 +269,7 @@ BYER["ostfyn"] = {
         ("Hvad kan en bilplejer hjælpe med?", YDELSER),
     ],
     "faq": [
-        ("Er der en bilplejer i Nyborg eller Kerteminde?", "Der er endnu ingen bilplejer med adresse i Nyborg eller Kerteminde på FindBilplejere.dk. Se tabellen på siden for afstanden til de nærmeste. Er du selv bilplejer på Østfyn, kan du blive listet gratis."),
+        ("Er der en bilplejer i Nyborg eller Kerteminde?", "Der er endnu ingen bilplejer med adresse i Nyborg eller Kerteminde på FindBilplejere.dk. Se de nærmeste i tabellen på siden. Er du selv bilplejer på Østfyn, kan du blive listet gratis."),
         ("Kan en bilplejer fjerne stenslag?", "Små stenslag kan ofte gøres mindre synlige, og fine ridser omkring dem kan poleres væk. Dybe stenslag, der går gennem lakken, skal typisk pletlakeres. Spørg bilplejeren, hvad der kan lade sig gøre på din bil."),
         ("Hvor ofte skal jeg vaske bilen, når jeg bor ved vandet?", "Bor du tæt ved kysten, eller kører du dagligt på saltede veje, er en vask hver anden til tredje uge en god tommelfingerregel om vinteren, gerne med skyl af undervogn og hjulkasser."),
         FAQ_GRATIS,
@@ -267,6 +281,7 @@ ANDRE_BYER_ORDEN += ["aarhus", "herning"]
 
 BYER["aarhus"] = {
     "navn": "Aarhus",
+    "titel_kort": "Bilpleje i Aarhus – rengøring og polering",
     "titel": "Bilpleje i Aarhus – rengøring af bil, polering og klargøring",
     "beskrivelse": "Find bilpleje og autopleje i Aarhus: rengøring af bil, polering af bil, klargøring og coating i Aarhus, Brabrand og Højbjerg. Kontakt bilplejeren direkte. Gratis.",
     "h1": "Bilpleje og rengøring af bil i Aarhus",
