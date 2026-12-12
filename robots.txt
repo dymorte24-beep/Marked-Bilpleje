@@ -1,4 +1,6 @@
 User-agent: *
-Allow: /
+Disallow: /admin/
+Disallow: /butik-panel/
+Disallow: /app/
 
 Sitemap: https://findbilplejere.dk/sitemap.xml

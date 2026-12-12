@@ -21,14 +21,15 @@ HEAD_START = """<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
 """
 
@@ -302,7 +303,7 @@ def bedst_bedoemte(key):
     return (
         f"    <h2>Bedst bedømte bilplejere {esc(i_navn(b))} og omegn</h2>\n"
         '    <div class="seo-text">\n      <ol class="bedst-liste">\n' + "\n".join(rækker) + "\n      </ol>\n"
-        f'      <p class="seo-note">Sorteret efter bedømmelse på Trustpilot. Vi viser kun bilplejere inden for {BEDST_KM} km med mindst {BEDST_MIN_ANTAL} anmeldelser og {int(BEDST_MIN_STJERNER)} stjerner. Pladsen på listen afgøres kun af anmeldelserne.</p>\n'
+        f'      <p class="seo-note">Sådan er denne liste lavet: kun bilplejere inden for {BEDST_KM} km med mindst {BEDST_MIN_ANTAL} anmeldelser og mindst {int(BEDST_MIN_STJERNER)} stjerner, sorteret efter stjerner og derefter antal anmeldelser. Ingen kan betale sig til en plads her. Bedømmelserne er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>\n'
         "    </div>\n\n"
     )
 
@@ -323,7 +324,7 @@ def byg_by(key):
         + f"    <h1>{esc(b['h1'])}</h1>\n"
         + f"    <p class=\"intro\">{b['intro']}</p>\n\n"
         + f'    <div id="cityContent" data-static data-city="{b.get('origin', key)}">\n      <p class="intro">Henter bilplejere…</p>\n    </div>\n'
-        + f'    <p class="seo-note">Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
+        + f'    <p class="seo-note"><strong>Sådan sorterer vi:</strong> Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand i luftlinje. Bilplejere med komplet profil får et lille forspring i rækkefølgen, og bilplejere mærket "Annonce" er fremhævet øverst. Bedømmelser er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
         + afstand_tabel(b)
         + bedst_bedoemte(key)
         + sektioner
