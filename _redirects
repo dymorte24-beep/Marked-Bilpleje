@@ -14,6 +14,11 @@ http://bilpleje-dk.netlify.app/*   https://findbilplejere.dk/:splat  301!
 /bilpleje/bogense/  /bilpleje/nordfyn/  301!
 /bilpleje/nyborg/  /bilpleje/ostfyn/  301!
 /bilpleje/kerteminde/  /bilpleje/ostfyn/  301!
+/bilpleje/bellinge/*  /bilpleje/odense/:splat  301!
+/bilpleje/arslev/*  /bilpleje/ringe/:splat  301!
+/bilpleje/hesselager/*  /bilpleje/svendborg/:splat  301!
+/bilpleje/hasselager/*  /bilpleje/aarhus/:splat  301!
+/bilpleje/trustrup/*  /bilpleje/djursland/:splat  301!
 # SEO-OMDIRIGERINGER SLUT
 
 # Nye butikker oprettet via admin-panelet får ikke deres egen statiske fil —

@@ -56,6 +56,48 @@ function schema(s, url) {
   return o;
 }
 
+// Bysider vi har (skrives af byg_sider.py), så brødkrummen passer med adressen.
+const BYSIDER = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROD, 'seo-kilde/bysider.json'), 'utf8')); } catch (e) { return {}; } })();
+
+function brødkrumme(s, url) {
+  const mappe = url.split('/')[2];
+  const by = BYSIDER[mappe] ? `Bilpleje ${BYSIDER[mappe]}` : `Bilpleje i ${s.city}`;
+  const html = `<a href="/">Forside</a><span class="sep">/</span><a href="/bilpleje/${mappe}/">${esc(by)}</a><span class="sep">/</span>${esc(s.name)}`;
+  const schema = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Forside', item: DOMÆNE + '/' },
+    { '@type': 'ListItem', position: 2, name: by, item: `${DOMÆNE}/bilpleje/${mappe}/` },
+    { '@type': 'ListItem', position: 3, name: s.name, item: DOMÆNE + url },
+  ] };
+  return { html, schema };
+}
+
+// Titel på højst 60 tegn og beskrivelse på 140–155 tegn (Martins gennemgang, T11).
+function titel(s) {
+  const muligheder = [`${s.name} – bilpleje i ${s.city} | FindBilplejere`, `${s.name} i ${s.city} | FindBilplejere`, `${s.name} | FindBilplejere`];
+  return muligheder.find(t => t.length <= 60) || muligheder[2];
+}
+function beskrivelse(s) {
+  const yd = (s.services || []).map(x => String(x).toLowerCase());
+  const haler = [
+    ' Se ydelser, område og kontakt bilplejeren direkte – gratis og uden mellemled på FindBilplejere.dk.',
+    ' Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled.',
+    ' Se ydelser, område og kontakt bilplejeren direkte – gratis på FindBilplejere.dk.',
+    ' Se ydelser og kontakt bilplejeren direkte – gratis og uden mellemled.',
+    ' Se ydelser og kontakt bilplejeren direkte – gratis.',
+    ' Kontakt bilplejeren direkte – gratis.',
+  ];
+  for (let n = Math.min(3, yd.length); n >= 0; n--) {
+    const start = n ? `${s.name} i ${s.city}: ${yd.slice(0, n).join(', ')}.` : `${s.name} er en bilplejer i ${s.city}.`;
+    for (const h of haler) {
+      const t = start + h;
+      if (t.length >= 140 && t.length <= 155) return t;
+    }
+  }
+  // Ingen kombination ramte præcist: tag den længste under 155.
+  const t = `${s.name} i ${s.city}: ${yd.slice(0, 3).join(', ')}. Se ydelser og kontakt bilplejeren direkte – gratis.`;
+  return t.length <= 155 ? t : t.slice(0, 152).replace(/\s+\S*$/, '') + '…';
+}
+
 function nærhed(s, alle) {
   const g = post.get(slug(s.city));
   if (!g) return '';
@@ -72,6 +114,14 @@ async function main() {
   const res = await fetch(`${SUPABASE_URL}/rest/v1/shops?select=*&godkendt=eq.true&order=name`, { headers: { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY } });
   if (!res.ok) throw new Error('Kunne ikke hente bilplejere: ' + res.status);
   const shops = (await res.json()).filter(s => s.profile_url);
+  // PROFIL_FLYT='{"bellinge":"odense"}' bygger profilerne i den nye mappe, før
+  // databasen er opdateret (bruges, når profiler flyttes til en anden byside).
+  const flyt = process.env.PROFIL_FLYT ? JSON.parse(process.env.PROFIL_FLYT) : {};
+  const gammel = new Map();
+  for (const s of shops) {
+    const [, mappe, ...rest] = s.profile_url.replace(/^\/+/, '').split('/');
+    if (flyt[mappe]) { const ny = ['bilpleje', flyt[mappe], ...rest].join('/'); gammel.set(ny, s.profile_url); s.profile_url = ny; }
+  }
   const skabelon = fs.readFileSync(path.join(ROD, 'bilpleje/profil.html'));
 
   const browser = await chromium.launch();
@@ -81,6 +131,14 @@ async function main() {
     const u = new URL(req.url());
     if (/googletagmanager|google-analytics|doubleclick/.test(u.host)) return route.abort();
     if (u.host.endsWith('supabase.co') && req.method() !== 'GET' && req.method() !== 'OPTIONS') return route.fulfill({ status: 201, body: '' }); // ingen falske profilvisninger
+    if (u.host.endsWith('supabase.co') && gammel.size) {
+      // Databasen kender stadig den gamle adresse, mens profilen flyttes.
+      const pu = u.searchParams.get('profile_url');
+      if (pu && gammel.has(pu.replace(/^eq\./, ''))) {
+        u.searchParams.set('profile_url', 'eq.' + gammel.get(pu.replace(/^eq\./, '')));
+        return route.continue({ url: u.toString() });
+      }
+    }
     if (u.origin !== LOKAL) return route.continue();
     let fil = path.join(ROD, decodeURIComponent(u.pathname));
     if (/^\/bilpleje\/[^/]+\/[^/]+\/?$/.test(u.pathname)) return route.fulfill({ status: 200, contentType: TYPER['.html'], body: skabelon });
@@ -95,14 +153,16 @@ async function main() {
     await page.goto(LOKAL + url, { waitUntil: 'networkidle' });
     await page.waitForSelector('#shopContent h1.pf-name', { timeout: 20000 });
     await page.evaluate(html => { document.getElementById('naerhed').innerHTML = html; }, nærhed(s, shops));
+    const krumme = brødkrumme(s, url);
+    await page.evaluate(html => { const b = document.getElementById('breadcrumb'); b.innerHTML = html; b.dataset.static = '1'; }, krumme.html);
     let html = '<!DOCTYPE html>\n' + await page.evaluate(() => document.documentElement.outerHTML);
-    const titel = `${s.name} – bilpleje i ${s.city} | FindBilplejere.dk`;
-    const beskr = (s.tagline || `${s.name} tilbyder ${(s.services || []).slice(0, 3).join(', ').toLowerCase()} i ${s.city}. Se ydelser og kontakt dem direkte.`).slice(0, 300);
+    const t = titel(s);
+    const beskr = beskrivelse(s);
     html = html
-      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(titel)}</title>`)
+      .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(t)}</title>`)
       .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${esc(beskr)}"`)
       .replace('</head>',
-        `<link rel="canonical" href="${DOMÆNE}${url}">\n<meta property="og:title" content="${esc(s.name)}">\n<meta property="og:description" content="${esc(beskr)}">\n<meta property="og:url" content="${DOMÆNE}${url}">\n<meta property="og:type" content="website">\n${ld(schema(s, url))}</head>`)
+        `<link rel="canonical" href="${DOMÆNE}${url}">\n<meta property="og:title" content="${esc(`${s.name} – bilpleje i ${s.city}`)}">\n<meta property="og:description" content="${esc(beskr)}">\n<meta property="og:url" content="${DOMÆNE}${url}">\n<meta property="og:type" content="website">\n${ld(schema(s, url))}${ld(krumme.schema)}</head>`)
       .replace('<html lang="da">', '<html lang="da">\n' + MARKØR);
     const ud = path.join(ROD, url, 'index.html');
     fs.mkdirSync(path.dirname(ud), { recursive: true });

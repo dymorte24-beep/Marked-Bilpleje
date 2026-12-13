@@ -117,3 +117,9 @@ function geoDistanceKm(a, b){
   }
   return Math.round(haversineKm(a, b));
 }
+
+// Én afstand pr. bilplejer på en side, altid fra samme punkt (samme tekst som
+// seo-kilde/byg_sider.py skriver i den statiske HTML).
+function afstandTekst(km, fra){
+  return km < 3 ? `under 3 km fra ${fra}` : `ca. ${km} km fra ${fra}`;
+}

@@ -179,8 +179,9 @@
   .pf-info-row{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--chrome-line); font-size:14px;}
   .pf-info-row:last-child{border-bottom:none;}
   .pf-info-row.is-today{font-weight:700; color:var(--navy);}
-  .pf-info-label{color:var(--text-muted); flex-shrink:0;}
-  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere;}
+  .pf-info-list{margin:0;}
+  .pf-info-label{color:var(--text-muted); flex-shrink:0; margin:0;}
+  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere; margin:0;}
 
   /* ENTRANCE ANIMATION */
   .pf-hero, .profile-section{
@@ -237,7 +238,8 @@ const JS_DAY_TO_KEY = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag',
 function toggleAbout(btn){
   const p = btn.previousElementSibling;
   const collapsed = p.classList.toggle('is-clamped') === false;
-  btn.textContent = collapsed ? 'Vis mindre' : 'Læs mere';
+  btn.textContent = collapsed ? 'Vis mindre' : 'Læs hele beskrivelsen';
+  btn.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
 }
 
 function extractLeadSentence(description, limit = 160){
@@ -283,7 +285,7 @@ function socialUrl(kind, v){
 
 function infoRow(label, value, extraClass){
   if (!value) return '';
-  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><span class="pf-info-label">${label}</span><span class="pf-info-value">${value}</span></div>`;
+  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><dt class="pf-info-label">${label}</dt> <dd class="pf-info-value">${value}</dd></div>`;
 }
 
 async function loadShop(){
@@ -304,13 +306,18 @@ async function loadShop(){
     if (error) console.error('Kunne ikke logge profilvisning', error);
   });
 
-  document.title = shop.name + ' – bilpleje i ' + shop.city + ' | FindBilplejere.dk';
-  const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
-  document.getElementById('metaDescription').setAttribute('content', metaDesc);
-  breadcrumb.innerHTML = `
-    <a href="/index.html">Forside</a><span class="sep">/</span>
-    <a href="/bilpleje/${shop.city_key}/">${shop.city}</a><span class="sep">/</span>${shop.name}
-  `;
+  // Den statiske udgave (byg_profiler.js) har allerede titel, beskrivelse og
+  // brødkrumme, der passer med adressen. Kun sider uden den får dem fra JS.
+  if (!breadcrumb.dataset.static) {
+    document.title = shop.name + ' i ' + shop.city + ' | FindBilplejere';
+    const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
+    document.getElementById('metaDescription').setAttribute('content', metaDesc);
+    const mappe = path.split('/')[1];
+    breadcrumb.innerHTML = `
+      <a href="/">Forside</a><span class="sep">/</span>
+      <a href="/bilpleje/${mappe}/">Bilpleje</a><span class="sep">/</span>${shop.name}
+    `;
+  }
 
   const hasReview = shop.review_rating && shop.review_count && shop.review_visible !== false;
   const isMobile = (shop.services || []).some(s => String(s).toLowerCase().includes('mobil'));
@@ -365,7 +372,7 @@ async function loadShop(){
     <div class="profile-section pf-card">
       <h2>Om ${shop.name}</h2>
       <p class="pf-about-text${shop.description.length > 420 ? ' is-clamped' : ''}">${shop.description}</p>
-      ${shop.description.length > 420 ? '<button class="pf-readmore" onclick="toggleAbout(this)">Læs mere</button>' : ''}
+      ${shop.description.length > 420 ? '<button class="pf-readmore" aria-expanded="false" onclick="toggleAbout(this)">Læs hele beskrivelsen</button>' : ''}
     </div>
   ` : '';
 
@@ -382,7 +389,7 @@ async function loadShop(){
     <div class="profile-section pf-quote">
       <div>
         <h2>Få en pris</h2>
-        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: ${priceLevelHtml(shop.price_level)} <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]}</span></p>` : ''}
+        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]} (${shop.price_level} af 3)</span></p>` : ''}
         <p>Prisen afhænger af bilen og behandlingen. Kontakt ${shop.name} direkte og få en pris på lige netop din bil.</p>
       </div>
       <div class="pf-quote-actions">
@@ -433,8 +440,8 @@ async function loadShop(){
     </div>
   ` : '';
   const infoInner = infoRowsHtml ? `
-    <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list">${infoRowsHtml}</div>
+    <h2>${hoursRowsHtml ? 'Åbningstider og kontakt' : 'Kontakt'}</h2>
+    <dl class="pf-info-list">${infoRowsHtml}</dl>
   ` : '';
 
   let reviewsInfoHtml = '';

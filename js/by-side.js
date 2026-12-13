@@ -76,6 +76,8 @@ async function loadCity(){
     return;
   }
 
+  // Faste bysider angiver selv deres referencepunkt ("centrum" eller områdets midte).
+  const distanceFrom = content.dataset.fra || originName;
   const fallbackIcon = '<div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>';
   const cards = list.map((s, i) => `
     <div class="card${s._ad ? ' card-ad' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
@@ -84,7 +86,7 @@ async function loadCity(){
       <div class="card-body">
         <div class="card-title-row">
           <div class="card-name">${s.name}</div>
-          ${s._distanceKm != null ? `<div class="card-distance">${s._distanceKm} km fra ${originName}</div>` : ''}
+          ${s._distanceKm != null ? `<div class="card-distance">${afstandTekst(s._distanceKm, distanceFrom)}</div>` : ''}
         </div>
         ${(s.review_rating && s.review_count && s.review_visible !== false) ? `<div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> ${s.review_rating} <span class="card-rating-count">(${s.review_count} anmeldelser${s.review_source ? ' på ' + s.review_source : ''})</span></div>` : ''}
         <div class="card-meta">${s.city} · ${formatServicesPreview(s.services)}</div>

@@ -289,6 +289,7 @@ def sider(YDELSER, FAQ_GRATIS):
 
     S["vinderup"] = {
         "navn": "Vinderup",
+        "titel_kort": "Bilpleje og autoklargøring i Vinderup",
         "titel": "Bilpleje i Vinderup – autoklargøring og rengøring af bil ved Struer og Holstebro",
         "beskrivelse": "Find bilpleje og autoklargøring i Vinderup, Struer, Holstebro og Skive: rengøring af bil, polering og coating. Kontakt bilplejeren direkte. Gratis.",
         "h1": "Bilpleje og autoklargøring i Vinderup",
