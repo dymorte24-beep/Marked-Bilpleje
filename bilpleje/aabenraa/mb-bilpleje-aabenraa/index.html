@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>MB Bilpleje Aabenraa – bilpleje i Aabenraa | FindBilplejere</title>
 <meta name="description" content="MB Bilpleje Aabenraa i Aabenraa: indvendig rens, udvendig rens, polering. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -209,7 +210,7 @@
   "addressCountry": "DK"
  },
  "telephone": "91 46 88 81",
- "image": "/shop-images/mb-bilpleje-aabenraa-logo.png",
+ "image": "https://findbilplejere.dk/shop-images/mb-bilpleje-aabenraa-logo.png",
  "description": "Bilpleje, polering og keramisk coating i Aabenraa",
  "areaServed": "Aabenraa og omegn",
  "knowsAbout": [
@@ -414,6 +415,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

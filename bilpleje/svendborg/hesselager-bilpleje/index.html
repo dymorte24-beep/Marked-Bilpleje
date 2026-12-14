@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>Hesselager Bilpleje – bilpleje i Hesselager | FindBilplejere</title>
 <meta name="description" content="Hesselager Bilpleje i Hesselager: polering, keramisk coating, indvendig rens. Se ydelser og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -209,7 +210,7 @@
   "addressCountry": "DK"
  },
  "telephone": "53 31 35 44",
- "image": "/shop-images/hesselager-bilpleje-logo.png",
+ "image": "https://findbilplejere.dk/shop-images/hesselager-bilpleje-logo.png",
  "description": "Polering, keramisk coating og grundig rengøring på Sydøstfyn",
  "areaServed": "Hesselager, Svendborg, Nyborg og Sydøstfyn",
  "knowsAbout": [
@@ -335,7 +336,7 @@
       Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20Hesselager%20Bilpleje">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
     </div>
   </div>
-    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/svendborg/direkte-detailing/">Direkte Detailing (Svendborg, 22 km)</a><a href="/bilpleje/ringe/arslev-bilpleje/">Årslev Bilpleje (Årslev, 29 km)</a><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ, 36 km)</a><a href="/bilpleje/hesselager/">Alle bilplejere i Hesselager</a></div></div></div>
+    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/svendborg/direkte-detailing/">Direkte Detailing (Svendborg, 22 km)</a><a href="/bilpleje/ringe/arslev-bilpleje/">Årslev Bilpleje (Årslev, 29 km)</a><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ, 36 km)</a><a href="/bilpleje/svendborg/">Alle bilplejere i Svendborg</a></div></div></div>
   </div>
 </section>
 
@@ -418,6 +419,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

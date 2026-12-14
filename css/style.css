@@ -402,6 +402,20 @@ section.shops h2{text-align:left; margin-bottom:14px;}
 .lead-error{color:var(--error); font-size:13px; margin-top:10px; text-align:center;}
 .hidden-field{position:absolute; left:-9999px; top:-9999px;}
 
+/* Forsiden: lille liste med links til alle bysider (bygges af seo-kilde/byg_sider.py) */
+section.forside-byer{padding:36px 0 28px; background:var(--white); border-top:1px solid var(--chrome-line);}
+section.forside-byer h2{font-size:18px; margin:0 0 16px; color:var(--navy);}
+.byer-grupper{display:grid; grid-template-columns:repeat(3,1fr); gap:18px 32px;}
+.byer-gruppe h3{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-dark); margin:0 0 8px;}
+.byer-gruppe ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 14px;}
+.byer-gruppe a{font-size:14px; line-height:1.9; color:var(--text-muted); text-decoration:none;}
+.byer-gruppe a:hover{color:var(--navy); text-decoration:underline;}
+@media (max-width:760px){
+  section.forside-byer{padding:28px 0 20px;}
+  .byer-grupper{grid-template-columns:1fr; gap:14px;}
+  .byer-gruppe a{font-size:13px;}
+}
+
 footer{
   padding:28px 0; text-align:center; font-size:12px; color:var(--chrome);
 }

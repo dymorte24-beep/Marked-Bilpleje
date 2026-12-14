@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>Bilplejen.dk – bilpleje i Odense NV | FindBilplejere</title>
 <meta name="description" content="Bilplejen.dk i Odense NV: polering, keramisk coating, lakforsegling/voks. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -209,7 +210,7 @@
   "addressCountry": "DK"
  },
  "telephone": "40 14 41 00",
- "image": "/shop-images/bilplejen-dk-logo.png",
+ "image": "https://findbilplejere.dk/shop-images/bilplejen-dk-logo.png",
  "description": "Polering, keramisk coating og klargøring i Odense, med speciale i Tesla og veteranbiler",
  "areaServed": "Odense og hele Fyn",
  "knowsAbout": [
@@ -348,7 +349,7 @@
       Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20Bilplejen.dk">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
     </div>
   </div>
-    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ)</a><a href="/bilpleje/odense/cleantech-bilpleje/">Cleantech Bilpleje (Odense S)</a><a href="/bilpleje/odense/mn-auto-care/">MN Auto Care (Odense N)</a><a href="/bilpleje/odense/">Alle bilplejere i Odense NV</a></div></div></div>
+    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ)</a><a href="/bilpleje/odense/cleantech-bilpleje/">Cleantech Bilpleje (Odense S)</a><a href="/bilpleje/odense/mn-auto-care/">MN Auto Care (Odense N)</a><a href="/bilpleje/odense/">Alle bilplejere i Odense</a></div></div></div>
   </div>
 </section>
 
@@ -431,6 +432,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

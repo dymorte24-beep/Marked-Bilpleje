@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>Cleantech Bilpleje – bilpleje i Odense S | FindBilplejere</title>
 <meta name="description" content="Cleantech Bilpleje i Odense S: indvendig rens, udvendig rens, lakforsegling/voks. Se ydelser og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -317,7 +318,7 @@
       Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20Cleantech%20Bilpleje">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
     </div>
   </div>
-    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ)</a><a href="/bilpleje/odense/bilplejen-dk/">Bilplejen.dk (Odense NV)</a><a href="/bilpleje/odense/mn-auto-care/">MN Auto Care (Odense N)</a><a href="/bilpleje/odense/">Alle bilplejere i Odense S</a></div></div></div>
+    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/odense/ac-detailing/">AC Detailing (Odense SØ)</a><a href="/bilpleje/odense/bilplejen-dk/">Bilplejen.dk (Odense NV)</a><a href="/bilpleje/odense/mn-auto-care/">MN Auto Care (Odense N)</a><a href="/bilpleje/odense/">Alle bilplejere i Odense</a></div></div></div>
   </div>
 </section>
 
@@ -400,6 +401,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 
