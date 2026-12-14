@@ -478,6 +478,34 @@ def byg_forside_liste():
     print("skrev forsidens liste med", len(alle), "bilplejere")
 
 
+def byg_forside_byer():
+    """Lille liste nederst på forsiden med links til alle faste bysider, delt efter landsdel.
+    Forsiden er sitets stærkeste side, så links herfra hjælper bysiderne i Google.
+    Nye bysider kommer automatisk med ved næste byg."""
+    grupper = {"fyn": [], "jylland": [], "sjaelland": [], "bornholm": []}
+    for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN:
+        g = side_geo(k)
+        grupper[landsdel(g["nr"]) if g else "jylland"].append(k)
+    navne = {"fyn": "Fyn", "jylland": "Jylland", "sjaelland": "Sjælland", "bornholm": "Bornholm"}
+    blokke = []
+    for ld, keys in grupper.items():
+        if not keys:
+            continue
+        keys.sort(key=lambda k: BYER[k]["navn"].replace("Aa", "Å").translate(str.maketrans("ÆØÅ", "{|}")))  # dansk rækkefølge
+        links = "".join(f'<li><a href="/bilpleje/{k}/">Bilpleje {esc(i_navn(BYER[k]))}</a></li>' for k in keys)
+        blokke.append(f'<div class="byer-gruppe"><h3>{navne[ld]}</h3><ul>{links}</ul></div>')
+    html_ = "\n" + "\n".join(blokke) + "\n"
+    sti = os.path.join(ROD, "index.html")
+    tekst = open(sti, encoding="utf-8").read()
+    start, slut = "<!--BYER-START-->", "<!--BYER-SLUT-->"
+    if start not in tekst:
+        print("forsiden mangler <!--BYER-START--> – springer bylisten over")
+        return
+    tekst = tekst[:tekst.index(start) + len(start)] + html_ + tekst[tekst.index(slut):]
+    open(sti, "w", encoding="utf-8").write(tekst)
+    print("skrev forsidens byliste med", sum(len(v) for v in grupper.values()), "bysider")
+
+
 def byg_by(key):
     b = BYER[key]
     url = f"/bilpleje/{key}/"
@@ -1010,5 +1038,6 @@ if __name__ == "__main__":
     byg_leasing()
     byg_leasing_tak()
     byg_forside_liste()
+    byg_forside_byer()
     skriv_bysider_json()
     byg_sitemap()
