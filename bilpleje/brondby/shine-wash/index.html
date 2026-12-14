@@ -20,9 +20,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="../../../css/style.css">
 <style>
   body.has-sticky-cta{padding-bottom:0;}
@@ -289,7 +287,7 @@
           <p class="pf-tagline">Mobil bilpleje med damp – vi kommer til dig</p>
         </div>
         <div class="pf-hero-media">
-          <img src="https://bilpleje-dk.netlify.app/shop-images/shine-wash.png" alt="Shine Wash" class="pf-hero-img">
+          <img src="/.netlify/images?url=%2Fshop-images%2Fshine-wash.png&amp;w=900" alt="Shine Wash" class="pf-hero-img" fetchpriority="high" decoding="async">
           <a class="btn-primary pf-cta-primary" href="tel:22718989" onclick="trackContact(&quot;Shine Wash&quot;, 'phone')">Ring til Shine Wash</a>
           <div class="pf-secondary-actions">
             <a class="pf-secondary-btn" href="mailto:info@shinewash.dk" onclick="trackContact(&quot;Shine Wash&quot;, 'email')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg>E-mail</a>
@@ -408,7 +406,7 @@ async function loadShop(){
   const breadcrumb = document.getElementById('breadcrumb');
 
   if (error || !rawShop) {
-    content.innerHTML = '<p class="intro">Denne butiksprofil findes ikke (længere).</p>';
+    content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
   const komplet = isKomplet(rawShop);
@@ -451,7 +449,7 @@ async function loadShop(){
 
   // ---- 1. HERO ----
   const heroImgHtml = shop.hero_image_url
-    ? `<img src="${shop.hero_image_url}" alt="${shop.name}" class="pf-hero-img">`
+    ? `<img src="${fbBillede(shop.hero_image_url, 900)}" alt="${shop.name}" class="pf-hero-img" fetchpriority="high" decoding="async">`
     : `<div class="pf-hero-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>`;
   const heroHtml = `
     <div class="pf-hero">
