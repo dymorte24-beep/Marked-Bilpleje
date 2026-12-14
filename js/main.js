@@ -69,7 +69,7 @@ function renderShops(list, originName, ads){
     list = ads.concat(list.filter(s => !adNames.has(s.name)));
   }
   if (list.length === 0) {
-    grid.innerHTML = '<p class="empty-state">Ingen butikker fundet endnu — vi udvider løbende med flere byer og butikker.</p>';
+    grid.innerHTML = '<p class="empty-state">Ingen bilplejere fundet endnu — vi udvider løbende med flere byer og bilplejere.</p>';
     return;
   }
   const fallbackIcon = '<div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>';
@@ -202,8 +202,27 @@ function initWizard(){
   ).join('');
 
   sessionStorage.setItem('wizardShown', '1');
-  setTimeout(() => modal.classList.add('open'), 600);
+  setTimeout(() => {
+    wizardForrigeFokus = document.activeElement;
+    modal.classList.add('open');
+    const felt = document.getElementById('wizardCity');
+    if (felt) felt.focus({ preventScroll: true });
+  }, 600);
 }
+
+// Tilgængelighed: Esc lukker guiden, og Tab bliver inde i den, mens den er åben.
+let wizardForrigeFokus = null;
+document.addEventListener('keydown', e => {
+  const modal = document.getElementById('wizardModal');
+  if (!modal || !modal.classList.contains('open')) return;
+  if (e.key === 'Escape') { e.preventDefault(); skipWizard(); return; }
+  if (e.key !== 'Tab') return;
+  const mulige = [...modal.querySelectorAll('button, input, [tabindex="0"]')].filter(el => el.offsetParent !== null);
+  if (!mulige.length) return;
+  const første = mulige[0], sidste = mulige[mulige.length - 1];
+  if (e.shiftKey && document.activeElement === første) { e.preventDefault(); sidste.focus(); }
+  else if (!e.shiftKey && document.activeElement === sidste) { e.preventDefault(); første.focus(); }
+});
 
 function wizardGoToStep(step){
   [1, 2, 3].forEach(n => {
@@ -228,6 +247,8 @@ function wizardChoosePriority(priority){
 
 function skipWizard(){
   document.getElementById('wizardModal').classList.remove('open');
+  if (wizardForrigeFokus && wizardForrigeFokus.focus) { try { wizardForrigeFokus.focus({ preventScroll: true }); } catch (e) {} }
+  wizardForrigeFokus = null;
 }
 
 function finishWizard(){

@@ -32,7 +32,7 @@ async function loadCity(){
 
   if (error || !allShops) {
     if (staticPage) { content.innerHTML = '<p class="intro">Kunne ikke hente bilplejere lige nu. Prøv igen om lidt.</p>'; return; }
-    content.innerHTML = '<h1>Bilpleje</h1><p class="intro">Kunne ikke hente butikker lige nu.</p>';
+    content.innerHTML = '<h1>Bilpleje</h1><p class="intro">Kunne ikke hente bilplejere lige nu.</p>';
     return;
   }
 
@@ -44,7 +44,7 @@ async function loadCity(){
 
   if (!staticPage) {
     document.title = 'Bilpleje i ' + cityName + ' | FindBilplejere.dk';
-    document.getElementById('metaDescription').setAttribute('content', `Find og sammenlign bilpleje-butikker i ${cityName}. Se ydelser og kontakt dem direkte — gratis for kunder.`);
+    document.getElementById('metaDescription').setAttribute('content', `Find og sammenlign bilplejere i ${cityName}. Se ydelser og kontakt dem direkte — gratis for kunder.`);
     breadcrumb.innerHTML = `<a href="/index.html">Forside</a><span class="sep">/</span>Bilpleje<span class="sep">/</span>${cityName}`;
   }
 
@@ -72,7 +72,7 @@ async function loadCity(){
 
   if (list.length === 0) {
     if (staticPage) { content.innerHTML = '<p class="intro">Ingen bilplejere fundet endnu.</p>'; return; }
-    content.innerHTML = `<h1>Bilpleje i ${cityName}</h1><p class="intro">Ingen butikker fundet endnu.</p>`;
+    content.innerHTML = `<h1>Bilpleje i ${cityName}</h1><p class="intro">Ingen bilplejere fundet endnu.</p>`;
     return;
   }
 
@@ -108,7 +108,7 @@ async function loadCity(){
   if (staticPage) { content.innerHTML = `<div class="results">${cards}</div>`; return; }
   content.innerHTML = `
     <h1>Bilpleje i ${cityName}</h1>
-    <p class="intro">Find og sammenlign bilpleje-butikker i ${cityName}. Gratis at søge, og du kontakter butikken direkte.</p>
+    <p class="intro">Find og sammenlign bilplejere i ${cityName}. Gratis at søge, og du kontakter bilplejeren direkte.</p>
     <div class="results">${cards}</div>
   `;
 }
