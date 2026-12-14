@@ -50,7 +50,15 @@ function splitPeriods(rows, startCur){
   rows.forEach(r => (new Date(r.created_at) >= startCur ? cur : prev).push(r));
   return { cur, prev };
 }
-function delta(cur, prev){
+// Hvornår vi begyndte at tælle hver ting. Hvis den forrige periode starter før det,
+// er den ikke fuld, og en procent bliver misvisende (fx +4000 % mod 5 visninger).
+const COUNT_START = { site:'2026-11-10', byknap:'2026-11-12', leasing:'2026-11-28', google:'2026-10-12', ads:'2026-11-17' };
+let startPrevCur = null;
+function delta(cur, prev, from){
+  if (from && startPrevCur && startPrevCur < new Date(from + 'T00:00:00')) {
+    if (!cur) return '';
+    return `Ingen fuld sammenligning endnu (tælles fra ${shortDate(from)})`;
+  }
   if (!prev && !cur) return '';
   if (!prev) return `<span class="st-delta up">nyt</span> ift. forrige ${days} dage`;
   const p = Math.round((cur - prev) / prev * 100);
@@ -61,6 +69,7 @@ async function loadStatistik(){
   document.getElementById('stUpdated').textContent = 'Henter tal…';
   const startCur = new Date(); startCur.setHours(0,0,0,0); startCur.setDate(startCur.getDate() - (days - 1));
   const startPrev = new Date(startCur.getTime() - days * 864e5);
+  startPrevCur = startPrev;
   const sinceIso = startPrev.toISOString();
   try {
     const [views, clicks, searches, shopsRes, tkDays, tkVideos, gDays, gWords, tkPeriod, adDays, adWords] = await Promise.all([
@@ -107,12 +116,12 @@ async function loadStatistik(){
 
     document.getElementById('tiles').innerHTML = [
       { lbl:'Aktive bilplejere', val:active.length, sub:`${komplet} komplet · ${active.length - komplet} basis · ${ads} annonce${ads === 1 ? '' : 'r'}`, accent:true },
-      { lbl:'Profilvisninger', val:V.cur.length, sub:delta(V.cur.length, V.prev.length) },
-      { lbl:'Kontaktklik', val:C.cur.length, sub:delta(C.cur.length, C.prev.length) },
-      { lbl:'Søgninger', val:S.cur.length, sub:delta(S.cur.length, S.prev.length) },
-      { lbl:'Klik på by-knapper', val:B.cur.length, sub:delta(B.cur.length, B.prev.length) || 'Tælles fra i dag' },
-      { lbl:'Klik fra Google', val:sum(gCur, 'klik'), sub:g.length ? delta(sum(gCur, 'klik'), sum(gPrev, 'klik')) : 'Venter på første tal' },
-      { lbl:'Visninger på Google', val:sum(gCur, 'visninger'), sub:g.length ? delta(sum(gCur, 'visninger'), sum(gPrev, 'visninger')) : 'Venter på første tal' },
+      { lbl:'Profilvisninger', val:V.cur.length, sub:delta(V.cur.length, V.prev.length, COUNT_START.site) },
+      { lbl:'Kontaktklik', val:C.cur.length, sub:delta(C.cur.length, C.prev.length, COUNT_START.site) },
+      { lbl:'Søgninger', val:S.cur.length, sub:delta(S.cur.length, S.prev.length, COUNT_START.site) },
+      { lbl:'Klik på by-knapper', val:B.cur.length, sub:delta(B.cur.length, B.prev.length, COUNT_START.byknap) || 'Tælles fra i dag' },
+      { lbl:'Klik fra Google', val:sum(gCur, 'klik'), sub:g.length ? delta(sum(gCur, 'klik'), sum(gPrev, 'klik'), COUNT_START.google) : 'Venter på første tal' },
+      { lbl:'Visninger på Google', val:sum(gCur, 'visninger'), sub:g.length ? delta(sum(gCur, 'visninger'), sum(gPrev, 'visninger'), COUNT_START.google) : 'Venter på første tal' },
       { lbl:'Placering på Google', val:gPos != null ? Math.round(gPos) : '–', sub:gPos != null ? (gPosPrev != null ? `${gPos <= gPosPrev ? '<span class="st-delta up">▲ bedre</span>' : '<span class="st-delta down">▼ dårligere</span>'} end forrige ${days} dage (${Math.round(gPosPrev)})` : 'Gennemsnit. Lavere tal er bedre') : 'Venter på første tal' },
       { lbl:'TikTok-visninger', val:tkViewsCur, sub:(tk.length || tkVids.length) ? (useVideos ? `på ${vidCur.length} videoer lagt op i perioden` : delta(tkViewsCur, tkViewsPrev)) : 'Venter på første tal', accent:true },
       { lbl:'TikTok-følgere', val:followers ?? 0, sub:followersPrev != null && followers != null ? `${followers - followersPrev >= 0 ? '+' : ''}${fmt(followers - followersPrev)} i perioden` : 'I alt', accent:true }
@@ -173,12 +182,12 @@ async function loadStatistik(){
     if (lsTiles) {
       const ny = 'Tælles fra 28/11';
       lsTiles.innerHTML = [
-        { lbl:'Besøg på siden', val:LB.cur.length, sub:delta(LB.cur.length, LB.prev.length) || ny, accent:true },
+        { lbl:'Besøg på siden', val:LB.cur.length, sub:delta(LB.cur.length, LB.prev.length, COUNT_START.leasing) || ny, accent:true },
         { lbl:'Besøg via udlejere', val:LB.cur.filter(r => r.by === 'Leasing-partner').length, sub:'Fra mails og udlejernes sider' },
-        { lbl:'Søgninger på siden', val:LS.cur.length, sub:delta(LS.cur.length, LS.prev.length) || ny },
-        { lbl:'Tilmeldt to-do-listen', val:lsTilmCur, sub:delta(lsTilmCur, lsTilmPrev) || ny },
-        { lbl:'Profilvisninger herfra', val:lpV, sub:delta(lpV, lpVp) || ny },
-        { lbl:'Kontaktklik herfra', val:lpC, sub:delta(lpC, lpCp) || ny },
+        { lbl:'Søgninger på siden', val:LS.cur.length, sub:delta(LS.cur.length, LS.prev.length, COUNT_START.leasing) || ny },
+        { lbl:'Tilmeldt to-do-listen', val:lsTilmCur, sub:delta(lsTilmCur, lsTilmPrev, COUNT_START.leasing) || ny },
+        { lbl:'Profilvisninger herfra', val:lpV, sub:delta(lpV, lpVp, COUNT_START.leasing) || ny },
+        { lbl:'Kontaktklik herfra', val:lpC, sub:delta(lpC, lpCp, COUNT_START.leasing) || ny },
       ].map(t => `<div class="st-tile${t.accent ? ' st-accent' : ''}"><div class="st-lbl">${t.lbl}</div><div class="st-val">${fmt(t.val)}</div><div class="st-sub">${t.sub || '&nbsp;'}</div></div>`).join('');
       const lk = {}; LB.cur.forEach(r => { const k = r.by || 'Ukendt'; lk[k] = (lk[k] || 0) + 1; });
       hBars('leasingKildeBars', lk, 'Ingen besøg i perioden endnu.', 8);
@@ -195,11 +204,11 @@ async function loadStatistik(){
     const adKontaktPrev = C.prev.filter(r => r.kilde === 'Google-annonce').length;
     const waiting = 'Venter på første tal';
     document.getElementById('adsTiles').innerHTML = [
-      { lbl:'Annonceklik', val:adKlik, sub:ad.length ? delta(adKlik, sum(adPrev, 'klik')) : waiting },
+      { lbl:'Annonceklik', val:adKlik, sub:ad.length ? delta(adKlik, sum(adPrev, 'klik'), COUNT_START.ads) : waiting },
       { lbl:'Vist på Google', val:adVis, sub:ad.length ? (adVis ? `${Math.round(adKlik / adVis * 1000) / 10}% klikkede` : '&nbsp;') : waiting },
-      { lbl:'Brugt', val:kr(adKr), sub:ad.length ? delta(Math.round(adKr), Math.round(sum(adPrev, 'forbrug'))) : waiting },
+      { lbl:'Brugt', val:kr(adKr), sub:ad.length ? delta(Math.round(adKr), Math.round(sum(adPrev, 'forbrug')), COUNT_START.ads) : waiting },
       { lbl:'Pris pr. klik', val:adKlik ? kr(adKr / adKlik) : '–', sub:'Gennemsnit i perioden' },
-      { lbl:'Kontaktklik fra annoncer', val:adKontakt, sub:adKontakt || adKontaktPrev ? delta(adKontakt, adKontaktPrev) : 'Tælles fra 15/11', accent:true },
+      { lbl:'Kontaktklik fra annoncer', val:adKontakt, sub:adKontakt || adKontaktPrev ? delta(adKontakt, adKontaktPrev, COUNT_START.ads) : 'Tælles fra 15/11', accent:true },
       { lbl:'Pris pr. kontaktklik', val:adKontakt ? kr(adKr / adKontakt) : '–', sub:'Brugt ÷ kontaktklik fra annoncer', accent:true }
     ].map(t => `<div class="st-tile${t.accent ? ' st-accent' : ''}"><div class="st-lbl">${t.lbl}</div><div class="st-val">${typeof t.val === 'number' ? fmt(t.val) : t.val}</div><div class="st-sub">${t.sub || '&nbsp;'}</div></div>`).join('');
     const adK = Object.fromEntries(adCur.map(d => [d.dato, d.klik || 0]));
