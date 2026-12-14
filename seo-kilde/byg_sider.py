@@ -43,6 +43,7 @@ HEAD_FÆLLES = """<link rel="icon" type="image/png" sizes="32x32" href="/favicon
 """
 
 NAV = """<nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
     <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
@@ -54,6 +55,7 @@ NAV = """<nav>
     <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 """
 
 FOOTER = """<footer>
@@ -762,7 +764,7 @@ LEASING_MAILBOKS = """    <div class="ls-mail" id="mail">
         </ul>
       </div>
       <form class="nb-form" data-kilde="leasing" data-tak="/leasing/tak/" novalidate>
-        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="nb-lbl" for="nbEmailLeasing">Din mail</label>
         <input type="email" name="email" id="nbEmailLeasing" placeholder="navn@mail.dk" autocomplete="email" required>
         <label class="nb-lbl" for="nbPostLeasing">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så vi kan vise bilplejere nær dig)</span></label>

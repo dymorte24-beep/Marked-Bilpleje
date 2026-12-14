@@ -735,3 +735,9 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .hero-laer-tekst strong{font-size:15px; font-weight:600;}
 .hero-laer-tekst span{font-size:13px; color:rgba(255,255,255,.75);}
 .hero-laer-pil{font-size:20px; color:var(--gold);}
+
+/* Tilgængelighed (Martins gennemgang T15) */
+.skip-link{position:absolute; left:12px; top:-60px; z-index:1000; background:var(--gold, #B68B48); color:#131D2E; padding:10px 16px; border-radius:8px; font-weight:600; text-decoration:none;}
+.skip-link:focus{top:12px;}
+#indhold:focus{outline:none;}
+.wizard-skip:focus-visible, .modal-close:focus-visible{outline:2px solid var(--gold, #B68B48); outline-offset:2px;}

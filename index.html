@@ -59,16 +59,19 @@
 <body>
 
 <nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
-    <div class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></div>
+    <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
-      <a href="#search">Find en butik</a>
+      <a href="/#search">Find en bilplejer</a>
       <a href="/behandlinger/">Behandlinger</a>
-      <a href="#shops">For butikker</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#shops">For bilplejere</a>
     </div>
-    <a href="#shops" class="nav-cta">Bliv listet</a>
+    <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 
 <header class="hero">
   <div class="wrap hero-inner">
@@ -79,12 +82,12 @@
         <span class="hero-field-label">By</span>
         <span class="hero-field-input">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg>
-          <input type="text" placeholder="By eller postnr., fx Odense" id="citySearch" autocomplete="address-level2">
+          <input type="text" placeholder="By eller postnr., fx Odense" id="citySearch" autocomplete="address-level2" aria-label="By eller postnummer">
         </span>
       </label>
       <label class="hero-field">
         <span class="hero-field-label">Ydelse</span>
-        <select id="serviceSearch">
+        <select id="serviceSearch" aria-label="Hvad skal du have lavet">
           <option>Alle ydelser</option>
           <option>Keramisk coating</option>
           <option>Polering</option>
@@ -104,7 +107,7 @@
       </label>
       <label class="hero-field">
         <span class="hero-field-label">Hvor</span>
-        <select id="placeSearch">
+        <select id="placeSearch" aria-label="Hvor skal bilen plejes">
           <option value="alle">Ligegyldigt</option>
           <option value="mobil">Hjemme hos mig (mobil)</option>
         </select>
@@ -266,7 +269,7 @@
       </div>
     </div>
     <div class="card">
-      <a class="card-link-overlay" href="/bilpleje/trustrup/daily-autocare/" aria-label="Se profil for Daily Autocare"></a>
+      <a class="card-link-overlay" href="/bilpleje/djursland/daily-autocare/" aria-label="Se profil for Daily Autocare"></a>
       <img class="card-media" src="/shop-images/daily-autocare-logo.png" alt="">
       <div class="card-body">
         <div class="card-title-row">
@@ -275,7 +278,7 @@
         <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.0 <span class="card-rating-count">(4 anmeldelser på Trustpilot)</span></div>
         <div class="card-meta">Trustrup · Mobil bilpleje, Indvendig rens, Udvendig rens +1 flere</div>
         <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
-        <div class="card-actions"><a class="card-see-more" href="/bilpleje/trustrup/daily-autocare/">Se mere</a></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/djursland/daily-autocare/">Se mere</a></div>
       </div>
     </div>
     <div class="card">
@@ -329,7 +332,7 @@
       </div>
     </div>
     <div class="card">
-      <a class="card-link-overlay" href="/bilpleje/hesselager/hesselager-bilpleje/" aria-label="Se profil for Hesselager Bilpleje"></a>
+      <a class="card-link-overlay" href="/bilpleje/svendborg/hesselager-bilpleje/" aria-label="Se profil for Hesselager Bilpleje"></a>
       <img class="card-media" src="/shop-images/hesselager-bilpleje-logo.png" alt="">
       <div class="card-body">
         <div class="card-title-row">
@@ -337,7 +340,7 @@
         </div>
         <div class="card-meta">Hesselager · Polering, Keramisk coating, Indvendig rens +6 flere</div>
         <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
-        <div class="card-actions"><a class="card-see-more" href="/bilpleje/hesselager/hesselager-bilpleje/">Se mere</a></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/svendborg/hesselager-bilpleje/">Se mere</a></div>
       </div>
     </div>
     <div class="card">
@@ -367,7 +370,7 @@
       </div>
     </div>
     <div class="card">
-      <a class="card-link-overlay" href="/bilpleje/hasselager/jj-detailing/" aria-label="Se profil for JJ Detailing"></a>
+      <a class="card-link-overlay" href="/bilpleje/aarhus/jj-detailing/" aria-label="Se profil for JJ Detailing"></a>
       <img class="card-media" src="/shop-images/jj-detailing-logo.png" alt="">
       <div class="card-body">
         <div class="card-title-row">
@@ -376,7 +379,7 @@
         <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.3 <span class="card-rating-count">(56 anmeldelser på Trustpilot)</span></div>
         <div class="card-meta">Hasselager · Keramisk coating, Polering, Folie +4 flere</div>
         <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
-        <div class="card-actions"><a class="card-see-more" href="/bilpleje/hasselager/jj-detailing/">Se mere</a></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/jj-detailing/">Se mere</a></div>
       </div>
     </div>
     <div class="card">
@@ -530,7 +533,7 @@
       </div>
     </div>
     <div class="card">
-      <a class="card-link-overlay" href="/bilpleje/arslev/arslev-bilpleje/" aria-label="Se profil for Årslev Bilpleje"></a>
+      <a class="card-link-overlay" href="/bilpleje/ringe/arslev-bilpleje/" aria-label="Se profil for Årslev Bilpleje"></a>
       <img class="card-media" src="/arslev-bilpleje-logo.png" alt="">
       <div class="card-body">
         <div class="card-title-row">
@@ -538,11 +541,11 @@
         </div>
         <div class="card-meta">Årslev · Indvendig rens, Sæderens</div>
         <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
-        <div class="card-actions"><a class="card-see-more" href="/bilpleje/arslev/arslev-bilpleje/">Se mere</a></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/ringe/arslev-bilpleje/">Se mere</a></div>
       </div>
     </div>
     <div class="card">
-      <a class="card-link-overlay" href="/bilpleje/bellinge/cleantech-bilpleje/" aria-label="Se profil for Cleantech Bilpleje"></a>
+      <a class="card-link-overlay" href="/bilpleje/odense/cleantech-bilpleje/" aria-label="Se profil for Cleantech Bilpleje"></a>
       <div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>
       <div class="card-body">
         <div class="card-title-row">
@@ -550,11 +553,11 @@
         </div>
         <div class="card-meta">Odense S · Indvendig rens, Udvendig rens, Lakforsegling/voks +2 flere</div>
         <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
-        <div class="card-actions"><a class="card-see-more" href="/bilpleje/bellinge/cleantech-bilpleje/">Se mere</a></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odense/cleantech-bilpleje/">Se mere</a></div>
       </div>
     </div>
 <!--LISTE-SLUT--></div>
-    <p class="empty-state" id="noResults" style="display:none;">Ingen butikker matcher lige nu — prøv en anden by eller ydelse. Vi udvider løbende med flere byer.</p>
+    <p class="empty-state" id="noResults" style="display:none;">Ingen bilplejere matcher lige nu — prøv en anden by eller ydelse. Vi udvider løbende med flere byer.</p>
   </div>
 </section>
 
@@ -596,7 +599,7 @@
       </ul>
     </div>
       <form class="nb-form" data-kilde="forside" novalidate>
-        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="nb-lbl" for="nbEmailforside">Din mail</label>
         <input type="email" name="email" id="nbEmailforside" placeholder="navn@mail.dk" autocomplete="email" required>
         <label class="nb-lbl" for="nbPostforside">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så tilbud er fra dit område)</span></label>
@@ -615,16 +618,16 @@
     <div class="shops-inner">
       <div>
         <span class="pill verified" style="margin-bottom:12px; display:inline-block;">Gratis i opstartsfasen</span>
-        <h2 style="text-align:left;">For bilpleje-butikker</h2>
-        <p class="sub" style="text-align:left; margin:0 0 0;">Vi lancerer med et begrænset antal gratis pladser til de første butikker — ingen binding, ingen kortoplysninger. Skriv din mail, så aftaler vi opstart direkte.</p>
+        <h2 style="text-align:left;">For bilplejere</h2>
+        <p class="sub" style="text-align:left; margin:0 0 0;">Vi lancerer med et begrænset antal gratis pladser til de første bilplejere — ingen binding, ingen kortoplysninger. Skriv din mail, så aftaler vi opstart direkte.</p>
       </div>
       <form class="lead-form" name="butik-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleLeadSubmit(event)">
         <input type="hidden" name="form-name" value="butik-lead">
-        <p class="hidden-field"><label>Udfyld ikke dette felt hvis du er menneske: <input name="bot-field"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="mono" for="shopEmail">Din mail</label>
-        <input type="email" name="email" id="shopEmail" placeholder="navn@butik.dk" required>
+        <input type="email" name="email" id="shopEmail" placeholder="navn@firma.dk" autocomplete="email" required>
         <label class="mono" for="shopCity">By</label>
-        <input type="text" name="city" id="shopCity" placeholder="Fx Aarhus" required>
+        <input type="text" name="city" id="shopCity" placeholder="Fx Aarhus" autocomplete="address-level2" required>
         <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Send og hør mere</button>
         <p class="lead-note">Vi svarer direkte på din mail — ingen binding, ingen kortoplysninger. Læs vores <a href="privatlivspolitik.html" style="color:inherit; text-decoration:underline;">privatlivspolitik</a>.</p>
       </form>
@@ -637,29 +640,29 @@
 </footer>
 
 <div class="modal-overlay" id="wizardModal" onclick="if(event.target===this) skipWizard()">
-  <div class="modal-box">
-    <button class="modal-close" onclick="skipWizard()" aria-label="Luk">&times;</button>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Hjælp til at finde en bilplejer">
+    <button type="button" class="modal-close" onclick="skipWizard()" aria-label="Luk">&times;</button>
 
     <div class="wizard-step" id="wizardStep1">
       <p class="wizard-progress">Trin 1 af 3</p>
       <h3>Hvor skal du bruge en bilplejer?</h3>
-      <input type="text" id="wizardCity" class="wizard-input" placeholder="By eller postnummer">
+      <input type="text" id="wizardCity" class="wizard-input" placeholder="By eller postnummer" aria-label="By eller postnummer" autocomplete="address-level2">
       <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="wizardStep1Next()">Næste</button>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
 
     <div class="wizard-step" id="wizardStep2" style="display:none;">
       <p class="wizard-progress">Trin 2 af 3</p>
       <h3>Hvad skal du have lavet?</h3>
       <div class="wizard-options" id="wizardServiceOptions"></div>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
 
     <div class="wizard-step" id="wizardStep3" style="display:none;">
       <p class="wizard-progress">Trin 3 af 3</p>
       <h3>Hvad er vigtigst for dig?</h3>
       <div class="wizard-options" id="wizardPriorityOptions"></div>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
   </div>
 </div>
