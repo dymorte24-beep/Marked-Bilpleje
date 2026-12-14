@@ -48,7 +48,7 @@ function schema(s, url) {
     address: { '@type': 'PostalAddress', ...(s.address ? { streetAddress: s.address } : {}), addressLocality: s.city, addressCountry: 'DK' },
   };
   if (s.phone) o.telephone = s.phone;
-  if (s.hero_image_url) o.image = s.hero_image_url;
+  if (s.hero_image_url) o.image = /^https?:\/\//.test(s.hero_image_url) ? s.hero_image_url : DOMÆNE + '/' + s.hero_image_url.replace(/^\/+/, '');
   if (s.tagline || s.description) o.description = s.tagline || s.description;
   if (s.coverage_areas) o.areaServed = s.coverage_areas;
   if ((s.services || []).length) o.knowsAbout = s.services;
@@ -106,7 +106,11 @@ function nærhed(s, alle) {
     .sort((a, b) => a._km - b._km).slice(0, 3);
   if (!andre.length) return '';
   const links = andre.map(x => `<a href="/${esc(x.profile_url)}">${esc(x.name)} (${esc(x.city)}${x._km >= 3 ? ', ' + x._km + ' km' : ''})</a>`);
-  links.push(`<a href="/bilpleje/${esc(s.city_key)}/">Alle bilplejere i ${esc(s.city)}</a>`);
+  // Byside-linket følger profilens egen mappe (fx /bilpleje/aarhus/ for en profil i Hasselager),
+  // så linket ikke rammer en omdirigering.
+  const mappe = s.profile_url.replace(/^\/+/, '').split('/')[1];
+  const byNavn = BYSIDER[mappe] || `i ${s.city}`;
+  links.push(`<a href="/bilpleje/${esc(mappe)}/">Alle bilplejere ${esc(byNavn)}</a>`);
   return `<div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links">${links.join('')}</div></div>`;
 }
 
@@ -163,7 +167,10 @@ async function main() {
       .replace(/<meta name="description" content="[^"]*"/, `<meta name="description" content="${esc(beskr)}"`)
       .replace('</head>',
         `<link rel="canonical" href="${DOMÆNE}${url}">\n<meta property="og:title" content="${esc(`${s.name} – bilpleje i ${s.city}`)}">\n<meta property="og:description" content="${esc(beskr)}">\n<meta property="og:url" content="${DOMÆNE}${url}">\n<meta property="og:type" content="website">\n${ld(schema(s, url))}${ld(krumme.schema)}</head>`)
-      .replace('<html lang="da">', '<html lang="da">\n' + MARKØR);
+      .replace('<html lang="da">', '<html lang="da">\n' + MARKØR)
+      .replace(/<!-- Skabelonen er noindex[^>]*-->\n?/, '')
+      .replace(/<meta name="robots" content="noindex" id="skabelonNoindex">\n?/, '');
+    if (/<meta[^>]*name="robots"[^>]*noindex/i.test(html)) throw new Error('Statisk profil må ikke være noindex: ' + url);
     const ud = path.join(ROD, url, 'index.html');
     fs.mkdirSync(path.dirname(ud), { recursive: true });
     fs.writeFileSync(ud, html);

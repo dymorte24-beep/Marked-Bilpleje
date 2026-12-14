@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>Carclean ApS – bilpleje i Birkerød | FindBilplejere</title>
 <meta name="description" content="Carclean ApS i Birkerød: keramisk coating, polering, indvendig rens. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -416,6 +417,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

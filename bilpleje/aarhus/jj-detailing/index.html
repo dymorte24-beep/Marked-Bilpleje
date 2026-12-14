@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>JJ Detailing – bilpleje i Hasselager | FindBilplejere</title>
 <meta name="description" content="JJ Detailing i Hasselager: keramisk coating, polering, folie. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -209,7 +210,7 @@
   "addressCountry": "DK"
  },
  "telephone": "69 15 33 39",
- "image": "/shop-images/jj-detailing-logo.png",
+ "image": "https://findbilplejere.dk/shop-images/jj-detailing-logo.png",
  "description": "Highend detailing, folie og keramisk coating i Aarhus",
  "areaServed": "Aarhus og omegn",
  "knowsAbout": [
@@ -349,7 +350,7 @@
       Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20JJ%20Detailing">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
     </div>
   </div>
-    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/aarhus/aarhus-detailing/">Aarhus Detailing (Brabrand, 6 km)</a><a href="/bilpleje/aarhus/pro-detailing/">Pro Detailing (Brabrand, 6 km)</a><a href="/bilpleje/aarhus/final-shine/">Final Shine (Aarhus, 13 km)</a><a href="/bilpleje/hasselager/">Alle bilplejere i Hasselager</a></div></div></div>
+    <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/aarhus/aarhus-detailing/">Aarhus Detailing (Brabrand, 6 km)</a><a href="/bilpleje/aarhus/pro-detailing/">Pro Detailing (Brabrand, 6 km)</a><a href="/bilpleje/aarhus/final-shine/">Final Shine (Aarhus, 13 km)</a><a href="/bilpleje/aarhus/">Alle bilplejere i Aarhus</a></div></div></div>
   </div>
 </section>
 
@@ -432,6 +433,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

@@ -16,6 +16,7 @@
 <script src="/js/kilde.js"></script>
 <title>Philips Bilpleje – bilpleje i Herning | FindBilplejere</title>
 <meta name="description" content="Philips Bilpleje i Herning: indvendig rens, udvendig rens, polering. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
@@ -209,7 +210,7 @@
   "addressCountry": "DK"
  },
  "telephone": "20 28 23 02",
- "image": "/shop-images/philips-bilpleje-logo.png",
+ "image": "https://findbilplejere.dk/shop-images/philips-bilpleje-logo.png",
  "description": "Bilpleje bygget på 25 års erfaring",
  "areaServed": "Herning og omegn",
  "knowsAbout": [
@@ -416,6 +417,8 @@ async function loadShop(){
     content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 

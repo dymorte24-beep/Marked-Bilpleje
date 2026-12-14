@@ -6,14 +6,15 @@ Teksterne ligger i byer.py og guides.py. Siderne er almindelig HTML, så Google
 kan læse al teksten med det samme. Listen over bilplejere bygges også ind i
 HTML'en (fra databasen ved byg), og js/by-side.js genopfrisker den i browseren.
 """
-import json, os, html, math, re, shutil, urllib.request
+import datetime, hashlib, json, os, html, math, re, shutil, subprocess, urllib.request
 from byer import BYER, FYN_BYER_ORDEN, ANDRE_BYER_ORDEN, OMDIRIGERINGER, PROFIL_FLYT
 from guides import GUIDES
 import figurer
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMÆNE = "https://findbilplejere.dk"
-OPDATERET = "2026-11-26"
+OPDATERET = "2026-11-26"  # pladsholder; byg_sitemap() sætter de rigtige datoer ind
+DATOER = os.path.join(ROD, "seo-kilde", "sidedatoer.json")
 
 HEAD_START = """<!DOCTYPE html>
 <html lang="da">
@@ -925,17 +926,72 @@ def skriv_bysider_json():
         f.write("\n")
 
 
+def url_til_fil(u):
+    if u == "/tips":
+        return os.path.join(ROD, "tips.html")
+    return os.path.join(ROD, u.strip("/"), "index.html")
+
+
+def git_dato(fil, første):
+    """Dato for første/seneste commit af filen (bruges kun, første gang en side ses)."""
+    try:
+        ud = subprocess.run(["git", "log", "--format=%ad", "--date=short", "--follow", "--", fil],
+                            cwd=ROD, capture_output=True, text=True, timeout=30).stdout.split()
+        if ud:
+            return ud[-1] if første else ud[0]
+    except Exception:
+        pass
+    return None
+
+
+def side_datoer(urls):
+    """Rigtige datoer pr. side: 'ændret' flyttes kun, når sidens indhold faktisk ændrer sig.
+    Gemmes i seo-kilde/sidedatoer.json. Google stoler kun på lastmod, hvis den er sand."""
+    idag = datetime.date.today().isoformat()
+    gemt = json.load(open(DATOER, encoding="utf-8")) if os.path.exists(DATOER) else {}
+    ny = {}
+    for u in urls:
+        fil = url_til_fil(u)
+        if not os.path.exists(fil):
+            continue
+        tekst = open(fil, encoding="utf-8").read()
+        renset = re.sub(r'"date(Published|Modified)": "[^"]*"', "", tekst)
+        h = hashlib.sha1(renset.encode("utf-8")).hexdigest()[:16]
+        før = gemt.get(u)
+        if før is None:
+            rel = os.path.relpath(fil, ROD)
+            d = {"udgivet": git_dato(rel, True) or idag, "ændret": git_dato(rel, False) or idag, "hash": h}
+        elif før["hash"] != h:
+            d = {"udgivet": før["udgivet"], "ændret": idag, "hash": h}
+        else:
+            d = før
+        ny[u] = d
+        # Artiklens datoer i JSON-LD skal passe med sitemap.
+        ret = tekst.replace(f'"datePublished": "{OPDATERET}"', f'"datePublished": "{d["udgivet"]}"')
+        ret = re.sub(r'"datePublished": "[^"]*"', f'"datePublished": "{d["udgivet"]}"', ret)
+        ret = re.sub(r'"dateModified": "[^"]*"', f'"dateModified": "{d["ændret"]}"', ret)
+        if ret != tekst:
+            with open(fil, "w", encoding="utf-8") as f:
+                f.write(ret)
+    with open(DATOER, "w", encoding="utf-8") as f:
+        json.dump(ny, f, ensure_ascii=False, indent=1, sort_keys=True)
+        f.write("\n")
+    return ny
+
+
 def byg_sitemap():
     """Sitemap med alle sider Google skal finde: forside, guides, faste bysider og
     statiske profiler (listen skrives af byg_profiler.js til profiler.json).
-    Dynamiske bysider (bilpleje/by.html) er noindex og kommer ikke med."""
-    urls = [("/", None), ("/tips", None), ("/leasing/", OPDATERET), ("/guide/", OPDATERET), ("/behandlinger/", OPDATERET)]
-    urls += [(f"/guide/{g['slug']}/", OPDATERET) for g in GUIDES]
-    urls += [(f"/bilpleje/{k}/", OPDATERET) for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
+    Dynamiske bysider (bilpleje/by.html) er noindex og kommer ikke med.
+    lastmod er den dag, sidens indhold sidst ændrede sig (se side_datoer)."""
+    urls = ["/", "/tips", "/leasing/", "/guide/", "/behandlinger/"]
+    urls += [f"/guide/{g['slug']}/" for g in GUIDES]
+    urls += [f"/bilpleje/{k}/" for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
     if os.path.exists(pf):
-        urls += [(u, None) for u in json.load(open(pf, encoding="utf-8"))]
-    linjer = [f"  <url><loc>{DOMÆNE}{u}</loc>" + (f"<lastmod>{d}</lastmod>" if d else "") + "</url>" for u, d in urls]
+        urls += list(json.load(open(pf, encoding="utf-8")))
+    datoer = side_datoer(urls)
+    linjer = [f"  <url><loc>{DOMÆNE}{u}</loc>" + (f"<lastmod>{datoer[u]['ændret']}</lastmod>" if u in datoer else "") + "</url>" for u in urls]
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<!-- Genereres af seo-kilde/byg_sider.py. Ret ikke i hånden. -->\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(linjer) + "\n</urlset>\n")
     with open(os.path.join(ROD, "sitemap.xml"), "w", encoding="utf-8") as f:
