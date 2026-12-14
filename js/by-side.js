@@ -82,7 +82,7 @@ async function loadCity(){
   const cards = list.map((s, i) => `
     <div class="card${s._ad ? ' card-ad' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
       ${s.profile_url ? `<a class="card-link-overlay" href="/${s.profile_url}" aria-label="Se profil for ${s.name}"></a>` : ''}
-      ${(s.card_image_url || s.hero_image_url) ? `<img class="card-media" src="${s.card_image_url || s.hero_image_url}" alt="">` : fallbackIcon}
+      ${(s.card_image_url || s.hero_image_url) ? `<img class="card-media" src="${fbBillede(s.card_image_url || s.hero_image_url, 160)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : fallbackIcon}
       <div class="card-body">
         <div class="card-title-row">
           <div class="card-name">${s.name}</div>

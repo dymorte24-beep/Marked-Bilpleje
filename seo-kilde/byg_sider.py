@@ -36,9 +36,7 @@ HEAD_START = """<!DOCTYPE html>
 HEAD_FÆLLES = """<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 """
 
@@ -395,6 +393,18 @@ def prisniveau_html(level):
             + (f' <span class="price-level-off">{off}</span>' if off else "") + "</span>")
 
 
+def fb_billede(src, w):
+    """Som fbBillede i js/profil-niveau.js: egne billeder skaleres via Netlify Image CDN."""
+    from urllib.parse import quote
+    if not src:
+        return src
+    m = re.match(r"^https?://(?:www\.)?(?:findbilplejere\.dk|bilpleje-dk\.netlify\.app)(/[^?#]*)", src, re.I)
+    sti = m.group(1) if m else (re.split(r"[?#]", src)[0] if re.match(r"^/[^/]", src) and not src.startswith("/.netlify/") else None)
+    if not sti or not re.search(r"\.(png|jpe?g|webp)$", sti, re.I):
+        return src
+    return f"/.netlify/images?url={quote(sti, safe='')}&w={w}"
+
+
 def kort_html(r, afst_txt=None):
     s = basis(r)
     url = "/" + s["profile_url"] if s.get("profile_url") else None
@@ -403,7 +413,7 @@ def kort_html(r, afst_txt=None):
     dele = ['    <div class="card">']
     if url:
         dele.append(f'      <a class="card-link-overlay" href="{esc(url)}" aria-label="Se profil for {navn}"></a>')
-    dele.append(f'      <img class="card-media" src="{esc(billede)}" alt="">' if billede else "      " + LUP)
+    dele.append(f'      <img class="card-media" src="{esc(fb_billede(billede, 160))}" alt="" width="72" height="72" loading="lazy" decoding="async">' if billede else "      " + LUP)
     dele.append('      <div class="card-body">')
     dele.append(f'        <div class="card-title-row">\n          <div class="card-name">{navn}</div>'
                 + (f'\n          <div class="card-distance">{esc(afst_txt)}</div>' if afst_txt else "") + "\n        </div>")

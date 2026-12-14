@@ -20,9 +20,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="../../../css/style.css">
 <style>
   body.has-sticky-cta{padding-bottom:0;}
@@ -343,7 +341,7 @@ async function loadShop(){
 
   // ---- 1. HERO ----
   const heroImgHtml = shop.hero_image_url
-    ? `<img src="${shop.hero_image_url}" alt="${shop.name}" class="pf-hero-img">`
+    ? `<img src="${fbBillede(shop.hero_image_url, 900)}" alt="${shop.name}" class="pf-hero-img" fetchpriority="high" decoding="async">`
     : `<div class="pf-hero-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>`;
   const heroHtml = `
     <div class="pf-hero">

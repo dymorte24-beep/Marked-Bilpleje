@@ -51,3 +51,16 @@ function priceLevelHtml(level){
   const off = Array(3 - level).fill('kr').join(' ');
   return `<span class="price-level" title="Prisniveau: ${PRICE_LEVEL_NAMES[level]}"><span class="price-level-on">${on}</span>${off ? ` <span class="price-level-off">${off}</span>` : ''}</span>`;
 }
+
+// Billeder i passende størrelse via Netlify Image CDN (Martins gennemgang T16).
+// Egne billeder (/..., findbilplejere.dk eller den gamle netlify-adresse) skaleres til bredden w
+// og leveres som WebP/AVIF. Billeder fra andre domæner vises uændret.
+function fbBillede(src, w) {
+  if (!src) return src;
+  let sti = null;
+  const m = String(src).match(/^https?:\/\/(?:www\.)?(?:findbilplejere\.dk|bilpleje-dk\.netlify\.app)(\/[^?#]*)/i);
+  if (m) sti = m[1];
+  else if (/^\/[^/]/.test(src) && !/^\/\.netlify\//.test(src)) sti = src.split(/[?#]/)[0];
+  if (!sti || !/\.(png|jpe?g|webp)$/i.test(sti)) return src;
+  return '/.netlify/images?url=' + encodeURIComponent(sti) + '&w=' + (w || 400);
+}
