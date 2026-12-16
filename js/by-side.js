@@ -63,6 +63,8 @@ async function loadCity(){
       })
       .sort((a, b) => ((a._distanceKm ?? Infinity) - (a.komplet ? 10 : 0)) - ((b._distanceKm ?? Infinity) - (b.komplet ? 10 : 0)))
       .slice(0, 12);
+    // Partnersider (værksteder) viser kun bilplejere i rimelig køreafstand: data-maxkm på #cityContent
+    if (content.dataset.maxkm) list = list.filter(s => s._distanceKm != null && s._distanceKm <= +content.dataset.maxkm);
     const ads = pickAds(shopsView, origin, cityKey);
     if (ads.length) {
       const adNames = new Set(ads.map(a => a.name));
