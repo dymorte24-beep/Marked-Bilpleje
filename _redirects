@@ -36,6 +36,10 @@ http://bilpleje-dk.netlify.app/*   https://findbilplejere.dk/:splat  301!
 # Afmelding af påmindelses-SMS fra Stamkunde-appen: findbilplejere.dk/stop?k=<token>
 /stop  /stop.html  200
 
+# Værksted-partnerpilot: QR-koden på gavekortet -> findbilplejere.dk/v/<navn> -> partnersiden (qr=1 = kom via QR)
+/v/:slug  /partner/:slug/?qr=1  302
+/partner/:slug/  /partner.html  200
+
 # Kort anmeldelseslink i tak-SMS'en fra Stamkunde-appen: findbilplejere.dk/g/<kode>
 # Edge-funktionen "anmeld" sender kunden videre til bilplejerens Google- eller Trustpilot-anmeldelse (302).
 /g/*  https://xeosltdpvkcaudiijtge.supabase.co/functions/v1/anmeld/:splat  200
