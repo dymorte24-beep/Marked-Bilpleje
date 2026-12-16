@@ -171,6 +171,13 @@ async function loadStatistik(){
     hBars('kildeBars', kc, 'Ingen kontaktklik i perioden endnu.', 8);
     hBars('kildeViewBars', kv, 'Ingen profilvisninger i perioden endnu.', 8);
 
+    // Værksted-partnerpilot: besøg på /partner/<navn>/ (fra 16/12)
+    db.from('partner_besog').select('partner, qr, created_at').gte('created_at', startCur.toISOString()).then(({ data }) => {
+      const pc = {};
+      (data || []).forEach(r => { const k = r.partner + (r.qr ? ' (via QR)' : ' (andet)'); pc[k] = (pc[k] || 0) + 1; });
+      hBars('partnerBars', pc, 'Ingen besøg på partnersider i perioden endnu.', 12);
+    });
+
     // Leasing-siden (findbilplejere.dk/leasing)
     const lsNb = await db.from('nyhedsbrev').select('interesser, tilmeldt_at, kilde').eq('kilde', 'leasing');
     const lsTilm = (lsNb.data || []).filter(r => (r.interesser || []).includes('leasing'));
