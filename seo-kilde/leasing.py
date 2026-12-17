@@ -65,7 +65,7 @@ LØSNINGER = [
         "niveau": "kr kr kr",
         "billede": "/img/leasing/polering.jpg",
         "passer": "Bilen har været hårdt brugt, eller du vil være helt sikker på en god gennemgang.",
-        "punkter": ["Alt fra det almindelige tjek", "Polering i flere trin", "Dybderens af hele kabinen",
+        "punkter": ["Alt fra det almindelige tjek", "Polering i flere trin", "Dybderensning af hele kabinen",
                     "Fjernelse af lugt og pletter", "Rens af motorrum og dørkarme"],
         "fremhævet": False,
     },

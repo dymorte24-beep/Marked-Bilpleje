@@ -4,41 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
-<title>Tilbud fra bilplejere nær dig og bilplejetips | FindBilplejere.dk</title>
+<title>Tilbud fra bilplejere og bilplejetips | FindBilplejere</title>
+<link rel="canonical" href="https://findbilplejere.dk/tips">
 <meta name="description" content="Få besked, når en bilplejer i dit område kører tilbud, og få sæsontips til din bil. Gratis, afmeld med ét klik.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
 <nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
     <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
       <a href="/#search">Find en bilplejer</a>
+      <a href="/behandlinger/">Behandlinger</a>
+      <a href="/guide/">Guides</a>
       <a href="/#shops">For bilplejere</a>
     </div>
     <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 
 <section class="nb" style="padding:64px 0 80px;">
   <div class="wrap nb-inner">
     <div>
-      <p class="nb-eyebrow">Gratis på mail</p>
+      <p class="nb-eyebrow">Gratis nyhedsbrev</p>
       <h1 style="font-size:34px; color:var(--navy); margin-bottom:12px;">Tilbud fra bilplejere nær dig og tips til din bil</h1>
       <p style="color:#3A4150; font-size:16px;">Få besked, når en bilplejer tæt på dig kører tilbud på fx vask, polering eller coating. Og få gode råd om, hvordan du plejer bilen bedst i den sæson, vi går ind i. Du vælger selv, hvad du vil have.</p>
       <ul class="nb-points">
@@ -49,7 +53,7 @@
       </ul>
     </div>
       <form class="nb-form" data-kilde="tips-side" novalidate>
-        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="nb-lbl" for="nbEmailtips-side">Din mail</label>
         <input type="email" name="email" id="nbEmailtips-side" placeholder="navn@mail.dk" autocomplete="email" required>
         <label class="nb-lbl" for="nbPosttips-side">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så tilbud er fra dit område)</span></label>
@@ -75,7 +79,7 @@
   </div>
 </section>
 <footer>
-  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · findbilplejere.dk
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · FindBilplejere.dk v/ Daniel · <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="/js/nyhedsbrev.js"></script>

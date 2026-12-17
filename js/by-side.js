@@ -32,7 +32,7 @@ async function loadCity(){
 
   if (error || !allShops) {
     if (staticPage) { content.innerHTML = '<p class="intro">Kunne ikke hente bilplejere lige nu. Prøv igen om lidt.</p>'; return; }
-    content.innerHTML = '<h1>Bilpleje</h1><p class="intro">Kunne ikke hente butikker lige nu.</p>';
+    content.innerHTML = '<h1>Bilpleje</h1><p class="intro">Kunne ikke hente bilplejere lige nu.</p>';
     return;
   }
 
@@ -44,7 +44,7 @@ async function loadCity(){
 
   if (!staticPage) {
     document.title = 'Bilpleje i ' + cityName + ' | FindBilplejere.dk';
-    document.getElementById('metaDescription').setAttribute('content', `Find og sammenlign bilpleje-butikker i ${cityName}. Se ydelser og kontakt dem direkte — gratis for kunder.`);
+    document.getElementById('metaDescription').setAttribute('content', `Find og sammenlign bilplejere i ${cityName}. Se ydelser og kontakt dem direkte — gratis for kunder.`);
     breadcrumb.innerHTML = `<a href="/index.html">Forside</a><span class="sep">/</span>Bilpleje<span class="sep">/</span>${cityName}`;
   }
 
@@ -63,6 +63,8 @@ async function loadCity(){
       })
       .sort((a, b) => ((a._distanceKm ?? Infinity) - (a.komplet ? 10 : 0)) - ((b._distanceKm ?? Infinity) - (b.komplet ? 10 : 0)))
       .slice(0, 12);
+    // Partnersider (værksteder) viser kun bilplejere i rimelig køreafstand: data-maxkm på #cityContent
+    if (content.dataset.maxkm) list = list.filter(s => s._distanceKm != null && s._distanceKm <= +content.dataset.maxkm);
     const ads = pickAds(shopsView, origin, cityKey);
     if (ads.length) {
       const adNames = new Set(ads.map(a => a.name));
@@ -72,19 +74,21 @@ async function loadCity(){
 
   if (list.length === 0) {
     if (staticPage) { content.innerHTML = '<p class="intro">Ingen bilplejere fundet endnu.</p>'; return; }
-    content.innerHTML = `<h1>Bilpleje i ${cityName}</h1><p class="intro">Ingen butikker fundet endnu.</p>`;
+    content.innerHTML = `<h1>Bilpleje i ${cityName}</h1><p class="intro">Ingen bilplejere fundet endnu.</p>`;
     return;
   }
 
+  // Faste bysider angiver selv deres referencepunkt ("centrum" eller områdets midte).
+  const distanceFrom = content.dataset.fra || originName;
   const fallbackIcon = '<div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>';
   const cards = list.map((s, i) => `
     <div class="card${s._ad ? ' card-ad' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
       ${s.profile_url ? `<a class="card-link-overlay" href="/${s.profile_url}" aria-label="Se profil for ${s.name}"></a>` : ''}
-      ${(s.card_image_url || s.hero_image_url) ? `<img class="card-media" src="${s.card_image_url || s.hero_image_url}" alt="">` : fallbackIcon}
+      ${(s.card_image_url || s.hero_image_url) ? `<img class="card-media" src="${fbBillede(s.card_image_url || s.hero_image_url, 160)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : fallbackIcon}
       <div class="card-body">
         <div class="card-title-row">
           <div class="card-name">${s.name}</div>
-          ${s._distanceKm != null ? `<div class="card-distance">${s._distanceKm} km fra ${originName}</div>` : ''}
+          ${s._distanceKm != null ? `<div class="card-distance">${afstandTekst(s._distanceKm, distanceFrom)}</div>` : ''}
         </div>
         ${(s.review_rating && s.review_count && s.review_visible !== false) ? `<div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> ${s.review_rating} <span class="card-rating-count">(${s.review_count} anmeldelser${s.review_source ? ' på ' + s.review_source : ''})</span></div>` : ''}
         <div class="card-meta">${s.city} · ${formatServicesPreview(s.services)}</div>
@@ -106,7 +110,7 @@ async function loadCity(){
   if (staticPage) { content.innerHTML = `<div class="results">${cards}</div>`; return; }
   content.innerHTML = `
     <h1>Bilpleje i ${cityName}</h1>
-    <p class="intro">Find og sammenlign bilpleje-butikker i ${cityName}. Gratis at søge, og du kontakter butikken direkte.</p>
+    <p class="intro">Find og sammenlign bilplejere i ${cityName}. Gratis at søge, og du kontakter bilplejeren direkte.</p>
     <div class="results">${cards}</div>
   `;
 }

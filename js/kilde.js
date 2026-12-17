@@ -9,6 +9,9 @@
     var ref = '';
     try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''; } catch (e) {}
     var s = u || ref;
+    // Værksteder i partnerpiloten: første side er /partner/<navn>/ (via QR-koden /v/<navn>)
+    var pm = location.pathname.match(/^\/partner\/([a-z0-9-]+)/);
+    if (pm) return 'Værksted: ' + pm[1];
     // Udlejere/forhandlere linker til findbilplejere.dk/leasing fra deres afleveringsmail/FAQ.
     // Klik fra en mail har ofte ingen henviser, så første besøg direkte på /leasing tælles også som partner
     // (men ikke når besøget kommer fra en søgemaskine eller et socialt medie).

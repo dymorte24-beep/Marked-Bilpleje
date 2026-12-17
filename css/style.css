@@ -66,7 +66,7 @@ nav .wrap{display:flex; align-items:center; justify-content:space-between;}
 /* HERO — fuldt billede med søgning i midten (inspireret af kardet.com, eget brand) */
 header.hero{
   position:relative;
-  background:var(--navy) url('../hero-bil.jpg') center 35%/cover no-repeat;
+  background:var(--navy) url('/.netlify/images?url=/hero-bil.jpg&w=1600&q=70') center 35%/cover no-repeat;
   padding:72px 0 56px;
   overflow:hidden;
   isolation:isolate;
@@ -149,7 +149,7 @@ header.hero::before{
   .hero-search-btn{min-height:54px;}
 }
 @media (max-width: 760px){
-  header.hero{background-image:url('../hero-bil-mobil.jpg'); padding:44px 0 36px;}
+  header.hero{background-image:url('/.netlify/images?url=/hero-bil-mobil.jpg&w=900&q=70'); padding:44px 0 36px;}
   .hero h1{font-size:40px;}
   .hero-sub{font-size:16px; margin-bottom:22px;}
   .hero-trust{display:grid; grid-template-columns:1fr 1fr; gap:14px 12px; text-align:left; font-size:13px;}
@@ -402,6 +402,20 @@ section.shops h2{text-align:left; margin-bottom:14px;}
 .lead-error{color:var(--error); font-size:13px; margin-top:10px; text-align:center;}
 .hidden-field{position:absolute; left:-9999px; top:-9999px;}
 
+/* Forsiden: lille liste med links til alle bysider (bygges af seo-kilde/byg_sider.py) */
+section.forside-byer{padding:36px 0 28px; background:var(--white); border-top:1px solid var(--chrome-line);}
+section.forside-byer h2{font-size:18px; margin:0 0 16px; color:var(--navy);}
+.byer-grupper{display:grid; grid-template-columns:repeat(3,1fr); gap:18px 32px;}
+.byer-gruppe h3{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--gold-dark); margin:0 0 8px;}
+.byer-gruppe ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:4px 14px;}
+.byer-gruppe a{font-size:14px; line-height:1.9; color:var(--text-muted); text-decoration:none;}
+.byer-gruppe a:hover{color:var(--navy); text-decoration:underline;}
+@media (max-width:760px){
+  section.forside-byer{padding:28px 0 20px;}
+  .byer-grupper{grid-template-columns:1fr; gap:14px;}
+  .byer-gruppe a{font-size:13px;}
+}
+
 footer{
   padding:28px 0; text-align:center; font-size:12px; color:var(--chrome);
 }
@@ -603,7 +617,7 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .afstand-tabel thead th{font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted);}
 .afstand-tabel tbody th{white-space:nowrap; width:1%;}
 /* Leasing-/afleveringssiden /leasing/ */
-.ls-hero{position:relative; color:var(--white); padding:28px 0 64px; background:linear-gradient(100deg, rgba(16,24,40,0.96) 0%, rgba(16,24,40,0.86) 45%, rgba(16,24,40,0.35) 100%), url('/img/leasing/hero.jpg') center/cover no-repeat;}
+.ls-hero{position:relative; color:var(--white); padding:28px 0 64px; background:linear-gradient(100deg, rgba(16,24,40,0.96) 0%, rgba(16,24,40,0.86) 45%, rgba(16,24,40,0.35) 100%), url('/.netlify/images?url=/img/leasing/hero.jpg&w=1600&q=70') center/cover no-repeat;}
 .ls-hero .wrap{max-width:1040px;}
 .ls-krumme, .ls-krumme a{color:var(--chrome) !important;}
 .ls-krumme{margin-bottom:36px;}
@@ -705,7 +719,7 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
   .ls-zoner, .ls-to{grid-template-columns:1fr;}
 }
 @media (max-width:560px){
-  .ls-hero{padding-bottom:44px; background:linear-gradient(180deg, rgba(16,24,40,0.9) 0%, rgba(16,24,40,0.94) 100%), url('/img/leasing/hero.jpg') center/cover no-repeat;}
+  .ls-hero{padding-bottom:44px; background:linear-gradient(180deg, rgba(16,24,40,0.9) 0%, rgba(16,24,40,0.94) 100%), url('/.netlify/images?url=/img/leasing/hero.jpg&w=1600&q=70') center/cover no-repeat;}
   .ls-hero h1{font-size:32px;}
   .ls-hero-tekst{font-size:15.5px;}
   .ls-soeg{flex-direction:column;}
@@ -735,3 +749,9 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .hero-laer-tekst strong{font-size:15px; font-weight:600;}
 .hero-laer-tekst span{font-size:13px; color:rgba(255,255,255,.75);}
 .hero-laer-pil{font-size:20px; color:var(--gold);}
+
+/* Tilgængelighed (Martins gennemgang T15) */
+.skip-link{position:absolute; left:12px; top:-60px; z-index:1000; background:var(--gold, #B68B48); color:#131D2E; padding:10px 16px; border-radius:8px; font-weight:600; text-decoration:none;}
+.skip-link:focus{top:12px;}
+#indhold:focus{outline:none;}
+.wizard-skip:focus-visible, .modal-close:focus-visible{outline:2px solid var(--gold, #B68B48); outline-offset:2px;}

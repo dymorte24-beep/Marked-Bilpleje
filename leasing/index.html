@@ -4,19 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
-<title>Aflevering af leasingbil: tjekliste og klargøring | FindBilplejere.dk</title>
+<title>Aflevering af leasingbil: tjekliste | FindBilplejere</title>
 <meta name="description" content="Skal leasingbilen, abonnementsbilen eller lejebilen afleveres? Tjek bilen med vores tjekliste, vælg den rette klargøring og find en bilplejer nær dig på Fyn og i resten af Danmark." id="metaDescription">
 <link rel="canonical" href="https://findbilplejere.dk/leasing/">
-<meta property="og:title" content="Aflevering af leasingbil: tjekliste og klargøring">
+<meta property="og:title" content="Aflevering af leasingbil: tjekliste">
 <meta property="og:description" content="Skal leasingbilen, abonnementsbilen eller lejebilen afleveres? Tjek bilen med vores tjekliste, vælg den rette klargøring og find en bilplejer nær dig på Fyn og i resten af Danmark.">
 <meta property="og:url" content="https://findbilplejere.dk/leasing/">
 <meta property="og:image" content="https://findbilplejere.dk/img/leasing/hero.jpg">
@@ -24,9 +25,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
 <script type="application/ld+json">
 {
@@ -155,6 +154,7 @@
 <body>
 
 <nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
     <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
@@ -166,6 +166,7 @@
     <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 
 <header class="ls-hero">
   <div class="wrap">
@@ -258,7 +259,7 @@
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Alt fra det almindelige tjek</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Polering i flere trin</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Dybderens af hele kabinen</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Dybderensning af hele kabinen</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Fjernelse af lugt og pletter</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Rens af motorrum og dørkarme</li>
           </ul>
@@ -311,7 +312,7 @@
         </div>
       </div>
     </div>
-    <p class="ls-forklaring"><span class="ls-tag ls-tag-bilpleje">Bilplejer</span> kan klares af en bilplejer <span class="ls-tag ls-tag-vaerksted">Værksted</span> kræver værksted eller dækforhandler <span class="ls-tag ls-tag-selv">Find frem</span> klarer du selv</p>
+    <p class="ls-forklaring"><span class="ls-tag ls-tag-bilpleje">Bilplejer</span> = en bilplejer kan klare det. <span class="ls-tag ls-tag-vaerksted">Værksted</span> = det kræver værksted eller dækforhandler. <span class="ls-tag ls-tag-selv">Find frem</span> = det klarer du selv.</p>
   </div>
 </section>
 
@@ -360,7 +361,7 @@
 
     <div class="ls-mail" id="mail">
       <div class="ls-mail-tekst">
-        <p class="nb-eyebrow">Gratis på mail</p>
+        <p class="nb-eyebrow">Gratis nyhedsbrev</p>
         <h2>Vil du have to-do-listen på mail?</h2>
         <p>Få de 4 trin og hele tjeklisten sendt til din mail, så du har den klar, når du går bilen igennem.</p>
         <ul class="nb-points">
@@ -370,7 +371,7 @@
         </ul>
       </div>
       <form class="nb-form" data-kilde="leasing" data-tak="/leasing/tak/" novalidate>
-        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="nb-lbl" for="nbEmailLeasing">Din mail</label>
         <input type="email" name="email" id="nbEmailLeasing" placeholder="navn@mail.dk" autocomplete="email" required>
         <label class="nb-lbl" for="nbPostLeasing">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så vi kan vise bilplejere nær dig)</span></label>
@@ -423,7 +424,7 @@
     </details>
     </div>
 
-    <h2>Find en bilplejer på Fyn</h2>
+    <h2>Find bilpleje og rengøring af bil på Fyn</h2>
     <div class="related-links">
       <a href="/bilpleje/odense/">Bilpleje i Odense</a>
       <a href="/bilpleje/svendborg/">Bilpleje i Svendborg</a>
@@ -436,7 +437,7 @@
     <h2>Læs også</h2>
     <div class="related-links">
       <a href="/guide/aflevering-af-leasingbil/">Aflever leasingbilen</a>
-      <a href="/guide/klargoering-foer-salg/">Klargør bilen før salg</a>
+      <a href="/guide/klargoering-foer-salg/">Klargøring af bil før salg</a>
       <a href="/guide/polering-eller-coating/">Polering eller coating?</a>
     </div>
 
@@ -449,7 +450,7 @@
 </section>
 
 <footer>
-  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk
+  <a href="/privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje i Odense</a> · <a href="/leasing/">Aflevering af leasingbil</a> · FindBilplejere.dk v/ Daniel · <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>

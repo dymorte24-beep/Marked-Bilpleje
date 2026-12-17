@@ -4,24 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
-<title>NSJ-Bilpleje – bilpleje i Farum | FindBilplejere.dk</title>
-<meta name="description" content="Premium mobil bilpleje i Nordsjælland" id="metaDescription">
+<title>NSJ-Bilpleje – bilpleje i Farum | FindBilplejere</title>
+<meta name="description" content="NSJ-Bilpleje i Farum: indvendig rens, udvendig rens, mobil bilpleje. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled." id="metaDescription">
+
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="../../../css/style.css">
 <style>
   body.has-sticky-cta{padding-bottom:0;}
@@ -178,8 +178,9 @@
   .pf-info-row{display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--chrome-line); font-size:14px;}
   .pf-info-row:last-child{border-bottom:none;}
   .pf-info-row.is-today{font-weight:700; color:var(--navy);}
-  .pf-info-label{color:var(--text-muted); flex-shrink:0;}
-  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere;}
+  .pf-info-list{margin:0;}
+  .pf-info-label{color:var(--text-muted); flex-shrink:0; margin:0;}
+  .pf-info-value{color:var(--navy); text-align:right; overflow-wrap:anywhere; margin:0;}
 
   /* ENTRANCE ANIMATION */
   .pf-hero, .profile-section{
@@ -192,8 +193,8 @@
   }
 </style>
 <link rel="canonical" href="https://findbilplejere.dk/bilpleje/farum/nsj-bilpleje/">
-<meta property="og:title" content="NSJ-Bilpleje">
-<meta property="og:description" content="Premium mobil bilpleje i Nordsjælland">
+<meta property="og:title" content="NSJ-Bilpleje – bilpleje i Farum">
+<meta property="og:description" content="NSJ-Bilpleje i Farum: indvendig rens, udvendig rens, mobil bilpleje. Se ydelser og område, og kontakt bilplejeren direkte – gratis og uden mellemled.">
 <meta property="og:url" content="https://findbilplejere.dk/bilpleje/farum/nsj-bilpleje/">
 <meta property="og:type" content="website">
 <script type="application/ld+json">
@@ -221,26 +222,53 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Forside",
+   "item": "https://findbilplejere.dk/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Bilpleje i Farum",
+   "item": "https://findbilplejere.dk/bilpleje/farum/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "NSJ-Bilpleje",
+   "item": "https://findbilplejere.dk/bilpleje/farum/nsj-bilpleje/"
+  }
+ ]
+}
+</script>
 </head>
 <body class="has-sticky-cta">
 
 <nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
-    <a href="../../../index.html" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
+    <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
-      <a href="../../../index.html#search">Find en butik</a>
-      <a href="../../../index.html#shops">For butikker</a>
+      <a href="/#search">Find en bilplejer</a>
+      <a href="/behandlinger/">Behandlinger</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#shops">For bilplejere</a>
     </div>
-    <a href="../../../index.html#shops" class="nav-cta">Bliv listet</a>
+    <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 
 <section class="seo-page">
   <div class="wrap pf-wrap">
-    <div class="breadcrumb" id="breadcrumb">
-    <a href="/index.html">Forside</a><span class="sep">/</span>
-    <a href="/bilpleje/farum/">Farum</a><span class="sep">/</span>NSJ-Bilpleje
-  </div>
+    <div class="breadcrumb" id="breadcrumb" data-static="1"><a href="/">Forside</a><span class="sep">/</span><a href="/bilpleje/farum/">Bilpleje i Farum</a><span class="sep">/</span>NSJ-Bilpleje</div>
 
     <div id="shopContent">
     <div class="pf-hero">
@@ -258,7 +286,7 @@
           <p class="pf-tagline">Premium mobil bilpleje i Nordsjælland</p>
         </div>
         <div class="pf-hero-media">
-          <img src="https://bilpleje-dk.netlify.app/shop-images/nsj-bilpleje.webp" alt="NSJ-Bilpleje" class="pf-hero-img">
+          <img src="/.netlify/images?url=%2Fshop-images%2Fnsj-bilpleje.webp&amp;w=900" alt="NSJ-Bilpleje" class="pf-hero-img" fetchpriority="high" decoding="async">
           <a class="btn-primary pf-cta-primary" href="tel:41271287" onclick="trackContact(&quot;NSJ-Bilpleje&quot;, 'phone')">Ring til NSJ-Bilpleje</a>
           <div class="pf-secondary-actions">
             <a class="pf-secondary-btn" href="mailto:info@nsj-bilpleje.dk" onclick="trackContact(&quot;NSJ-Bilpleje&quot;, 'email')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="M22 6l-10 7L2 6"></path></svg>E-mail</a>
@@ -281,7 +309,7 @@
     <div class="profile-section pf-quote">
       <div>
         <h2>Få en pris</h2>
-        <p class="pf-quote-level">Prisniveau: <span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> <span class="pf-quote-level-name">Premium</span></p>
+        <p class="pf-quote-level">Prisniveau: <span class="pf-quote-level-name">Premium (3 af 3)</span></p>
         <p>Prisen afhænger af bilen og behandlingen. Kontakt NSJ-Bilpleje direkte og få en pris på lige netop din bil.</p>
       </div>
       <div class="pf-quote-actions">
@@ -296,12 +324,18 @@
         <p class="pf-stars">★★★★★</p>
         <p>90 anmeldelser på Trustpilot</p>
         <a href="https://dk.trustpilot.com/review/nsj-bilpleje.dk" target="_blank" rel="noopener">Se anmeldelser</a>
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   </div><div>
     <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list"><div class="pf-info-row"><span class="pf-info-label">Adresse</span><span class="pf-info-value">Nordvænget 20, 1. tv, 3520 Farum</span></div><div class="pf-info-row"><span class="pf-info-label">Dækningsområde</span><span class="pf-info-value">Hele Nordsjælland / udkørende</span></div><div class="pf-info-row is-today"><span class="pf-info-label">Man–lør</span><span class="pf-info-value">08:00–16:00</span></div><div class="pf-info-row"><span class="pf-info-label">Søn</span><span class="pf-info-value">Lukket</span></div><div class="pf-info-row"><span class="pf-info-label">Telefon</span><span class="pf-info-value">41 27 12 87</span></div><div class="pf-info-row"><span class="pf-info-label">E-mail</span><span class="pf-info-value">info@nsj-bilpleje.dk</span></div></div>
-  </div></div></div>
+    <dl class="pf-info-list"><div class="pf-info-row"><dt class="pf-info-label">Adresse</dt> <dd class="pf-info-value">Nordvænget 20, 1. tv, 3520 Farum</dd></div><div class="pf-info-row"><dt class="pf-info-label">Dækningsområde</dt> <dd class="pf-info-value">Hele Nordsjælland / udkørende</dd></div><div class="pf-info-row is-today"><dt class="pf-info-label">Man–lør</dt> <dd class="pf-info-value">08:00–16:00</dd></div><div class="pf-info-row"><dt class="pf-info-label">Søn</dt> <dd class="pf-info-value">Lukket</dd></div><div class="pf-info-row"><dt class="pf-info-label">Telefon</dt> <dd class="pf-info-value">41 27 12 87</dd></div><div class="pf-info-row"><dt class="pf-info-label">E-mail</dt> <dd class="pf-info-value">info@nsj-bilpleje.dk</dd></div></dl>
+  </div></div>
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=Ret%20eller%20fjern%20profil%3A%20NSJ-Bilpleje">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  </div>
     <div id="naerhed"><div class="profile-section"><h2>Andre bilplejere i nærheden</h2><div class="related-links"><a href="/bilpleje/birkerod/carclean-aps/">Carclean ApS (Birkerød, 5 km)</a><a href="/bilpleje/allerod/csh-bilpleje/">CSH Bilpleje (Allerød, 5 km)</a><a href="/bilpleje/brondby/shine-wash/">Shine Wash (Brøndby, 20 km)</a><a href="/bilpleje/farum/">Alle bilplejere i Farum</a></div></div></div>
   </div>
 </section>
@@ -311,7 +345,7 @@
 </div>
 
 <footer>
-  <a href="../../../privatlivspolitik.html">Privatlivspolitik</a> · findbilplejere.dk
+  <a href="../../../privatlivspolitik.html">Privatlivspolitik</a> · FindBilplejere.dk v/ Daniel · <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -324,7 +358,8 @@ const JS_DAY_TO_KEY = ['søndag','mandag','tirsdag','onsdag','torsdag','fredag',
 function toggleAbout(btn){
   const p = btn.previousElementSibling;
   const collapsed = p.classList.toggle('is-clamped') === false;
-  btn.textContent = collapsed ? 'Vis mindre' : 'Læs mere';
+  btn.textContent = collapsed ? 'Vis mindre' : 'Læs hele beskrivelsen';
+  btn.setAttribute('aria-expanded', collapsed ? 'true' : 'false');
 }
 
 function extractLeadSentence(description, limit = 160){
@@ -370,7 +405,7 @@ function socialUrl(kind, v){
 
 function infoRow(label, value, extraClass){
   if (!value) return '';
-  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><span class="pf-info-label">${label}</span><span class="pf-info-value">${value}</span></div>`;
+  return `<div class="pf-info-row${extraClass ? ' ' + extraClass : ''}"><dt class="pf-info-label">${label}</dt> <dd class="pf-info-value">${value}</dd></div>`;
 }
 
 async function loadShop(){
@@ -381,9 +416,11 @@ async function loadShop(){
   const breadcrumb = document.getElementById('breadcrumb');
 
   if (error || !rawShop) {
-    content.innerHTML = '<p class="intro">Denne butiksprofil findes ikke (længere).</p>';
+    content.innerHTML = '<p class="intro">Denne profil findes ikke (længere).</p>';
     return;
   }
+  const skabelonNoindex = document.getElementById('skabelonNoindex');
+  if (skabelonNoindex) skabelonNoindex.remove();
   const komplet = isKomplet(rawShop);
   const shop = toBasisView(rawShop);
 
@@ -391,13 +428,18 @@ async function loadShop(){
     if (error) console.error('Kunne ikke logge profilvisning', error);
   });
 
-  document.title = shop.name + ' – bilpleje i ' + shop.city + ' | FindBilplejere.dk';
-  const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
-  document.getElementById('metaDescription').setAttribute('content', metaDesc);
-  breadcrumb.innerHTML = `
-    <a href="/index.html">Forside</a><span class="sep">/</span>
-    <a href="/bilpleje/${shop.city_key}/">${shop.city}</a><span class="sep">/</span>${shop.name}
-  `;
+  // Den statiske udgave (byg_profiler.js) har allerede titel, beskrivelse og
+  // brødkrumme, der passer med adressen. Kun sider uden den får dem fra JS.
+  if (!breadcrumb.dataset.static) {
+    document.title = shop.name + ' i ' + shop.city + ' | FindBilplejere';
+    const metaDesc = shop.tagline || `${shop.name} tilbyder ${(shop.services || []).slice(0, 3).join(', ')} i ${shop.city}. Kontakt dem direkte.`;
+    document.getElementById('metaDescription').setAttribute('content', metaDesc);
+    const mappe = path.split('/')[1];
+    breadcrumb.innerHTML = `
+      <a href="/">Forside</a><span class="sep">/</span>
+      <a href="/bilpleje/${mappe}/">Bilpleje</a><span class="sep">/</span>${shop.name}
+    `;
+  }
 
   const hasReview = shop.review_rating && shop.review_count && shop.review_visible !== false;
   const isMobile = (shop.services || []).some(s => String(s).toLowerCase().includes('mobil'));
@@ -419,7 +461,7 @@ async function loadShop(){
 
   // ---- 1. HERO ----
   const heroImgHtml = shop.hero_image_url
-    ? `<img src="${shop.hero_image_url}" alt="${shop.name}" class="pf-hero-img">`
+    ? `<img src="${fbBillede(shop.hero_image_url, 900)}" alt="${shop.name}" class="pf-hero-img" fetchpriority="high" decoding="async">`
     : `<div class="pf-hero-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>`;
   const heroHtml = `
     <div class="pf-hero">
@@ -452,7 +494,7 @@ async function loadShop(){
     <div class="profile-section pf-card">
       <h2>Om ${shop.name}</h2>
       <p class="pf-about-text${shop.description.length > 420 ? ' is-clamped' : ''}">${shop.description}</p>
-      ${shop.description.length > 420 ? '<button class="pf-readmore" onclick="toggleAbout(this)">Læs mere</button>' : ''}
+      ${shop.description.length > 420 ? '<button class="pf-readmore" aria-expanded="false" onclick="toggleAbout(this)">Læs hele beskrivelsen</button>' : ''}
     </div>
   ` : '';
 
@@ -469,7 +511,7 @@ async function loadShop(){
     <div class="profile-section pf-quote">
       <div>
         <h2>Få en pris</h2>
-        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: ${priceLevelHtml(shop.price_level)} <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]}</span></p>` : ''}
+        ${shop.price_level ? `<p class="pf-quote-level">Prisniveau: <span class="pf-quote-level-name">${PRICE_LEVEL_NAMES[shop.price_level]} (${shop.price_level} af 3)</span></p>` : ''}
         <p>Prisen afhænger af bilen og behandlingen. Kontakt ${shop.name} direkte og få en pris på lige netop din bil.</p>
       </div>
       <div class="pf-quote-actions">
@@ -515,12 +557,13 @@ async function loadShop(){
         <p class="pf-stars">${starsGlyphs}</p>
         <p>${shop.review_count} anmeldelser${shop.review_source ? ' på ' + shop.review_source : ''}</p>
         ${shop.review_url ? `<a href="${shop.review_url}" target="_blank" rel="noopener">Se anmeldelser</a>` : ''}
+        <p class="pf-review-kilde" style="font-size:13px;opacity:.75;margin-top:6px;">Bedømmelsen er hentet fra ${shop.review_source || 'Trustpilot'}. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>
       </div>
     </div>
   ` : '';
   const infoInner = infoRowsHtml ? `
-    <h2>Åbningstider og kontakt</h2>
-    <div class="pf-info-list">${infoRowsHtml}</div>
+    <h2>${hoursRowsHtml ? 'Åbningstider og kontakt' : 'Kontakt'}</h2>
+    <dl class="pf-info-list">${infoRowsHtml}</dl>
   ` : '';
 
   let reviewsInfoHtml = '';
@@ -538,7 +581,16 @@ async function loadShop(){
     </div>
   `;
 
-  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml;
+  // Ret eller fjern profil (GDPR: indsigelse og rettelse). Vises på alle profiler.
+  const retEmne = encodeURIComponent('Ret eller fjern profil: ' + shop.name);
+  const retHtml = `
+    <div class="profile-section pf-ret" style="font-size:14px;opacity:.85;">
+      <p><strong>Er det din virksomhed?</strong> Oplysningerne på profilen stammer fra virksomhedens egen hjemmeside og fra virksomheden selv.
+      Vil du rette noget eller have profilen fjernet, så <a href="mailto:kontakt@findbilplejere.dk?subject=${retEmne}">skriv til os</a>. Det er gratis, og vi retter eller fjerner hurtigst muligt.</p>
+    </div>
+  `;
+
+  content.innerHTML = heroHtml + aboutHtml + servicesHtml + quoteHtml + whyHtml + reviewsInfoHtml + upgradeHtml + retHtml;
 
   // Sticky mobile CTA
   const stickyCta = document.getElementById('stickyCta');

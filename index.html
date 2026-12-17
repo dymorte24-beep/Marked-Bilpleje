@@ -5,28 +5,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18378049298"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500});
   gtag('js', new Date());
   gtag('config', 'AW-18378049298');
   gtag('config', 'G-KTK6266STG');
 </script>
+<script src="/js/samtykke.js"></script>
 <script src="/js/kilde.js"></script>
-<title>Bilpleje nær dig – find og sammenlign bilplejere | FindBilplejere.dk</title>
-<meta name="description" content="Find og sammenlign bilpleje-butikker i hele Danmark — keramisk coating, polering, folie og indvendig rens. Gratis for kunder, book direkte.">
-<meta property="og:title" content="Bilpleje nær dig – find og sammenlign bilplejere">
-<meta property="og:description" content="Søg blandt keramisk coating, polering, folie og indvendig rens — sammenlign lokale bilpleje-butikker og book direkte.">
+<title>Bilpleje og rengøring af bil nær dig | FindBilplejere</title>
+<meta name="description" content="Find bilpleje og rengøring af bil nær dig: indvendig rengøring, bilvask, polering af bil, klargøring og coating. Se lokale bilplejere i hele Danmark og kontakt dem direkte. Gratis.">
+<meta property="og:title" content="Bilpleje og rengøring af bil nær dig – find en bilplejer">
+<meta property="og:description" content="Find hjælp til rengøring af bil, bilvask, polering og klargøring hos lokale bilplejere, og kontakt dem direkte.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://findbilplejere.dk/og-image.png">
 <meta property="og:url" content="https://findbilplejere.dk/">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
 <link rel="canonical" href="https://findbilplejere.dk/">
 <script type="application/ld+json">
@@ -58,32 +57,35 @@
 <body>
 
 <nav>
+  <a class="skip-link" href="#indhold">Spring til indhold</a>
   <div class="wrap">
-    <div class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></div>
+    <a href="/" class="logo"><span class="logo-prefix">find</span>bilplejere<span class="logo-suffix">.dk</span></a>
     <div class="nav-links">
-      <a href="#search">Find en butik</a>
+      <a href="/#search">Find en bilplejer</a>
       <a href="/behandlinger/">Behandlinger</a>
-      <a href="#shops">For butikker</a>
+      <a href="/guide/">Guides</a>
+      <a href="/#shops">For bilplejere</a>
     </div>
-    <a href="#shops" class="nav-cta">Bliv listet</a>
+    <a href="/#search" class="nav-cta">Find bilplejer</a>
   </div>
 </nav>
+<span id="indhold" tabindex="-1"></span>
 
 <header class="hero">
   <div class="wrap hero-inner">
     <h1>Find en bilplejer <em>nær dig</em></h1>
-    <p class="hero-sub">Søg blandt lokale bilplejere og kontakt dem direkte. Gratis for dig.</p>
+    <p class="hero-sub">Få bilen gjort ren indvendigt og udvendigt, poleret eller klargjort hos en lokal bilplejer. Kontakt dem direkte, gratis for dig.</p>
     <form class="hero-search" onsubmit="event.preventDefault(); heroSearch();">
       <label class="hero-field">
         <span class="hero-field-label">By</span>
         <span class="hero-field-input">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg>
-          <input type="text" placeholder="By eller postnr., fx Odense" id="citySearch" autocomplete="address-level2">
+          <input type="text" placeholder="By eller postnr., fx Odense" id="citySearch" autocomplete="address-level2" aria-label="By eller postnummer">
         </span>
       </label>
       <label class="hero-field">
         <span class="hero-field-label">Ydelse</span>
-        <select id="serviceSearch">
+        <select id="serviceSearch" aria-label="Hvad skal du have lavet">
           <option>Alle ydelser</option>
           <option>Keramisk coating</option>
           <option>Polering</option>
@@ -103,7 +105,7 @@
       </label>
       <label class="hero-field">
         <span class="hero-field-label">Hvor</span>
-        <select id="placeSearch">
+        <select id="placeSearch" aria-label="Hvor skal bilen plejes">
           <option value="alle">Ligegyldigt</option>
           <option value="mobil">Hjemme hos mig (mobil)</option>
         </select>
@@ -113,9 +115,9 @@
     <div class="hero-byer" role="navigation" aria-label="Populære byer">
       <span class="hero-byer-label">Populære byer</span>
       <div class="hero-byer-links">
-        <a href="/bilpleje/kobenhavn/" data-byknap="København"><img src="/img/byer/koebenhavn-kort.jpg" alt="" width="480" height="240"><span>København</span></a>
-        <a href="/bilpleje/aarhus/" data-byknap="Aarhus"><img src="/img/byer/aarhus-kort.jpg" alt="" width="480" height="240"><span>Aarhus</span></a>
-        <a href="/bilpleje/odense/" data-byknap="Odense"><img src="/img/byer/odense-kort.jpg" alt="" width="480" height="240"><span>Odense</span></a>
+        <a href="/bilpleje/kobenhavn/" data-byknap="København"><img src="/.netlify/images?url=/img/byer/koebenhavn-kort.jpg&amp;w=320" alt="" width="480" height="240" decoding="async"><span>København</span></a>
+        <a href="/bilpleje/aarhus/" data-byknap="Aarhus"><img src="/.netlify/images?url=/img/byer/aarhus-kort.jpg&amp;w=320" alt="" width="480" height="240" decoding="async"><span>Aarhus</span></a>
+        <a href="/bilpleje/odense/" data-byknap="Odense"><img src="/.netlify/images?url=/img/byer/odense-kort.jpg&amp;w=320" alt="" width="480" height="240" decoding="async"><span>Odense</span></a>
       </div>
     </div>
     <a class="hero-laer" href="/behandlinger/">
@@ -134,8 +136,426 @@
 
 <section class="search" id="search">
   <div class="wrap">
-    <div class="results" id="resultsGrid"></div>
-    <p class="empty-state" id="noResults" style="display:none;">Ingen butikker matcher lige nu — prøv en anden by eller ydelse. Vi udvider løbende med flere byer.</p>
+    <div class="results" id="resultsGrid"><!--LISTE-START-->
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aabybro/aabybro-bilpleje/" aria-label="Se profil for Aabybro Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Faabybro-bilpleje-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Aabybro Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.4 <span class="card-rating-count">(11 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Aabybro · Keramisk coating, Polering, Indvendig rens +2 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aabybro/aabybro-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/aarhus-detailing/" aria-label="Se profil for Aarhus Detailing"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Faarhus-detailing-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Aarhus Detailing</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.8 <span class="card-rating-count">(43 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Brabrand · Indvendig rens, Udvendig rens, Polering +2 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/aarhus-detailing/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/odense/ac-detailing/" aria-label="Se profil for AC Detailing"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fac-detailing-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">AC Detailing</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.7 <span class="card-rating-count">(26 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Odense SØ · Keramisk coating, Polering, Lakforsegling/voks +4 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odense/ac-detailing/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/haderslev/aem-bilpleje/" aria-label="Se profil for AEM Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Faem-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">AEM Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.8 <span class="card-rating-count">(72 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Haderslev · Udvendig rens, Indvendig rens, Polering +5 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/haderslev/aem-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/odense/bilplejen-dk/" aria-label="Se profil for Bilplejen.dk"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fbilplejen-dk-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Bilplejen.dk</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 5.0 <span class="card-rating-count">(547 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Odense NV · Polering, Keramisk coating, Lakforsegling/voks +4 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odense/bilplejen-dk/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/kobenhavn/carbon-dry-wash/" aria-label="Se profil for Carbon Dry Wash"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fcarbon-dry-wash-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Carbon Dry Wash</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 2.8 <span class="card-rating-count">(398 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">København K · Udvendig rens, Indvendig rens, Mobil bilpleje +5 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/kobenhavn/carbon-dry-wash/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/birkerod/carclean-aps/" aria-label="Se profil for Carclean ApS"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fcarclean-aps.jpg&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Carclean ApS</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.8 <span class="card-rating-count">(45 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Birkerød · Keramisk coating, Polering, Indvendig rens</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/birkerod/carclean-aps/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/helsingor/ch-carcare/" aria-label="Se profil for CH CarCare"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fch-carcare.jpg&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">CH CarCare</div>
+        </div>
+        <div class="card-meta">Helsingør · Keramisk coating, Polering, Indvendig rens +3 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/helsingor/ch-carcare/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/haslev/cs-procoat/" aria-label="Se profil for CS ProCoat"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fcs-procoat-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">CS ProCoat</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 3.8 <span class="card-rating-count">(2 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Haslev · Keramisk coating, Polering, Lakforsegling/voks +3 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/haslev/cs-procoat/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/allerod/csh-bilpleje/" aria-label="Se profil for CSH Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fcsh-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">CSH Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.9 <span class="card-rating-count">(111 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Allerød · Keramisk coating, Polering, Lakforsegling/voks +4 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/allerod/csh-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/djursland/daily-autocare/" aria-label="Se profil for Daily Autocare"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fdaily-autocare-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Daily Autocare</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.0 <span class="card-rating-count">(4 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Trustrup · Mobil bilpleje, Indvendig rens, Udvendig rens +1 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/djursland/daily-autocare/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/svendborg/direkte-detailing/" aria-label="Se profil for Direkte Detailing"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fdirekte-detailing-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Direkte Detailing</div>
+        </div>
+        <div class="card-meta">Svendborg · Mobil bilpleje, Indvendig rens, Udvendig rens +3 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/svendborg/direkte-detailing/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/final-shine/" aria-label="Se profil for Final Shine"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Ffinal-shine.jpg&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Final Shine</div>
+        </div>
+        <div class="card-meta">Aarhus · Keramisk coating, Polering, Indvendig rens +9 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/final-shine/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/holbek/gg-autocare/" aria-label="Se profil for GG AutoCare"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fgg-autocare-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">GG AutoCare</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.5 <span class="card-rating-count">(23 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Holbæk · Keramisk coating, Polering, Indvendig rens +6 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/holbek/gg-autocare/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/god-bilpleje/" aria-label="Se profil for God Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fgod-bilpleje-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">God Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.9 <span class="card-rating-count">(292 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Aarhus · Keramisk coating, Polering, Folie +9 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/god-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/svendborg/hesselager-bilpleje/" aria-label="Se profil for Hesselager Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fhesselager-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Hesselager Bilpleje</div>
+        </div>
+        <div class="card-meta">Hesselager · Polering, Keramisk coating, Indvendig rens +6 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/svendborg/hesselager-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/hojbjerg-bilpleje/" aria-label="Se profil for Højbjerg Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fhojbjerg-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Højbjerg Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 3.8 <span class="card-rating-count">(2 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Højbjerg · Indvendig rens, Udvendig rens, Polering +4 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/hojbjerg-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/hovedgard/j-o-bilpleje/" aria-label="Se profil for J/O-Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fjo-bilpleje-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">J/O-Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.2 <span class="card-rating-count">(7 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Hovedgård · Keramisk coating, Polering, Indvendig rens +2 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/hovedgard/j-o-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/jj-detailing/" aria-label="Se profil for JJ Detailing"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fjj-detailing-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">JJ Detailing</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.3 <span class="card-rating-count">(56 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Hasselager · Keramisk coating, Polering, Folie +4 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/jj-detailing/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/koge/koge-bilpleje-aps/" aria-label="Se profil for Køge Bilpleje ApS"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fkoge-bilpleje-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Køge Bilpleje ApS</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.5 <span class="card-rating-count">(18 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Køge · Keramisk coating, Polering, Indvendig rens +3 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/koge/koge-bilpleje-aps/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aabenraa/mb-bilpleje-aabenraa/" aria-label="Se profil for MB Bilpleje Aabenraa"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fmb-bilpleje-aabenraa-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">MB Bilpleje Aabenraa</div>
+        </div>
+        <div class="card-meta">Aabenraa · Indvendig rens, Udvendig rens, Polering +2 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aabenraa/mb-bilpleje-aabenraa/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/herning/mk-bilpleje/" aria-label="Se profil for MK Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fmk-bilpleje-ditec.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">MK Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4 <span class="card-rating-count">(4 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Herning · Keramisk coating, Polering, Indvendig rens +7 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/herning/mk-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/odense/mn-auto-care/" aria-label="Se profil for MN Auto Care"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fmn-auto-care-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">MN Auto Care</div>
+        </div>
+        <div class="card-meta">Odense N · Detailing, Indvendig rens, Udvendig rens +3 flere</div>
+        <div class="card-tags"><span class="pill erhverv">Kun erhverv</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odense/mn-auto-care/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aalborg/mycarcare/" aria-label="Se profil for MyCarcare"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fmycarcare-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">MyCarcare</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.7 <span class="card-rating-count">(47 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Aalborg · Mobil bilpleje, Indvendig rens, Udvendig rens +4 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aalborg/mycarcare/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/farum/nsj-bilpleje/" aria-label="Se profil for NSJ-Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fnsj-bilpleje-card.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">NSJ-Bilpleje</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.9 <span class="card-rating-count">(90 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Farum · Indvendig rens, Udvendig rens, Mobil bilpleje +2 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/farum/nsj-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/herning/philips-bilpleje/" aria-label="Se profil for Philips Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fphilips-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Philips Bilpleje</div>
+        </div>
+        <div class="card-meta">Herning · Indvendig rens, Udvendig rens, Polering +3 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/herning/philips-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/odder/pn-autorens/" aria-label="Se profil for PN Autorens"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fpn-autorens-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">PN Autorens</div>
+        </div>
+        <div class="card-meta">Odder · Polering, Keramisk coating, Folie +3 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odder/pn-autorens/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/aarhus/pro-detailing/" aria-label="Se profil for Pro Detailing"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fpro-detailing-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Pro Detailing</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.9 <span class="card-rating-count">(128 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Brabrand · Folie, Polering, Keramisk coating +4 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Premium"><span class="price-level-on">kr kr kr</span></span> Premium</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/aarhus/pro-detailing/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/brondby/shine-wash/" aria-label="Se profil for Shine Wash"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fshine-wash.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Shine Wash</div>
+        </div>
+        <div class="card-meta">Brøndby · Polering, Indvendig rens, Udvendig rens +5 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/brondby/shine-wash/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/vinderup/vinderup-autoklargoering/" aria-label="Se profil for Vinderup Autoklargøring"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fvinderup-autoklargoering-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Vinderup Autoklargøring</div>
+        </div>
+        <div class="card-rating"><span class="card-rating-stars" aria-hidden="true">★</span> 4.5 <span class="card-rating-count">(16 anmeldelser på Trustpilot)</span></div>
+        <div class="card-meta">Vinderup · Polering, Keramisk coating, Indvendig rens +4 flere</div>
+        <div class="card-tags"><span class="pill mobil">Kommer ud til dig</span><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/vinderup/vinderup-autoklargoering/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/kolding/vonsild-bilpleje/" aria-label="Se profil for Vonsild Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Fshop-images%2Fvonsild-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Vonsild Bilpleje</div>
+        </div>
+        <div class="card-meta">Kolding · Indvendig rens, Udvendig rens, Polering +3 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Mellem"><span class="price-level-on">kr kr</span> <span class="price-level-off">kr</span></span> Mellem</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/kolding/vonsild-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/ringe/arslev-bilpleje/" aria-label="Se profil for Årslev Bilpleje"></a>
+      <img class="card-media" src="/.netlify/images?url=%2Farslev-bilpleje-logo.png&amp;w=160" alt="" width="72" height="72" loading="lazy" decoding="async">
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Årslev Bilpleje</div>
+        </div>
+        <div class="card-meta">Årslev · Indvendig rens, Sæderens</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/ringe/arslev-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+    <div class="card">
+      <a class="card-link-overlay" href="/bilpleje/odense/cleantech-bilpleje/" aria-label="Se profil for Cleantech Bilpleje"></a>
+      <div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>
+      <div class="card-body">
+        <div class="card-title-row">
+          <div class="card-name">Cleantech Bilpleje</div>
+        </div>
+        <div class="card-meta">Odense S · Indvendig rens, Udvendig rens, Lakforsegling/voks +2 flere</div>
+        <div class="card-tags"><span class="pill verified">Verificeret</span><span class="pill"><span class="price-level" title="Prisniveau: Budget"><span class="price-level-on">kr</span> <span class="price-level-off">kr kr</span></span> Budget</span></div>
+        <div class="card-actions"><a class="card-see-more" href="/bilpleje/odense/cleantech-bilpleje/">Se mere</a></div>
+      </div>
+    </div>
+<!--LISTE-SLUT--></div>
+    <p class="empty-state" id="noResults" style="display:none;">Ingen bilplejere matcher lige nu — prøv en anden by eller ydelse. Vi udvider løbende med flere byer.</p>
   </div>
 </section>
 
@@ -166,7 +586,7 @@
 <section class="nb" id="tips">
   <div class="wrap nb-inner">
     <div>
-      <p class="nb-eyebrow">Gratis på mail</p>
+      <p class="nb-eyebrow">Gratis nyhedsbrev</p>
       <h2>Tilbud fra bilplejere nær dig og tips til din bil</h2>
       <p style="color:#3A4150; font-size:16px;">Få besked, når en bilplejer tæt på dig kører tilbud på fx vask, polering eller coating. Og få gode råd om, hvordan du plejer bilen bedst i den sæson, vi går ind i. Du vælger selv, hvad du vil have.</p>
       <ul class="nb-points">
@@ -177,7 +597,7 @@
       </ul>
     </div>
       <form class="nb-form" data-kilde="forside" novalidate>
-        <p class="hidden-field"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="nb-lbl" for="nbEmailforside">Din mail</label>
         <input type="email" name="email" id="nbEmailforside" placeholder="navn@mail.dk" autocomplete="email" required>
         <label class="nb-lbl" for="nbPostforside">Dit postnummer <span style="text-transform:none; letter-spacing:0;">(så tilbud er fra dit område)</span></label>
@@ -196,16 +616,16 @@
     <div class="shops-inner">
       <div>
         <span class="pill verified" style="margin-bottom:12px; display:inline-block;">Gratis i opstartsfasen</span>
-        <h2 style="text-align:left;">For bilpleje-butikker</h2>
-        <p class="sub" style="text-align:left; margin:0 0 0;">Vi lancerer med et begrænset antal gratis pladser til de første butikker — ingen binding, ingen kortoplysninger. Skriv din mail, så aftaler vi opstart direkte.</p>
+        <h2 style="text-align:left;">For bilplejere</h2>
+        <p class="sub" style="text-align:left; margin:0 0 0;">Vi lancerer med et begrænset antal gratis pladser til de første bilplejere — ingen binding, ingen kortoplysninger. Skriv din mail, så aftaler vi opstart direkte.</p>
       </div>
       <form class="lead-form" name="butik-lead" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="handleLeadSubmit(event)">
         <input type="hidden" name="form-name" value="butik-lead">
-        <p class="hidden-field"><label>Udfyld ikke dette felt hvis du er menneske: <input name="bot-field"></label></p>
+        <p class="hidden-field" aria-hidden="true"><label>Udfyld ikke dette felt: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <label class="mono" for="shopEmail">Din mail</label>
-        <input type="email" name="email" id="shopEmail" placeholder="navn@butik.dk" required>
+        <input type="email" name="email" id="shopEmail" placeholder="navn@firma.dk" autocomplete="email" required>
         <label class="mono" for="shopCity">By</label>
-        <input type="text" name="city" id="shopCity" placeholder="Fx Aarhus" required>
+        <input type="text" name="city" id="shopCity" placeholder="Fx Aarhus" autocomplete="address-level2" required>
         <button type="submit" class="btn-primary" style="width:100%; margin-top:6px;">Send og hør mere</button>
         <p class="lead-note">Vi svarer direkte på din mail — ingen binding, ingen kortoplysninger. Læs vores <a href="privatlivspolitik.html" style="color:inherit; text-decoration:underline;">privatlivspolitik</a>.</p>
       </form>
@@ -213,34 +633,45 @@
   </div>
 </section>
 
+<section class="forside-byer" aria-labelledby="forsideByerH">
+  <div class="wrap">
+    <h2 id="forsideByerH">Find bilpleje i din by</h2>
+    <div class="byer-grupper"><!--BYER-START-->
+<div class="byer-gruppe"><h3>Fyn</h3><ul><li><a href="/bilpleje/nordfyn/">Bilpleje på Nordfyn</a></li><li><a href="/bilpleje/odense/">Bilpleje i Odense</a></li><li><a href="/bilpleje/ringe/">Bilpleje i Ringe</a></li><li><a href="/bilpleje/svendborg/">Bilpleje i Svendborg</a></li><li><a href="/bilpleje/vestfyn/">Bilpleje på Vestfyn</a></li><li><a href="/bilpleje/ostfyn/">Bilpleje på Østfyn</a></li></ul></div>
+<div class="byer-gruppe"><h3>Jylland</h3><ul><li><a href="/bilpleje/djursland/">Bilpleje på Djursland</a></li><li><a href="/bilpleje/haderslev/">Bilpleje i Haderslev</a></li><li><a href="/bilpleje/herning/">Bilpleje i Herning</a></li><li><a href="/bilpleje/hovedgard/">Bilpleje i Hovedgård</a></li><li><a href="/bilpleje/kolding/">Bilpleje i Kolding</a></li><li><a href="/bilpleje/odder/">Bilpleje i Odder</a></li><li><a href="/bilpleje/vinderup/">Bilpleje i Vinderup</a></li><li><a href="/bilpleje/aabenraa/">Bilpleje i Aabenraa</a></li><li><a href="/bilpleje/aabybro/">Bilpleje i Aabybro</a></li><li><a href="/bilpleje/aalborg/">Bilpleje i Aalborg</a></li><li><a href="/bilpleje/aarhus/">Bilpleje i Aarhus</a></li></ul></div>
+<div class="byer-gruppe"><h3>Sjælland</h3><ul><li><a href="/bilpleje/allerod/">Bilpleje i Allerød</a></li><li><a href="/bilpleje/birkerod/">Bilpleje i Birkerød</a></li><li><a href="/bilpleje/brondby/">Bilpleje i Brøndby</a></li><li><a href="/bilpleje/farum/">Bilpleje i Farum</a></li><li><a href="/bilpleje/haslev/">Bilpleje i Haslev</a></li><li><a href="/bilpleje/helsingor/">Bilpleje i Helsingør</a></li><li><a href="/bilpleje/holbek/">Bilpleje i Holbæk</a></li><li><a href="/bilpleje/kobenhavn/">Bilpleje i København</a></li><li><a href="/bilpleje/koge/">Bilpleje i Køge</a></li></ul></div>
+<!--BYER-SLUT--></div>
+  </div>
+</section>
+
 <footer>
-  <a href="privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides til bilpleje</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje på Fyn</a> · <a href="/leasing/">Aflevering af leasingbil</a> · findbilplejere.dk · <a href="butik-panel/">Butik-login</a> · <a href="admin/">Admin</a>
+  <a href="privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides til bilpleje</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje på Fyn</a> · <a href="/leasing/">Aflevering af leasingbil</a> · FindBilplejere.dk v/ Daniel · <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>
 </footer>
 
 <div class="modal-overlay" id="wizardModal" onclick="if(event.target===this) skipWizard()">
-  <div class="modal-box">
-    <button class="modal-close" onclick="skipWizard()" aria-label="Luk">&times;</button>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Hjælp til at finde en bilplejer">
+    <button type="button" class="modal-close" onclick="skipWizard()" aria-label="Luk">&times;</button>
 
     <div class="wizard-step" id="wizardStep1">
       <p class="wizard-progress">Trin 1 af 3</p>
       <h3>Hvor skal du bruge en bilplejer?</h3>
-      <input type="text" id="wizardCity" class="wizard-input" placeholder="By eller postnummer">
+      <input type="text" id="wizardCity" class="wizard-input" placeholder="By eller postnummer" aria-label="By eller postnummer" autocomplete="address-level2">
       <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="wizardStep1Next()">Næste</button>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
 
     <div class="wizard-step" id="wizardStep2" style="display:none;">
       <p class="wizard-progress">Trin 2 af 3</p>
       <h3>Hvad skal du have lavet?</h3>
       <div class="wizard-options" id="wizardServiceOptions"></div>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
 
     <div class="wizard-step" id="wizardStep3" style="display:none;">
       <p class="wizard-progress">Trin 3 af 3</p>
       <h3>Hvad er vigtigst for dig?</h3>
       <div class="wizard-options" id="wizardPriorityOptions"></div>
-      <p class="wizard-skip" onclick="skipWizard()">Spring over</p>
+      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
     </div>
   </div>
 </div>
