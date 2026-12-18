@@ -13,7 +13,9 @@ function track(name, params){
 
 let shops = [];
 
-let wizardAnswers = null;
+// Kundens valg i "Sorter efter" og den senest viste liste (så vi kan sortere uden ny søgning).
+let sortValg = 'anbefalet';
+let sidsteVisning = null;
 
 // Bilplejer der kører ud til kunden (samme regel som søgefilteret "mobil")
 function isMobileShop(services){
@@ -62,12 +64,15 @@ async function loadShops(){
 function renderShops(list, originName, ads){
   const grid = document.getElementById('resultsGrid');
   if (!grid) return;
-  if (!list) list = wizardAnswers ? scoredShopOrder() : [...shops].sort((a, b) => (b.komplet - a.komplet) || a.name.localeCompare(b.name, 'da'));
+  if (!list) list = [...shops].sort((a, b) => (b.komplet - a.komplet) || a.name.localeCompare(b.name, 'da'));
+  sidsteVisning = { list, originName, ads };
   ads = ads || [];
   if (ads.length) {
     const adNames = new Set(ads.map(a => a.name));
     list = ads.concat(list.filter(s => !adNames.has(s.name)));
   }
+  list = sorterBilplejere(list, sortValg);
+  visSortering(list);
   if (list.length === 0) {
     grid.innerHTML = '<p class="empty-state">Ingen bilplejere fundet endnu — vi udvider løbende med flere byer og bilplejere.</p>';
     return;
@@ -144,6 +149,7 @@ async function filterCards(){
 
   if (list.length === 0) {
     if (grid) grid.innerHTML = '';
+    visSortering(list);
   } else {
     renderShops(list, originName, ads);
   }
@@ -156,6 +162,23 @@ async function filterCards(){
   });
 }
 
+// "Sorter efter" over listen. "Nærmest først" kræver en by i søgningen — ellers vises en lille hjælpetekst.
+function visSortering(list){
+  const holder = document.getElementById('sortBar');
+  if (!holder) return;
+  if (list.length < 2) { holder.innerHTML = ''; return; }
+  holder.innerHTML = sortBarHtml(list.length, sortValg);
+  const harAfstand = list.some(s => s._distanceKm != null);
+  holder.querySelector('.sort-hint').hidden = !(sortValg === 'afstand' && !harAfstand);
+  holder.querySelector('.sort-select').addEventListener('change', e => {
+    sortValg = e.target.value;
+    track('sortering', { valg: sortValg });
+    if (sidsteVisning) renderShops(sidsteVisning.list, sidsteVisning.originName, sidsteVisning.ads);
+    const nyt = holder.querySelector('.sort-select');
+    if (nyt) nyt.focus();
+  });
+}
+
 // Søgning fra toppen: filtrér og rul ned til resultaterne.
 async function heroSearch(){
   await filterCards();
@@ -163,106 +186,6 @@ async function heroSearch(){
   if (target) target.scrollIntoView({ behavior: 'smooth' });
 }
 
-// Onboarding-wizard (popup ved landing) — sorterer eksisterende butiksdata,
-// filtrerer/skjuler intet, og bruger kun felter der allerede findes.
-const WIZARD_SERVICES = ['Polering','Keramisk coating','Indvendig rens','Udvendig klargøring','Lakforsegling/voks','Sæderens','Damprens','Ozonbehandling','Mobil bilpleje'];
-const WIZARD_SERVICE_ALIAS = { 'Udvendig klargøring': 'Udvendig rens' };
-const WIZARD_PRIORITIES = ['Pris','Gode anmeldelser','Placering','Rabat','Kvalitet'];
-
-function scoredShopOrder(){
-  const { city, service, priority } = wizardAnswers;
-  const cityNorm = city ? normalizeCity(city) : '';
-  const mappedService = WIZARD_SERVICE_ALIAS[service] || service;
-
-  const score = (shop) => {
-    let s = 0;
-    const cityMatch = cityNorm && normalizeCity(shop.city).includes(cityNorm);
-    if (cityMatch) s += 1000;
-    if (mappedService && shop.services.includes(mappedService)) s += 500;
-    if (priority === 'Pris' && shop.priceLevel) s += (4 - shop.priceLevel) * 100;
-    if (priority === 'Gode anmeldelser' && shop.reviewRating && shop.reviewVisible !== false) s += shop.reviewRating * 100 + Math.min(shop.reviewCount || 0, 100);
-    if (priority === 'Placering' && cityMatch) s += 300;
-    if (priority === 'Rabat' && shop.discount) s += shop.discount * 20;
-    if (priority === 'Kvalitet') s += (shop.verificeret ? 200 : 0) + (shop.reviewRating ? shop.reviewRating * 50 : 0);
-    if (shop.komplet) s += 150;
-    return s;
-  };
-  return [...shops].sort((a, b) => score(b) - score(a));
-}
-
-function initWizard(){
-  const modal = document.getElementById('wizardModal');
-  if (!modal || sessionStorage.getItem('wizardShown')) return;
-
-  document.getElementById('wizardServiceOptions').innerHTML = WIZARD_SERVICES.map(s =>
-    `<button class="wizard-option" onclick="wizardChooseService('${s.replace(/'/g, "\\'")}')">${s}</button>`
-  ).join('');
-  document.getElementById('wizardPriorityOptions').innerHTML = WIZARD_PRIORITIES.map(p =>
-    `<button class="wizard-option" onclick="wizardChoosePriority('${p.replace(/'/g, "\\'")}')">${p}</button>`
-  ).join('');
-
-  sessionStorage.setItem('wizardShown', '1');
-  setTimeout(() => {
-    wizardForrigeFokus = document.activeElement;
-    modal.classList.add('open');
-    const felt = document.getElementById('wizardCity');
-    if (felt) felt.focus({ preventScroll: true });
-  }, 600);
-}
-
-// Tilgængelighed: Esc lukker guiden, og Tab bliver inde i den, mens den er åben.
-let wizardForrigeFokus = null;
-document.addEventListener('keydown', e => {
-  const modal = document.getElementById('wizardModal');
-  if (!modal || !modal.classList.contains('open')) return;
-  if (e.key === 'Escape') { e.preventDefault(); skipWizard(); return; }
-  if (e.key !== 'Tab') return;
-  const mulige = [...modal.querySelectorAll('button, input, [tabindex="0"]')].filter(el => el.offsetParent !== null);
-  if (!mulige.length) return;
-  const første = mulige[0], sidste = mulige[mulige.length - 1];
-  if (e.shiftKey && document.activeElement === første) { e.preventDefault(); sidste.focus(); }
-  else if (!e.shiftKey && document.activeElement === sidste) { e.preventDefault(); første.focus(); }
-});
-
-function wizardGoToStep(step){
-  [1, 2, 3].forEach(n => {
-    document.getElementById('wizardStep' + n).style.display = (n === step) ? 'block' : 'none';
-  });
-}
-
-function wizardStep1Next(){
-  wizardAnswers = { city: document.getElementById('wizardCity').value.trim(), service: '', priority: '' };
-  wizardGoToStep(2);
-}
-
-function wizardChooseService(service){
-  wizardAnswers.service = service;
-  wizardGoToStep(3);
-}
-
-function wizardChoosePriority(priority){
-  wizardAnswers.priority = priority;
-  finishWizard();
-}
-
-function skipWizard(){
-  document.getElementById('wizardModal').classList.remove('open');
-  if (wizardForrigeFokus && wizardForrigeFokus.focus) { try { wizardForrigeFokus.focus({ preventScroll: true }); } catch (e) {} }
-  wizardForrigeFokus = null;
-}
-
-function finishWizard(){
-  skipWizard();
-  const cityInput = document.getElementById('citySearch');
-  const serviceSelect = document.getElementById('serviceSearch');
-  if (wizardAnswers.city) cityInput.value = wizardAnswers.city;
-  if (wizardAnswers.service) serviceSelect.value = WIZARD_SERVICE_ALIAS[wizardAnswers.service] || wizardAnswers.service;
-  track('wizard_completed', wizardAnswers);
-  renderShops();
-  document.getElementById('search').scrollIntoView({ behavior: 'smooth' });
-}
-
-initWizard();
 
 // Direkte kontakt (ring / mail / hjemmeside). FindBilplejere er et katalog, ikke mellemled:
 // kunden kontakter butikken direkte. Hvert klik logges i `butik_klik`, så butikken kan se
