@@ -398,3 +398,7 @@ Inspireret af kardet.com, men med eget brand og egne tekster. Toppen er nu: Dani
 ## 2026-11-27 — Appen overskriver ikke længere nyere indstillinger
 - Før gemte appen hele sin kopi af `sk_indstillinger`-rækken (upsert). En app, der havde stået åben, kunne derfor skrive gamle værdier oven i ændringer lavet andre steder (sket for NSJ: Trustpilot/testtilstand blev sat tilbage).
 - Nu gemmer `gemIndRaekke()` kun de felter, brugeren ændrer (PATCH på shop_id). Kun allerførste gang (ingen række endnu) indsættes en hel række.
+
+## 2026-12-18: Pop op-guiden fjernet + "Sorter efter"
+- Forsidens pop op-vindue (3 trin: by / ydelse / hvad er vigtigst) er fjernet (Daniel: trælst at skulle trykke nej).
+- Ny "Sorter efter" over resultatlisten på forsiden og alle bysider: Anbefalet, Nærmest først, Bedste anmeldelser, Prisniveau lavest/højest, Navn. Kun prisNIVEAU, aldrig priser. Annoncer bliver øverst. Logik i js/profil-niveau.js (sorterBilplejere/sortBarHtml). GA-hændelse `sortering`.
