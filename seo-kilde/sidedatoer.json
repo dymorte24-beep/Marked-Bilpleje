@@ -1,8 +1,8 @@
 {
  "/": {
-  "hash": "374f8fd49fb7317a",
+  "hash": "497a1f75bc31c116",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-17"
+  "ændret": "2026-12-18"
  },
  "/behandlinger/": {
   "hash": "bedb760bef3c8972",
@@ -10,9 +10,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/aabenraa/": {
-  "hash": "e2a8469e28cd300f",
+  "hash": "f34d0b5f12995fef",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-17"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/aabenraa/mb-bilpleje-aabenraa/": {
   "hash": "1084945a372f0238",
@@ -75,9 +75,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/allerod/": {
-  "hash": "65729bcad4b3bfd1",
+  "hash": "e07732ec89dc2816",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/allerod/csh-bilpleje/": {
   "hash": "4817519ef0807424",
@@ -85,9 +85,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/birkerod/": {
-  "hash": "1d814baee869b33c",
+  "hash": "8e5462fbbd24625d",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/birkerod/carclean-aps/": {
   "hash": "8c21871bc4149e60",
@@ -95,9 +95,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/brondby/": {
-  "hash": "a526dd9e893d82ba",
+  "hash": "3e3babef14ad288d",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/brondby/shine-wash/": {
   "hash": "ab7638a75221fd00",
@@ -114,10 +114,20 @@
   "udgivet": "2026-11-19",
   "ændret": "2026-12-14"
  },
+ "/bilpleje/esbjerg/jysk-bilpleje/": {
+  "hash": "57a9f14136e13a9a",
+  "udgivet": "2026-12-18",
+  "ændret": "2026-12-18"
+ },
+ "/bilpleje/esbjerg/t1-bilpleje/": {
+  "hash": "b00e669d3d4e7db1",
+  "udgivet": "2026-12-18",
+  "ændret": "2026-12-18"
+ },
  "/bilpleje/farum/": {
-  "hash": "555914ef307a0227",
+  "hash": "0e2f47069651b026",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/farum/nsj-bilpleje/": {
   "hash": "acdad63245fd54b5",
@@ -125,9 +135,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/haderslev/": {
-  "hash": "5527f4f07d1cb3a5",
+  "hash": "f28482ee8740d5a1",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-17"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/haderslev/aem-bilpleje/": {
   "hash": "d22b51b3e385cc48",
@@ -135,19 +145,19 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/haslev/": {
-  "hash": "0a39bda8dbddd6ef",
+  "hash": "2aed2f703f6af677",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/haslev/cs-procoat/": {
-  "hash": "29b86f864170fc8f",
+  "hash": "9357297b73b90b78",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/helsingor/": {
-  "hash": "01fc7354909f4881",
+  "hash": "58ce5e8dcc7f1649",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/helsingor/ch-carcare/": {
   "hash": "0bc3c5633bef8a97",
@@ -155,24 +165,24 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/herning/": {
-  "hash": "9ace57ab30dcc19b",
+  "hash": "468a6f8350acf242",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-17"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/herning/mk-bilpleje/": {
-  "hash": "36ca9eb05083042a",
+  "hash": "050268b1ce511cff",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/herning/philips-bilpleje/": {
-  "hash": "4b794cf234d06966",
+  "hash": "6b1ee048f33a4f3d",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/holbek/": {
-  "hash": "b68ab108e578b00e",
+  "hash": "163a972d9c317f90",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/holbek/gg-autocare/": {
   "hash": "28c534a92e2e960e",
@@ -195,9 +205,9 @@
   "ændret": "2026-12-17"
  },
  "/bilpleje/kobenhavn/": {
-  "hash": "bfcf258674b7b852",
+  "hash": "633af7c4f29bcacd",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/kobenhavn/carbon-dry-wash/": {
   "hash": "260fbce7dccfaba7",
@@ -205,19 +215,24 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/koge/": {
-  "hash": "83e9f659677982bf",
+  "hash": "4f5842a84c6f969d",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/koge/koge-bilpleje-aps/": {
-  "hash": "402a0ed632c72fa7",
+  "hash": "f839e3512e8efc94",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-18"
+ },
+ "/bilpleje/koge/vaerk-lab/": {
+  "hash": "0279566e8855b69d",
+  "udgivet": "2026-12-18",
+  "ændret": "2026-12-18"
  },
  "/bilpleje/kolding/": {
-  "hash": "132f2cccd33b653e",
+  "hash": "b3f162f5215e84bb",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-17"
+  "ændret": "2026-12-18"
  },
  "/bilpleje/kolding/vonsild-bilpleje/": {
   "hash": "b0f26167f2c516cd",
