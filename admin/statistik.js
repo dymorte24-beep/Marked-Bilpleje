@@ -52,7 +52,7 @@ function splitPeriods(rows, startCur){
 }
 // Hvornår vi begyndte at tælle hver ting. Hvis den forrige periode starter før det,
 // er den ikke fuld, og en procent bliver misvisende (fx +4000 % mod 5 visninger).
-const COUNT_START = { site:'2026-11-10', byknap:'2026-11-12', leasing:'2026-11-28', google:'2026-10-12', ads:'2026-11-17' };
+const COUNT_START = { googlebesoeg:'2026-12-20', site:'2026-11-10', byknap:'2026-11-12', leasing:'2026-11-28', google:'2026-10-12', ads:'2026-11-17' };
 let startPrevCur = null;
 function delta(cur, prev, from){
   if (from && startPrevCur && startPrevCur < new Date(from + 'T00:00:00')) {
@@ -88,7 +88,8 @@ async function loadStatistik(){
     const shops = shopsRes.data || [];
     const isByknap = r => r.ydelse === 'by-knap';
     const isLeasing = r => (r.ydelse || '').startsWith('leasing-');
-    const V = splitPeriods(views, startCur), C = splitPeriods(clicks, startCur), S = splitPeriods(searches.filter(r => !isByknap(r) && !isLeasing(r)), startCur);
+    const isGoogleBesoeg = r => r.ydelse === 'google-besoeg' || r.ydelse === 'google-annonce-besoeg';
+    const V = splitPeriods(views, startCur), C = splitPeriods(clicks, startCur), S = splitPeriods(searches.filter(r => !isByknap(r) && !isLeasing(r) && !isGoogleBesoeg(r)), startCur);
     const LB = splitPeriods(searches.filter(r => r.ydelse === 'leasing-besoeg'), startCur);
     const LS = splitPeriods(searches.filter(r => r.ydelse === 'leasing-soeg'), startCur);
     const B = splitPeriods(searches.filter(isByknap), startCur);
@@ -114,12 +115,23 @@ async function loadStatistik(){
     const followers = lastWith(tk, 'foelgere');
     const followersPrev = lastWith(tkPrev, 'foelgere');
 
+    // Besøg fra Google i dag (tælles af js/kilde.js: ét pr. besøg, gratis søgning + annonce)
+    const gb = searches.filter(isGoogleBesoeg);
+    const todayKey = dayKey(new Date()), yKey = dayKey(new Date(Date.now() - 864e5));
+    const gbToday = gb.filter(r => dayKey(r.created_at) === todayKey);
+    const gbY = gb.filter(r => dayKey(r.created_at) === yKey).length;
+    const gbAd = gbToday.filter(r => r.ydelse === 'google-annonce-besoeg').length;
+    const gbPeriod = gb.filter(r => new Date(r.created_at) >= startCur).length;
+    const gbTile = { lbl:'Besøg fra Google i dag', val:gbToday.length, accent:true,
+      sub: gb.length ? `I går: ${fmt(gbY)} · sidste ${days} dage: ${fmt(gbPeriod)}${gbAd ? ` · ${gbAd} fra annoncer i dag` : ''}` : `Tælles fra ${shortDate(COUNT_START.googlebesoeg)}` };
+
     document.getElementById('tiles').innerHTML = [
       { lbl:'Aktive bilplejere', val:active.length, sub:`${komplet} komplet · ${active.length - komplet} basis · ${ads} annonce${ads === 1 ? '' : 'r'}`, accent:true },
       { lbl:'Profilvisninger', val:V.cur.length, sub:delta(V.cur.length, V.prev.length, COUNT_START.site) },
       { lbl:'Kontaktklik', val:C.cur.length, sub:delta(C.cur.length, C.prev.length, COUNT_START.site) },
       { lbl:'Søgninger', val:S.cur.length, sub:delta(S.cur.length, S.prev.length, COUNT_START.site) },
       { lbl:'Klik på by-knapper', val:B.cur.length, sub:delta(B.cur.length, B.prev.length, COUNT_START.byknap) || 'Tælles fra i dag' },
+      gbTile,
       { lbl:'Klik fra Google', val:sum(gCur, 'klik'), sub:g.length ? delta(sum(gCur, 'klik'), sum(gPrev, 'klik'), COUNT_START.google) : 'Venter på første tal' },
       { lbl:'Visninger på Google', val:sum(gCur, 'visninger'), sub:g.length ? delta(sum(gCur, 'visninger'), sum(gPrev, 'visninger'), COUNT_START.google) : 'Venter på første tal' },
       { lbl:'Placering på Google', val:gPos != null ? Math.round(gPos) : '–', sub:gPos != null ? (gPosPrev != null ? `${gPos <= gPosPrev ? '<span class="st-delta up">▲ bedre</span>' : '<span class="st-delta down">▼ dårligere</span>'} end forrige ${days} dage (${Math.round(gPosPrev)})` : 'Gennemsnit. Lavere tal er bedre') : 'Venter på første tal' },
