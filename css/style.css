@@ -760,3 +760,12 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .skip-link:focus{top:12px;}
 #indhold:focus{outline:none;}
 .wizard-skip:focus-visible, .modal-close:focus-visible{outline:2px solid var(--gold, #B68B48); outline-offset:2px;}
+/* Købs-søgningssider: "hvem laver hvad"-tabel */
+.ydelse-tabel td{text-align:center;}
+.ydelse-tabel thead th:not(:first-child){text-align:center;}
+@media (max-width:600px){
+  .ydelse-tabel{font-size:13px;}
+  .ydelse-tabel th, .ydelse-tabel td{padding:8px 4px;}
+  .ydelse-tabel thead th{font-size:10px; letter-spacing:0;}
+  .ydelse-tabel tbody th{white-space:normal; width:auto;}
+}
