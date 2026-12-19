@@ -41,7 +41,10 @@ const ld = o => '<script type="application/ld+json">\n' + JSON.stringify(o, null
 function schema(s, url) {
   const web = s.website ? (/^https?:\/\//.test(s.website) ? s.website : 'https://' + s.website) : null;
   const social = (kind, v) => /^https?:\/\//.test(v) ? v : `https://www.${kind}.com/${v.replace(/^@/, '').replace(/^(www\.)?(instagram|facebook)\.com\//, '')}`;
-  const sameAs = [web, s.instagram && social('instagram', s.instagram), s.facebook && social('facebook', s.facebook)].filter(Boolean);
+  // Trustpilot-siden med i sameAs: AI-søgning (ChatGPT m.fl.) lægger vægt på, at samme firma
+  // kan genfindes med anmeldelser flere steder på nettet.
+  const tp = s.review_visible && /trustpilot\.com/i.test(s.review_url || '') ? s.review_url.replace('/evaluate/', '/review/') : null;
+  const sameAs = [web, s.instagram && social('instagram', s.instagram), s.facebook && social('facebook', s.facebook), tp].filter(Boolean);
   // Ingen aggregateRating: Google vil kun have bedømmelser indsamlet på siden selv, ikke fra fx Trustpilot.
   const o = {
     '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', name: s.name, url: DOMÆNE + url,

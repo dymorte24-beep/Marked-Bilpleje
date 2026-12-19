@@ -461,6 +461,57 @@ def byliste(key, maks=12):
     return f'<div class="results">\n{kort}\n    </div>', schema
 
 
+# ---------- Kort svar øverst på bysiden (til ChatGPT og anden AI-søgning) ----------
+# AI-assistenter citerer helst en side, der svarer direkte på spørgsmålet
+# ("find en bilplejer i Odense") i én klar sætning. Samme rækkefølge som listen.
+KORT_SVAR_ANTAL = 5
+KORT_SVAR_KM = 40
+
+
+def kort_svar(key):
+    b = BYER[key]
+    g = geo(b.get("origin", key))
+    fra = side_fra(key)
+    rækker = []
+    for s in butikker():
+        d = vej_km(g, s["_geo"]) if g else None
+        rækker.append((d, s))
+    rækker.sort(key=lambda x: ((x[0] if x[0] is not None else 10**6) - (10 if komplet(x[1]) else 0), x[1]["name"]))
+    nære = [(d, s) for d, s in rækker if d is not None and d <= KORT_SVAR_KM]
+    valgt = (nære or rækker[:3])[:KORT_SVAR_ANTAL]
+    if not valgt:
+        return ""
+    dele = []
+    for d, r in valgt:
+        s = basis(r)
+        navn = esc(s["name"])
+        if s.get("profile_url"):
+            navn = f'<a href="/{esc(s["profile_url"])}">{navn}</a>'
+        info = [esc(s.get("city") or "")]
+        if d is not None:
+            info.append(esc(afstand_tekst(d, fra)))
+        if s.get("review_rating") and s.get("review_count") and s.get("review_visible") is not False:
+            st = str(s["review_rating"]).replace(".", ",")
+            kilde = f' på {esc(s["review_source"])}' if s.get("review_source") else ""
+            info.append(f'{st} af 5 stjerner{kilde}')
+        ydelser = ", ".join((s.get("services") or [])[:3])
+        if ydelser:
+            info.append(esc(ydelser.lower()))
+        dele.append(f"<li><strong>{navn}</strong> ({', '.join(x for x in info if x)})</li>")
+    intro = (f"Skal du finde en bilplejer {esc(i_navn(b))}? De nærmeste bilplejere på FindBilplejere.dk er:"
+             if nære else
+             f"Der er endnu ingen bilplejer helt tæt på {esc(b['navn'])} på FindBilplejere.dk. De nærmeste er:")
+    return (
+        '    <div class="kort-svar">\n'
+        f'      <h2>Kort fortalt: bilplejere {esc(i_navn(b))}</h2>\n'
+        f'      <p>{intro}</p>\n'
+        '      <ul>\n        ' + "\n        ".join(dele) + '\n      </ul>\n'
+        '      <p>Klik på en bilplejer for at se alle ydelser og kontakte dem direkte på telefon, mail eller hjemmeside. '
+        'Det er gratis at bruge FindBilplejere.dk, og der er ingen mellemled.</p>\n'
+        '    </div>\n\n'
+    )
+
+
 def byg_forside_liste():
     """Alle bilplejere i forsidens liste (#resultsGrid), som js/main.js viser dem uden søgning."""
     alle = sorted(butikker(), key=lambda s: (not komplet(s), s["name"].lower()))
@@ -523,6 +574,7 @@ def byg_by(key):
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
         + f"    <h1>{esc(b['h1'])}</h1>\n"
         + f"    <p class=\"intro\">{b['intro']}</p>\n\n"
+        + kort_svar(key)
         + f'    <div id="cityContent" data-static data-city="{b.get('origin', key)}" data-fra="{esc(side_fra(key))}">\n    {liste_html}\n    </div>\n'
         + f'    <p class="seo-note"><strong>Sådan sorterer vi:</strong> Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand fra {esc(side_fra(key))}. Bilplejere med komplet profil får et lille forspring i rækkefølgen, og bilplejere mærket "Annonce" er fremhævet øverst. Bedømmelser er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
         + afstand_tabel(b)
@@ -1027,6 +1079,46 @@ def byg_sitemap():
     print("skrev sitemap.xml med", len(urls), "adresser")
 
 
+def byg_llms_txt():
+    """llms.txt: en kort, ren tekstudgave af sitet til ChatGPT, Claude, Perplexity og
+    anden AI-søgning (se llmstxt.org). Bygges hver nat, så nye bilplejere kommer med."""
+    linjer = [
+        "# FindBilplejere.dk",
+        "",
+        "> Gratis dansk oversigt over bilplejere: rengøring af bil indvendigt og udvendigt, bilvask, "
+        "polering af bil, keramisk coating, lakforsegling og klargøring af bil. Søg efter by, se hvad den "
+        "enkelte bilplejer tilbyder, og kontakt dem direkte. Der er ingen mellemled.",
+        "",
+        "Hvert firma har sin egen profil med adresse, telefon, hjemmeside, ydelser og eventuelle "
+        "bedømmelser fra Trustpilot. Bysiderne viser bilplejerne nærmest byen, sorteret efter afstand.",
+        "",
+        "## Find bilplejer efter by",
+        "",
+    ]
+    for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN:
+        b = BYER[k]
+        linjer.append(f"- [Bilpleje {i_navn(b)}]({DOMÆNE}/bilpleje/{k}/): bilplejere og rengøring af bil {i_navn(b)} og omegn")
+    alle = [s for s in butikker() if s.get("profile_url")]
+    if alle:
+        linjer += ["", "## Bilplejere", ""]
+        for r in sorted(alle, key=lambda s: s["name"].lower()):
+            s = basis(r)
+            info = [s.get("city") or ""]
+            if s.get("services"):
+                info.append(", ".join(s["services"]).lower())
+            if er_mobil(s):
+                info.append("kommer ud til dig")
+            linjer.append(f"- [{s['name']}]({DOMÆNE}/{s['profile_url']}): " + "; ".join(x for x in info if x))
+    linjer += ["", "## Gode råd og forklaringer", ""]
+    for g in GUIDES:
+        linjer.append(f"- [{g.get('titel') or g['kort']}]({DOMÆNE}/guide/{g['slug']}/)")
+    linjer += ["", "## Kontakt", "", "- Mail: kontakt@findbilplejere.dk",
+               f"- Bilplejer? Bliv listet gratis: {DOMÆNE}/#shops", ""]
+    with open(os.path.join(ROD, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(linjer))
+    print("skrev llms.txt med", len(alle), "bilplejere")
+
+
 if __name__ == "__main__":
     omdirigeringer()
     for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN:
@@ -1041,3 +1133,4 @@ if __name__ == "__main__":
     byg_forside_byer()
     skriv_bysider_json()
     byg_sitemap()
+    byg_llms_txt()
