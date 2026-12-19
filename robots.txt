@@ -1,4 +1,22 @@
+# Alle søgemaskiner og AI-assistenter (ChatGPT, Claude, Perplexity, Copilot, Gemini)
+# er velkomne til de offentlige sider. Admin, butikspanel og app er private.
 User-agent: *
+Disallow: /admin/
+Disallow: /butik-panel/
+Disallow: /app/
+
+# AI-søgning: nævnt for sig, så der ikke er tvivl om, at de må læse siden.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Bingbot
+Allow: /
 Disallow: /admin/
 Disallow: /butik-panel/
 Disallow: /app/
