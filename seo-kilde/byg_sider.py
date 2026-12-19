@@ -9,6 +9,7 @@ HTML'en (fra databasen ved byg), og js/by-side.js genopfrisker den i browseren.
 import datetime, hashlib, json, os, html, math, re, shutil, subprocess, urllib.request
 from byer import BYER, FYN_BYER_ORDEN, ANDRE_BYER_ORDEN, OMDIRIGERINGER, PROFIL_FLYT
 from guides import GUIDES
+from ydelsessider import YDELSESSIDER
 import figurer
 
 ROD = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -461,6 +462,57 @@ def byliste(key, maks=12):
     return f'<div class="results">\n{kort}\n    </div>', schema
 
 
+# ---------- Kort svar øverst på bysiden (til ChatGPT og anden AI-søgning) ----------
+# AI-assistenter citerer helst en side, der svarer direkte på spørgsmålet
+# ("find en bilplejer i Odense") i én klar sætning. Samme rækkefølge som listen.
+KORT_SVAR_ANTAL = 5
+KORT_SVAR_KM = 40
+
+
+def kort_svar(key):
+    b = BYER[key]
+    g = geo(b.get("origin", key))
+    fra = side_fra(key)
+    rækker = []
+    for s in butikker():
+        d = vej_km(g, s["_geo"]) if g else None
+        rækker.append((d, s))
+    rækker.sort(key=lambda x: ((x[0] if x[0] is not None else 10**6) - (10 if komplet(x[1]) else 0), x[1]["name"]))
+    nære = [(d, s) for d, s in rækker if d is not None and d <= KORT_SVAR_KM]
+    valgt = (nære or rækker[:3])[:KORT_SVAR_ANTAL]
+    if not valgt:
+        return ""
+    dele = []
+    for d, r in valgt:
+        s = basis(r)
+        navn = esc(s["name"])
+        if s.get("profile_url"):
+            navn = f'<a href="/{esc(s["profile_url"])}">{navn}</a>'
+        info = [esc(s.get("city") or "")]
+        if d is not None:
+            info.append(esc(afstand_tekst(d, fra)))
+        if s.get("review_rating") and s.get("review_count") and s.get("review_visible") is not False:
+            st = str(s["review_rating"]).replace(".", ",")
+            kilde = f' på {esc(s["review_source"])}' if s.get("review_source") else ""
+            info.append(f'{st} af 5 stjerner{kilde}')
+        ydelser = ", ".join((s.get("services") or [])[:3])
+        if ydelser:
+            info.append(esc(ydelser.lower()))
+        dele.append(f"<li><strong>{navn}</strong> ({', '.join(x for x in info if x)})</li>")
+    intro = (f"Skal du finde en bilplejer {esc(i_navn(b))}? De nærmeste bilplejere på FindBilplejere.dk er:"
+             if nære else
+             f"Der er endnu ingen bilplejer helt tæt på {esc(b['navn'])} på FindBilplejere.dk. De nærmeste er:")
+    return (
+        '    <div class="kort-svar">\n'
+        f'      <h2>Kort fortalt: bilplejere {esc(i_navn(b))}</h2>\n'
+        f'      <p>{intro}</p>\n'
+        '      <ul>\n        ' + "\n        ".join(dele) + '\n      </ul>\n'
+        '      <p>Klik på en bilplejer for at se alle ydelser og kontakte dem direkte på telefon, mail eller hjemmeside. '
+        'Det er gratis at bruge FindBilplejere.dk, og der er ingen mellemled.</p>\n'
+        '    </div>\n\n'
+    )
+
+
 def byg_forside_liste():
     """Alle bilplejere i forsidens liste (#resultsGrid), som js/main.js viser dem uden søgning."""
     alle = sorted(butikker(), key=lambda s: (not komplet(s), s["name"].lower()))
@@ -523,6 +575,7 @@ def byg_by(key):
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
         + f"    <h1>{esc(b['h1'])}</h1>\n"
         + f"    <p class=\"intro\">{b['intro']}</p>\n\n"
+        + kort_svar(key)
         + f'    <div id="cityContent" data-static data-city="{b.get('origin', key)}" data-fra="{esc(side_fra(key))}">\n    {liste_html}\n    </div>\n'
         + f'    <p class="seo-note"><strong>Sådan sorterer vi:</strong> Listen viser bilplejere nærmest {esc(b["navn"])}, sorteret efter afstand fra {esc(side_fra(key))}. Bilplejere med komplet profil får et lille forspring i rækkefølgen, og bilplejere mærket "Annonce" er fremhævet øverst. Bedømmelser er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed. Klik på en bilplejer for at se ydelser og kontakte dem direkte.</p>\n\n'
         + afstand_tabel(b)
@@ -530,6 +583,7 @@ def byg_by(key):
         + sektioner
         + f"    <h2>Ofte stillede spørgsmål om bilpleje og rengøring af bil {esc(i_navn(b))}</h2>\n    {faq}\n\n"
         + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(b.get("guides", [g["slug"] for g in GUIDES][:3])) + "\n\n"
+        + (("    <h2>Find efter behandling</h2>\n    " + ydelse_links() + "\n\n") if key in FYN_BYER_ORDEN else "")
         + (("    <h2>Bilpleje og rengøring af bil i andre byer på Fyn</h2>\n    " + by_links(key)) if key in FYN_BYER_ORDEN
            else ("    <h2>Bilpleje i nærheden</h2>\n    " + nabo_links(key)))
         + "\n\n"
@@ -537,6 +591,131 @@ def byg_by(key):
         + "  </div>\n</section>\n\n" + FOOTER + "\n" + BY_SCRIPTS + "\n</body>\n</html>\n"
     )
     skriv(f"bilpleje/{key}/index.html", side)
+
+
+# ---------- Sider til én købs-søgning: én ydelse i ét område ----------
+def _har(s, ord_):
+    ydelser = " ".join(str(x) for x in (s.get("services") or [])).lower()
+    return any(o in ydelser for o in ord_)
+
+
+def _profil_link(s):
+    navn = esc(s["name"])
+    return f'<a href="/{esc(s["profile_url"])}">{navn}</a>' if s.get("profile_url") else navn
+
+
+def _sproglig_liste(navne):
+    return navne[0] if len(navne) == 1 else ", ".join(navne[:-1]) + " og " + navne[-1]
+
+
+def ydelse_url(y):
+    return f"/{y['slug']}/{y.get('by') or y['omraade']}/"
+
+
+def ydelse_links(udelad=None):
+    """Links mellem søgesiderne (og fra Fyns bysider), så Google finder dem."""
+    out = [f'<a href="{ydelse_url(y)}">{esc(y["h1"])}</a>' for y in YDELSESSIDER if ydelse_url(y) != udelad]
+    return '<div class="related-links">\n      ' + "\n      ".join(out) + "\n    </div>"
+
+
+def byg_ydelse(y):
+    url = ydelse_url(y)
+    navn_omr = f"{y['praep']} {y['omraade_navn']}"
+    def i_omraade(s):
+        if y.get("by"):  # én byside: bilplejere hvis profil ligger under den by
+            return (s.get("profile_url") or "").split("/")[1:2] == [y["by"]]
+        return landsdel(s["_geo"]["nr"]) == y["omraade"]
+    valgt = sorted([s for s in butikker() if i_omraade(s) and (not y["kraever"] or _har(s, y["kraever"])) and not s.get("kun_erhverv")],
+                   key=lambda s: (not komplet(s), -(basis(s).get("review_count") or 0), s["name"].lower()))
+    if not valgt:
+        print("ingen bilplejere til", url, "– springer over")
+        return None
+    krumme_schema, krumme = brødkrummer([("Forside", "/"), (f"{y['kort']} {navn_omr}", url)])
+
+    # Kort svar øverst (til Google og AI-søgning)
+    punkter = []
+    for r in valgt[:5]:
+        s = basis(r)
+        info = [esc(s.get("city") or "")]
+        if s.get("review_rating") and s.get("review_count") and s.get("review_visible") is not False:
+            info.append(f'{str(s["review_rating"]).replace(".", ",")} af 5 stjerner på {esc(s.get("review_source") or "Trustpilot")}')
+        if er_mobil(s):
+            info.append("kommer ud til dig")
+        punkter.append(f"<li><strong>{_profil_link(s)}</strong> ({', '.join(x for x in info if x)})</li>")
+    kort_svar_html = (
+        '    <div class="kort-svar">\n'
+        f'      <h2>Kort fortalt: {esc(y["kort"].lower())} {esc(navn_omr)}</h2>\n'
+        f'      <p>{len(valgt)} bilplejere {esc(navn_omr)} på FindBilplejere.dk laver {esc(y["kort"].lower())}. Blandt dem er:</p>\n'
+        '      <ul>\n        ' + "\n        ".join(punkter) + '\n      </ul>\n'
+        '      <p>Klik på en bilplejer for at se alle ydelser og kontakte dem direkte.</p>\n    </div>\n\n')
+
+    # Hvem laver hvad
+    hoved = "".join(f"<th>{esc(k)}</th>" for k, _ in y["kolonner"])
+    rækker = []
+    for s in valgt:
+        celler = "".join(f'<td>{"✓" if _har(s, ord_) else "–"}</td>' for _, ord_ in y["kolonner"])
+        rækker.append(f"        <tr><th>{_profil_link(s)}<br><span class=\"seo-note\">{esc(s.get('city') or '')}</span></th>{celler}</tr>")
+    tabel = (
+        f"    <h2>Hvem laver hvad {esc(navn_omr)}?</h2>\n"
+        '    <div class="seo-text" style="max-width:none; overflow-x:auto">\n'
+        f'      <table class="afstand-tabel ydelse-tabel">\n        <thead><tr><th>Bilplejer</th>{hoved}</tr></thead>\n'
+        + "\n".join(rækker)
+        + '\n      </table>\n      <p class="seo-note">Ud fra de ydelser, bilplejerne selv har oplyst på FindBilplejere.dk.</p>\n    </div>\n\n')
+
+    # Fordelt på bysider
+    pr_by = {}
+    for s in valgt:
+        mappe = (s.get("profile_url") or "").split("/")[1:2]
+        if mappe and mappe[0] in BYER:
+            pr_by.setdefault(mappe[0], []).append(_profil_link(s))
+    by_html = "".join(
+        f'      <li><a href="/bilpleje/{k}/">{esc(BYER[k]["navn"])} og omegn</a>: {_sproglig_liste(v)}</li>\n'
+        for k, v in sorted(pr_by.items(), key=lambda kv: -len(kv[1])))
+    by_sektion = (f"    <h2>{esc(y['kort'])} i din del af {esc(y['omraade_navn'])}</h2>\n"
+                  f'    <div class="seo-text">\n      <ul>\n{by_html}      </ul>\n    </div>\n\n') if by_html else ""
+
+    # FAQ med svar ud fra de rigtige bilplejere
+    mobil = [f'{s["name"]} ({s.get("city") or ""})' for s in valgt if er_mobil(s)]
+
+    def udfyld(tekst):
+        def har(m):
+            navne = [s["name"] for s in valgt if _har(s, [m.group(1)])]
+            return _sproglig_liste(navne) if navne else "Ingen af bilplejerne her"
+        tekst = re.sub(r"\{har:([^}]+)\}", har, tekst)
+        return tekst.replace("{mobil}", (
+            f"Ja. {_sproglig_liste(mobil)} kommer ud til dig. De andre bilplejere tager imod bilen på deres adresse." if mobil
+            else "De fleste bilplejere tager imod bilen på deres adresse. Spørg bilplejeren, om de kan komme ud til dig."))
+    faq_liste = [(q, udfyld(a)) for q, a in y["faq"]]
+    faq_schema, faq = faq_html(faq_liste)
+
+    liste_schema = {
+        "@context": "https://schema.org", "@type": "ItemList", "name": f"{y['kort']} {navn_omr}",
+        "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": DOMÆNE + "/" + s["profile_url"]}
+                            for i, s in enumerate(valgt) if s.get("profile_url")],
+    }
+    sektioner = "".join(f"    <h2>{esc(o)}</h2>\n    <div class=\"seo-text\">\n{a}\n    </div>\n\n" for o, a in y["sektioner"])
+    kort = "\n".join(kort_html(s) for s in valgt)
+    side = (
+        head(y["titel"], y["beskrivelse"], url,
+             ekstra=jsonld(faq_schema) + jsonld(krumme_schema) + jsonld(liste_schema))
+        + "</head>\n<body>\n\n" + NAV + "\n"
+        + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
+        + f"    <h1>{esc(y['h1'])}</h1>\n"
+        + f"    <p class=\"intro\">{y['intro']}</p>\n\n"
+        + kort_svar_html
+        + f'    <div class="results">\n{kort}\n    </div>\n'
+        + '    <p class="seo-note"><strong>Sådan sorterer vi:</strong> Listen viser kun bilplejere, der selv har oplyst, at de laver denne ydelse. Bilplejere med komplet profil og flest anmeldelser står først. Bedømmelser er hentet fra Trustpilot. Vi kontrollerer ikke selv anmeldelsernes ægthed.</p>\n\n'
+        + tabel
+        + by_sektion
+        + sektioner
+        + f"    <h2>Ofte stillede spørgsmål om {esc(y['kort'].lower())} {esc(navn_omr)}</h2>\n    {faq}\n\n"
+        + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(y["guides"]) + "\n\n"
+        + "    <h2>Find også</h2>\n    " + ydelse_links(udelad=url) + "\n\n"
+        + f'    <p class="seo-cta">Laver du {esc(y["kort"].lower())} {esc(navn_omr)}? <a href="/#shops">Bliv listet gratis på FindBilplejere.dk</a>.</p>\n'
+        + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
+    )
+    skriv(url.strip("/") + "/index.html", side)
+    return url
 
 
 def byg_guide(g):
@@ -1015,6 +1194,7 @@ def byg_sitemap():
     urls = ["/", "/tips", "/leasing/", "/guide/", "/behandlinger/"]
     urls += [f"/guide/{g['slug']}/" for g in GUIDES]
     urls += [f"/bilpleje/{k}/" for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
+    urls += [ydelse_url(y) for y in YDELSESSIDER if os.path.exists(url_til_fil(ydelse_url(y)))]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
     if os.path.exists(pf):
         urls += list(json.load(open(pf, encoding="utf-8")))
@@ -1027,12 +1207,54 @@ def byg_sitemap():
     print("skrev sitemap.xml med", len(urls), "adresser")
 
 
+def byg_llms_txt():
+    """llms.txt: en kort, ren tekstudgave af sitet til ChatGPT, Claude, Perplexity og
+    anden AI-søgning (se llmstxt.org). Bygges hver nat, så nye bilplejere kommer med."""
+    linjer = [
+        "# FindBilplejere.dk",
+        "",
+        "> Gratis dansk oversigt over bilplejere: rengøring af bil indvendigt og udvendigt, bilvask, "
+        "polering af bil, keramisk coating, lakforsegling og klargøring af bil. Søg efter by, se hvad den "
+        "enkelte bilplejer tilbyder, og kontakt dem direkte. Der er ingen mellemled.",
+        "",
+        "Hvert firma har sin egen profil med adresse, telefon, hjemmeside, ydelser og eventuelle "
+        "bedømmelser fra Trustpilot. Bysiderne viser bilplejerne nærmest byen, sorteret efter afstand.",
+        "",
+        "## Find bilplejer efter by",
+        "",
+    ]
+    for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN:
+        b = BYER[k]
+        linjer.append(f"- [Bilpleje {i_navn(b)}]({DOMÆNE}/bilpleje/{k}/): bilplejere og rengøring af bil {i_navn(b)} og omegn")
+    alle = [s for s in butikker() if s.get("profile_url")]
+    if alle:
+        linjer += ["", "## Bilplejere", ""]
+        for r in sorted(alle, key=lambda s: s["name"].lower()):
+            s = basis(r)
+            info = [s.get("city") or ""]
+            if s.get("services"):
+                info.append(", ".join(s["services"]).lower())
+            if er_mobil(s):
+                info.append("kommer ud til dig")
+            linjer.append(f"- [{s['name']}]({DOMÆNE}/{s['profile_url']}): " + "; ".join(x for x in info if x))
+    linjer += ["", "## Gode råd og forklaringer", ""]
+    for g in GUIDES:
+        linjer.append(f"- [{g.get('titel') or g['kort']}]({DOMÆNE}/guide/{g['slug']}/)")
+    linjer += ["", "## Kontakt", "", "- Mail: kontakt@findbilplejere.dk",
+               f"- Bilplejer? Bliv listet gratis: {DOMÆNE}/#shops", ""]
+    with open(os.path.join(ROD, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(linjer))
+    print("skrev llms.txt med", len(alle), "bilplejere")
+
+
 if __name__ == "__main__":
     omdirigeringer()
     for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN:
         byg_by(k)
     for g in GUIDES:
         byg_guide(g)
+    for y in YDELSESSIDER:
+        byg_ydelse(y)
     byg_guide_oversigt()
     byg_behandlinger()
     byg_leasing()
@@ -1041,3 +1263,4 @@ if __name__ == "__main__":
     byg_forside_byer()
     skriv_bysider_json()
     byg_sitemap()
+    byg_llms_txt()

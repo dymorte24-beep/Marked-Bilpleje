@@ -599,6 +599,11 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 /* Faste bysider + guides (bygget af seo-kilde/byg_sider.py) */
 .seo-note{font-size:13px; color:var(--text-muted); margin:14px 0 0;}
 .seo-text a{text-decoration:underline; color:var(--navy);}
+.kort-svar{background:var(--white); border:1px solid var(--chrome-line); border-left:4px solid var(--gold); border-radius:var(--radius); padding:16px 18px; margin:0 0 22px; max-width:760px;}
+.kort-svar h2{font-size:18px; color:var(--navy); margin:0 0 6px;}
+.kort-svar p{margin:6px 0; font-size:14.5px;}
+.kort-svar ul{margin:6px 0 8px; padding-left:20px; font-size:14.5px; line-height:1.55;}
+.kort-svar a{text-decoration:underline; color:var(--navy);}
 .guide-artikel .seo-text{max-width:720px;}
 .guide-artikel .seo-text h2{font-size:20px; color:var(--navy); margin:32px 0 10px;}
 .guide-artikel .intro{max-width:720px; font-size:16px;}
@@ -753,3 +758,12 @@ section.nb h2{font-size:28px; color:var(--navy); margin-bottom:12px; text-align:
 .skip-link:focus{top:12px;}
 #indhold:focus{outline:none;}
 .modal-close:focus-visible{outline:2px solid var(--gold, #B68B48); outline-offset:2px;}
+/* Købs-søgningssider: "hvem laver hvad"-tabel */
+.ydelse-tabel td{text-align:center;}
+.ydelse-tabel thead th:not(:first-child){text-align:center;}
+@media (max-width:600px){
+  .ydelse-tabel{font-size:13px;}
+  .ydelse-tabel th, .ydelse-tabel td{padding:8px 4px;}
+  .ydelse-tabel thead th{font-size:10px; letter-spacing:0;}
+  .ydelse-tabel tbody th{white-space:normal; width:auto;}
+}
