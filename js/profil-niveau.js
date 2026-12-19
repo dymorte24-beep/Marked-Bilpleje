@@ -64,3 +64,53 @@ function fbBillede(src, w) {
   if (!sti || !/\.(png|jpe?g|webp)$/i.test(sti)) return src;
   return '/.netlify/images?url=' + encodeURIComponent(sti) + '&w=' + (w || 400);
 }
+
+// ---- "Sorter efter" over resultatlisten (forside og bysider) ----
+// Virker på både forsidens felter (priceLevel, reviewRating …) og databasens (price_level, review_rating …).
+// Sorterer kun på prisNIVEAU (Budget/Mellem/Premium) — aldrig på konkrete priser.
+// Annoncer (mærket "Annonce") bliver altid øverst; resten sorteres efter kundens valg.
+const SORT_VALG = [
+  ['anbefalet', 'Anbefalet'],
+  ['afstand', 'Nærmest først'],
+  ['anmeldelser', 'Bedste anmeldelser'],
+  ['pris-lav', 'Prisniveau: lavest først'],
+  ['pris-hoej', 'Prisniveau: højest først'],
+  ['navn', 'Navn (A–Å)']
+];
+
+function sortBarHtml(antal, valgt){
+  return `<div class="sort-bar">
+      <p class="sort-count" aria-live="polite">${antal} ${antal === 1 ? 'bilplejer' : 'bilplejere'}</p>
+      <label class="sort-field"><span>Sorter efter</span>
+        <select class="sort-select" aria-label="Sorter bilplejere efter">
+          ${SORT_VALG.map(([v, t]) => `<option value="${v}"${v === valgt ? ' selected' : ''}>${t}</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <p class="sort-hint" hidden>Skriv din by eller dit postnummer i søgningen ovenfor, så kan vi vise de nærmeste først.</p>`;
+}
+
+function sorterBilplejere(list, valg){
+  const felt = (s, camel, snake) => s[camel] ?? s[snake];
+  const niveau = s => Number(felt(s, 'priceLevel', 'price_level')) || null;
+  // Anmeldelser: gennemsnit vægtet efter antal, så 5,0 af 1 anmeldelse ikke slår 4,9 af 200.
+  const anmScore = s => {
+    const r = parseFloat(felt(s, 'reviewRating', 'review_rating'));
+    const n = Number(felt(s, 'reviewCount', 'review_count')) || 0;
+    if (!r || !n || felt(s, 'reviewVisible', 'review_visible') === false) return null;
+    return (r * n + 4 * 5) / (n + 5);
+  };
+  const navn = (a, b) => a.name.localeCompare(b.name, 'da');
+  // Tomme værdier (ingen anmeldelser/intet prisniveau/ukendt afstand) havner altid sidst.
+  const tal = (va, vb, op) => (va == null) - (vb == null) || (va == null ? 0 : op * (va - vb));
+  const ads = list.filter(s => s._ad);
+  const rest = list.filter(s => !s._ad);
+  const cmp = {
+    afstand: (a, b) => tal(a._distanceKm, b._distanceKm, 1) || navn(a, b),
+    anmeldelser: (a, b) => tal(anmScore(a), anmScore(b), -1) || navn(a, b),
+    'pris-lav': (a, b) => tal(niveau(a), niveau(b), 1) || navn(a, b),
+    'pris-hoej': (a, b) => tal(niveau(a), niveau(b), -1) || navn(a, b),
+    navn
+  }[valg];
+  return cmp ? ads.concat([...rest].sort(cmp)) : list;
+}

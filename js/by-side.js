@@ -81,7 +81,7 @@ async function loadCity(){
   // Faste bysider angiver selv deres referencepunkt ("centrum" eller områdets midte).
   const distanceFrom = content.dataset.fra || originName;
   const fallbackIcon = '<div class="card-media-fallback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6"/><path d="M20 20l-5.5-5.5"/></svg></div>';
-  const cards = list.map((s, i) => `
+  const kortHtml = (liste) => liste.map((s, i) => `
     <div class="card${s._ad ? ' card-ad' : ''}" style="animation-delay:${Math.min(i, 8) * 40}ms">
       ${s.profile_url ? `<a class="card-link-overlay" href="/${s.profile_url}" aria-label="Se profil for ${s.name}"></a>` : ''}
       ${(s.card_image_url || s.hero_image_url) ? `<img class="card-media" src="${fbBillede(s.card_image_url || s.hero_image_url, 160)}" alt="" width="72" height="72" loading="lazy" decoding="async">` : fallbackIcon}
@@ -107,11 +107,22 @@ async function loadCity(){
     </div>
   `).join('');
 
-  if (staticPage) { content.innerHTML = `<div class="results">${cards}</div>`; return; }
-  content.innerHTML = `
+  // "Sorter efter" over listen (kun når der er mere end én at vælge imellem).
+  const visSortering = list.length > 1;
+  const listeHtml = `${visSortering ? `<div class="by-sort">${sortBarHtml(list.length, 'anbefalet')}</div>` : ''}<div class="results">${kortHtml(list)}</div>`;
+  if (staticPage) {
+    content.innerHTML = listeHtml;
+  } else {
+    content.innerHTML = `
     <h1>Bilpleje i ${cityName}</h1>
     <p class="intro">Find og sammenlign bilplejere i ${cityName}. Gratis at søge, og du kontakter bilplejeren direkte.</p>
-    <div class="results">${cards}</div>
+    ${listeHtml}
   `;
+  }
+  const select = content.querySelector('.sort-select');
+  if (select) select.addEventListener('change', () => {
+    content.querySelector('.results').innerHTML = kortHtml(sorterBilplejere(list, select.value));
+    if (typeof gtag === 'function') gtag('event', 'sortering', { valg: select.value });
+  });
 }
 loadCity();

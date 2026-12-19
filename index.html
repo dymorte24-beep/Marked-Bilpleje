@@ -139,6 +139,7 @@
 
 <section class="search" id="search">
   <div class="wrap">
+    <div id="sortBar"></div>
     <div class="results" id="resultsGrid"><!--LISTE-START-->
     <div class="card">
       <a class="card-link-overlay" href="/bilpleje/aabybro/aabybro-bilpleje/" aria-label="Se profil for Aabybro Bilpleje"></a>
@@ -699,34 +700,6 @@
 <footer>
   <a href="privatlivspolitik.html">Privatlivspolitik</a> · <a href="/guide/">Guides til bilpleje</a> · <a href="/behandlinger/">Behandlinger forklaret</a> · <a href="/bilpleje/odense/">Bilpleje på Fyn</a> · <a href="/leasing/">Aflevering af leasingbil</a> · FindBilplejere.dk v/ Daniel · <a href="mailto:kontakt@findbilplejere.dk">kontakt@findbilplejere.dk</a>
 </footer>
-
-<div class="modal-overlay" id="wizardModal" onclick="if(event.target===this) skipWizard()">
-  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Hjælp til at finde en bilplejer">
-    <button type="button" class="modal-close" onclick="skipWizard()" aria-label="Luk">&times;</button>
-
-    <div class="wizard-step" id="wizardStep1">
-      <p class="wizard-progress">Trin 1 af 3</p>
-      <h3>Hvor skal du bruge en bilplejer?</h3>
-      <input type="text" id="wizardCity" class="wizard-input" placeholder="By eller postnummer" aria-label="By eller postnummer" autocomplete="address-level2">
-      <button class="btn-primary" style="width:100%; margin-top:14px;" onclick="wizardStep1Next()">Næste</button>
-      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
-    </div>
-
-    <div class="wizard-step" id="wizardStep2" style="display:none;">
-      <p class="wizard-progress">Trin 2 af 3</p>
-      <h3>Hvad skal du have lavet?</h3>
-      <div class="wizard-options" id="wizardServiceOptions"></div>
-      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
-    </div>
-
-    <div class="wizard-step" id="wizardStep3" style="display:none;">
-      <p class="wizard-progress">Trin 3 af 3</p>
-      <h3>Hvad er vigtigst for dig?</h3>
-      <div class="wizard-options" id="wizardPriorityOptions"></div>
-      <p class="wizard-skip" role="button" tabindex="0" onclick="skipWizard()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();skipWizard()}">Spring over</p>
-    </div>
-  </div>
-</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="js/geo.js"></script>
