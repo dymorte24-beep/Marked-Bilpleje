@@ -134,6 +134,11 @@
   "udgivet": "2026-11-19",
   "ændret": "2026-12-14"
  },
+ "/bilpleje/fyn/": {
+  "hash": "d6d1c22e51a8cb74",
+  "udgivet": "2026-12-19",
+  "ændret": "2026-12-19"
+ },
  "/bilpleje/haderslev/": {
   "hash": "5d55db698d8853b5",
   "udgivet": "2026-11-19",
@@ -240,7 +245,7 @@
   "ændret": "2026-12-17"
  },
  "/bilpleje/nordfyn/": {
-  "hash": "4566d10704051e6d",
+  "hash": "f10875a5f9b32181",
   "udgivet": "2026-11-19",
   "ændret": "2026-12-19"
  },
@@ -255,7 +260,7 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/odense/": {
-  "hash": "84f8aebf65d16aaa",
+  "hash": "4dfb244078c63282",
   "udgivet": "2026-11-19",
   "ændret": "2026-12-19"
  },
@@ -280,12 +285,12 @@
   "ændret": "2026-12-19"
  },
  "/bilpleje/ostfyn/": {
-  "hash": "8d436ab7b181f5cb",
+  "hash": "9d03b75738b2a5eb",
   "udgivet": "2026-11-19",
   "ændret": "2026-12-19"
  },
  "/bilpleje/ringe/": {
-  "hash": "3bd9d60fc62fa5f6",
+  "hash": "713bfd12d19b9bb9",
   "udgivet": "2026-11-19",
   "ændret": "2026-12-19"
  },
@@ -295,7 +300,7 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/svendborg/": {
-  "hash": "32ad6fcfbdd56073",
+  "hash": "20b93235b2e8fa9b",
   "udgivet": "2026-11-19",
   "ændret": "2026-12-19"
  },
@@ -310,7 +315,7 @@
   "ændret": "2026-12-19"
  },
  "/bilpleje/vestfyn/": {
-  "hash": "942a66321dd1d5b1",
+  "hash": "09840510d946143c",
   "udgivet": "2026-11-20",
   "ændret": "2026-12-19"
  },
@@ -394,10 +399,30 @@
   "udgivet": "2026-11-19",
   "ændret": "2026-12-14"
  },
+ "/keramisk-coating/fyn/": {
+  "hash": "8a8d0315e24065cf",
+  "udgivet": "2026-12-19",
+  "ændret": "2026-12-19"
+ },
  "/leasing/": {
   "hash": "e1c675e62302712d",
   "udgivet": "2026-11-28",
   "ændret": "2026-12-14"
+ },
+ "/polering-af-bil/fyn/": {
+  "hash": "fdc0dc052eed049e",
+  "udgivet": "2026-12-19",
+  "ændret": "2026-12-19"
+ },
+ "/rengoering-af-bil/fyn/": {
+  "hash": "e8288e909400d992",
+  "udgivet": "2026-12-19",
+  "ændret": "2026-12-19"
+ },
+ "/rengoering-af-bil/odense/": {
+  "hash": "815ea1f24574fd4e",
+  "udgivet": "2026-12-19",
+  "ændret": "2026-12-19"
  },
  "/tips": {
   "hash": "c60f2747d141a006",
