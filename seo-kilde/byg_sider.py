@@ -583,6 +583,7 @@ def byg_by(key):
         + sektioner
         + f"    <h2>Ofte stillede spørgsmål om bilpleje og rengøring af bil {esc(i_navn(b))}</h2>\n    {faq}\n\n"
         + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(b.get("guides", [g["slug"] for g in GUIDES][:3])) + "\n\n"
+        + (("    <h2>Find efter behandling</h2>\n    " + ydelse_links() + "\n\n") if key in FYN_BYER_ORDEN else "")
         + (("    <h2>Bilpleje og rengøring af bil i andre byer på Fyn</h2>\n    " + by_links(key)) if key in FYN_BYER_ORDEN
            else ("    <h2>Bilpleje i nærheden</h2>\n    " + nabo_links(key)))
         + "\n\n"
@@ -607,10 +608,24 @@ def _sproglig_liste(navne):
     return navne[0] if len(navne) == 1 else ", ".join(navne[:-1]) + " og " + navne[-1]
 
 
+def ydelse_url(y):
+    return f"/{y['slug']}/{y.get('by') or y['omraade']}/"
+
+
+def ydelse_links(udelad=None):
+    """Links mellem søgesiderne (og fra Fyns bysider), så Google finder dem."""
+    out = [f'<a href="{ydelse_url(y)}">{esc(y["h1"])}</a>' for y in YDELSESSIDER if ydelse_url(y) != udelad]
+    return '<div class="related-links">\n      ' + "\n      ".join(out) + "\n    </div>"
+
+
 def byg_ydelse(y):
-    url = f"/{y['slug']}/{y['omraade']}/"
+    url = ydelse_url(y)
     navn_omr = f"{y['praep']} {y['omraade_navn']}"
-    valgt = sorted([s for s in butikker() if landsdel(s["_geo"]["nr"]) == y["omraade"] and _har(s, y["kraever"]) and not s.get("kun_erhverv")],
+    def i_omraade(s):
+        if y.get("by"):  # én byside: bilplejere hvis profil ligger under den by
+            return (s.get("profile_url") or "").split("/")[1:2] == [y["by"]]
+        return landsdel(s["_geo"]["nr"]) == y["omraade"]
+    valgt = sorted([s for s in butikker() if i_omraade(s) and (not y["kraever"] or _har(s, y["kraever"])) and not s.get("kun_erhverv")],
                    key=lambda s: (not komplet(s), -(basis(s).get("review_count") or 0), s["name"].lower()))
     if not valgt:
         print("ingen bilplejere til", url, "– springer over")
@@ -660,15 +675,17 @@ def byg_ydelse(y):
                   f'    <div class="seo-text">\n      <ul>\n{by_html}      </ul>\n    </div>\n\n') if by_html else ""
 
     # FAQ med svar ud fra de rigtige bilplejere
-    indv = [s["name"] for s in valgt if _har(s, ["indvendig"])]
     mobil = [f'{s["name"]} ({s.get("city") or ""})' for s in valgt if er_mobil(s)]
-    udfyld = {
-        "indvendig": (f"{_sproglig_liste(indv)} laver indvendig rengøring af bil {navn_omr}." if indv
-                      else f"Der er endnu ingen bilplejer {navn_omr}, der har oplyst indvendig rengøring."),
-        "mobil": (f"Ja. {_sproglig_liste(mobil)} kommer ud til dig. De andre bilplejere tager imod bilen på deres adresse." if mobil
-                  else "De fleste bilplejere tager imod bilen på deres adresse. Spørg bilplejeren, om de kan komme ud til dig."),
-    }
-    faq_liste = [(q, a.format(**udfyld)) for q, a in y["faq"]]
+
+    def udfyld(tekst):
+        def har(m):
+            navne = [s["name"] for s in valgt if _har(s, [m.group(1)])]
+            return _sproglig_liste(navne) if navne else "Ingen af bilplejerne her"
+        tekst = re.sub(r"\{har:([^}]+)\}", har, tekst)
+        return tekst.replace("{mobil}", (
+            f"Ja. {_sproglig_liste(mobil)} kommer ud til dig. De andre bilplejere tager imod bilen på deres adresse." if mobil
+            else "De fleste bilplejere tager imod bilen på deres adresse. Spørg bilplejeren, om de kan komme ud til dig."))
+    faq_liste = [(q, udfyld(a)) for q, a in y["faq"]]
     faq_schema, faq = faq_html(faq_liste)
 
     liste_schema = {
@@ -693,10 +710,11 @@ def byg_ydelse(y):
         + sektioner
         + f"    <h2>Ofte stillede spørgsmål om {esc(y['kort'].lower())} {esc(navn_omr)}</h2>\n    {faq}\n\n"
         + "    <h2>Gode råd før du bestiller</h2>\n    " + guide_links(y["guides"]) + "\n\n"
+        + "    <h2>Find også</h2>\n    " + ydelse_links(udelad=url) + "\n\n"
         + f'    <p class="seo-cta">Laver du {esc(y["kort"].lower())} {esc(navn_omr)}? <a href="/#shops">Bliv listet gratis på FindBilplejere.dk</a>.</p>\n'
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )
-    skriv(f"{y['slug']}/{y['omraade']}/index.html", side)
+    skriv(url.strip("/") + "/index.html", side)
     return url
 
 
@@ -1176,8 +1194,7 @@ def byg_sitemap():
     urls = ["/", "/tips", "/leasing/", "/guide/", "/behandlinger/"]
     urls += [f"/guide/{g['slug']}/" for g in GUIDES]
     urls += [f"/bilpleje/{k}/" for k in FYN_BYER_ORDEN + ANDRE_BYER_ORDEN]
-    urls += [f"/{y['slug']}/{y['omraade']}/" for y in YDELSESSIDER
-             if os.path.exists(os.path.join(ROD, y["slug"], y["omraade"], "index.html"))]
+    urls += [ydelse_url(y) for y in YDELSESSIDER if os.path.exists(url_til_fil(ydelse_url(y)))]
     pf = os.path.join(ROD, "seo-kilde", "profiler.json")
     if os.path.exists(pf):
         urls += list(json.load(open(pf, encoding="utf-8")))
