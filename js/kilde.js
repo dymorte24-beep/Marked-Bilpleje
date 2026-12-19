@@ -33,6 +33,17 @@
     var now = find();
     // Første side i besøget bestemmer kilden. En ny annonce-/kampagnelink overskriver dog.
     if (!cur || (now !== 'Direkte' && now !== cur && /[?&](gclid|gbraid|wbraid|utm_source)=/.test(location.search))) sessionStorage.setItem(KEY, now);
+    // Tæl ét besøg pr. session fra Google (gratis søgning eller annonce), så "Besøg fra Google i dag"
+    // kan vises i Statistik-fanen. Gemmes i soegninger med ydelse 'google-besoeg' og by = landingssiden.
+    if (!cur && (now === 'Google' || now === 'Google-annonce') && !sessionStorage.getItem('fb_google_besoeg')) {
+      sessionStorage.setItem('fb_google_besoeg', '1');
+      var k = 'sb_publishable_iG0iWu8szH_7-uwErdxN9g_pE9YGFWd';
+      fetch('https://xeosltdpvkcaudiijtge.supabase.co/rest/v1/soegninger', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ by: location.pathname, ydelse: now === 'Google' ? 'google-besoeg' : 'google-annonce-besoeg' })
+      }).catch(function(){});
+    }
   } catch (e) {}
   window.fbKilde = function(){ try { return sessionStorage.getItem(KEY) || 'Direkte'; } catch (e) { return null; } };
 })();
