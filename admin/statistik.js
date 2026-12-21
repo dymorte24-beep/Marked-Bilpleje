@@ -385,7 +385,11 @@ document.querySelectorAll('.st-segbtn').forEach(b => {
   b.onclick = () => {
     gran = b.dataset.gran; localStorage.setItem('statGran', gran);
     document.querySelectorAll('.st-segbtn').forEach(x => x.classList.toggle('on', x === b));
-    tlView = null; tlAnchor = null; loadStatistik();
+    // Dage = alle dage i denne måned · Uger = denne uge · Måneder = hele denne måned som ét felt
+    const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    if (gran === 'uge') { const [y, w] = isoWeek(t0), s = weekMonday(y, w); pick = { start:s, end:addDays(s, 7) }; }
+    else pick = { start:new Date(now.getFullYear(), now.getMonth(), 1), end:new Date(now.getFullYear(), now.getMonth() + 1, 1) };
+    setChip(null); tlView = null; tlAnchor = null; loadStatistik();
   };
 });
 
