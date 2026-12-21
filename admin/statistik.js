@@ -389,14 +389,16 @@ document.querySelectorAll('.st-segbtn').forEach(b => {
     const now = new Date(), t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     if (gran === 'uge') { const [y, w] = isoWeek(t0), s = weekMonday(y, w); pick = { start:s, end:addDays(s, 7) }; }
     else pick = { start:new Date(now.getFullYear(), now.getMonth(), 1), end:new Date(now.getFullYear(), now.getMonth() + 1, 1) };
-    setChip(null); tlView = null; tlAnchor = null; loadStatistik();
+    setChip(null); tlRef = null; tlAnchor = null; loadStatistik();
   };
 });
 
-// ---------- Tidslinjen (1, 2, 3 … som i Power BI) ----------
-// Måneder: 1-12 i et år. Uger: uge 1-52/53 i et år. Dage: 1-31 i en måned.
-let tlView = null;   // { y, m } der vises på tidslinjen
-let tlAnchor = null; // første boks, når man trækker
+// ---------- Tidslinjen (store felter + pile, som i Power BI) ----------
+// Viser et udsnit: 10 dage, 5 uger eller 6 måneder. Pilene rykker 5 dage, 2 uger eller 3 måneder ad gangen.
+const TL = { dag:{ show:10, step:5 }, uge:{ show:5, step:2 }, maaned:{ show:6, step:3 } };
+const WD = ['søn','man','tir','ons','tor','fre','lør'];
+let tlRef = null;    // starten af det sidste (højre) felt på tidslinjen
+let tlAnchor = null; // første felt, når man trækker
 function fmtD(d){ return `${d.getDate()}/${d.getMonth() + 1}`; }
 function periodText(){
   const last = addDays(curEnd, -1);
@@ -404,43 +406,48 @@ function periodText(){
   if (+curStart === +last) return `${curStart.getDate()}. ${MONTHS_LONG[curStart.getMonth()]} ${curStart.getFullYear()}`;
   return `${fmtD(curStart)}–${fmtD(last)} ${last.getFullYear()}`;
 }
+function unitStart(d){
+  const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  if (gran === 'uge') return addDays(x, -((x.getDay() || 7) - 1));
+  if (gran === 'maaned') return new Date(x.getFullYear(), x.getMonth(), 1);
+  return x;
+}
+function unitAdd(d, n){
+  if (gran === 'uge') return addDays(d, 7 * n);
+  if (gran === 'maaned') return new Date(d.getFullYear(), d.getMonth() + n, 1);
+  return addDays(d, n);
+}
 function tlItems(){
-  const { y, m } = tlView, items = [];
-  if (gran === 'maaned') for (let i = 1; i <= 12; i++) items.push({ n:i, start:new Date(y, i - 1, 1), end:new Date(y, i, 1), title:`${MONTHS_LONG[i - 1]} ${y}` });
-  else if (gran === 'uge') {
-    const weeks = isoWeek(new Date(y, 11, 28))[1];
-    for (let i = 1; i <= weeks; i++) { const s = weekMonday(y, i); items.push({ n:i, start:s, end:addDays(s, 7), title:`Uge ${i} · ${fmtD(s)}–${fmtD(addDays(s, 6))} ${addDays(s, 6).getFullYear()}` }); }
-  } else {
-    const dim = new Date(y, m + 1, 0).getDate();
-    for (let i = 1; i <= dim; i++) { const s = new Date(y, m, i); items.push({ n:i, start:s, end:addDays(s, 1), title:`${i}. ${MONTHS_LONG[m]} ${y}` }); }
+  const items = [];
+  for (let k = TL[gran].show - 1; k >= 0; k--) {
+    const s = unitAdd(tlRef, -k), e = unitAdd(s, 1), l = addDays(e, -1);
+    if (gran === 'dag') items.push({ start:s, end:e, big:String(s.getDate()), small:WD[s.getDay()].slice(0, 2), title:`${WD[s.getDay()]} ${s.getDate()}. ${MONTHS_LONG[s.getMonth()]} ${s.getFullYear()}` });
+    else if (gran === 'uge') { const w = isoWeek(s)[1]; items.push({ start:s, end:e, top:'uge', big:String(w), small:fmtD(s), title:`Uge ${w} · ${fmtD(s)}–${fmtD(l)} ${l.getFullYear()}` }); }
+    else items.push({ start:s, end:e, big:MONTHS[s.getMonth()], small:String(s.getFullYear()), title:`${MONTHS_LONG[s.getMonth()]} ${s.getFullYear()}` });
   }
   return items;
 }
 function renderTimeline(){
   const strip = document.getElementById('tlStrip'); if (!strip) return;
   const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (!tlView) { const ref = addDays(curEnd, -1); tlView = { y:ref.getFullYear(), m:ref.getMonth() }; if (gran === 'uge') tlView.y = isoWeek(ref)[0]; }
+  const maxRef = unitStart(today0);
+  if (!tlRef) { const last = addDays(curEnd, -1); tlRef = unitStart(last > today0 ? today0 : last); }
+  if (tlRef > maxRef) tlRef = maxRef;
   const items = tlItems();
-  document.getElementById('tlTitle').textContent = gran === 'dag' ? `${MONTHS_LONG[tlView.m]} ${tlView.y}` : String(tlView.y);
-  document.getElementById('tlNext').disabled = gran === 'dag' ? (tlView.y > now.getFullYear() || tlView.y === now.getFullYear() && tlView.m >= now.getMonth()) : tlView.y >= now.getFullYear();
+  const f = items[0].start, l = addDays(items[items.length - 1].end, -1);
+  document.getElementById('tlTitle').textContent = gran === 'maaned' ? `${MONTHS[f.getMonth()]} ${f.getFullYear()} – ${MONTHS[l.getMonth()]} ${l.getFullYear()}` : `${fmtD(f)} – ${fmtD(l)} ${l.getFullYear()}`;
+  document.getElementById('tlNext').disabled = +tlRef >= +maxRef;
   document.getElementById('tlSel').textContent = 'Valgt: ' + periodText();
-  const every = Math.max(1, Math.ceil(20 / Math.max(1, (strip.clientWidth || 600) / items.length)));
   strip.innerHTML = items.map((it, i) => {
-    const fut = it.start > today0;
     const on = curStart && it.start < curEnd && it.end > curStart;
     const isToday = it.start <= today0 && it.end > today0;
-    const showNum = i % every === 0 || isToday || on && every > 1 && (i === 0 || !(items[i - 1].start < curEnd && items[i - 1].end > curStart));
-    return `<div class="tl-box${on ? ' on' : ''}${fut ? ' fut' : ''}${isToday ? ' today' : ''}" data-i="${i}" title="${it.title}"><div class="tl-num">${showNum ? it.n : ''}</div><div class="tl-cell"></div></div>`;
+    return `<div class="tl-box${on ? ' on' : ''}${isToday ? ' today' : ''}" data-i="${i}" title="${it.title}">${it.top ? `<small>${it.top}</small>` : ''}<b>${it.big}</b><small>${it.small}</small></div>`;
   }).join('');
   strip._items = items;
 }
 (function initTimeline(){
   const strip = document.getElementById('tlStrip'); if (!strip) return;
-  const nav = dir => {
-    if (gran === 'dag') { const d = new Date(tlView.y, tlView.m + dir, 1); tlView = { y:d.getFullYear(), m:d.getMonth() }; }
-    else tlView.y += dir;
-    renderTimeline();
-  };
+  const nav = dir => { tlRef = unitAdd(tlRef, dir * TL[gran].step); renderTimeline(); };
   document.getElementById('tlPrev').onclick = () => nav(-1);
   document.getElementById('tlNext').onclick = () => nav(1);
   let dragging = false, a = null, b = null;

@@ -73,22 +73,20 @@
   .st-segbtn + .st-segbtn{border-left:1px solid var(--chrome-line);}
   .st-segbtn.on{background:var(--gold); color:#fff;}
   .st-timeline{background:#fff; border:1px solid var(--st-line); border-radius:12px; padding:10px 12px 8px; margin:8px 0 4px;}
-  .tl-head{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:6px;}
-  .tl-nav{background:none; border:1px solid var(--chrome-line); border-radius:6px; width:28px; height:26px; font-size:16px; line-height:1; color:var(--navy); cursor:pointer;}
-  .tl-nav:disabled{opacity:.35; cursor:default;}
-  .tl-title{font-weight:700; color:var(--navy); font-size:14px; min-width:110px; text-align:center;}
+  .tl-head{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; margin-bottom:8px;}
+  .tl-title{font-weight:700; color:var(--navy); font-size:14px;}
   .tl-sel{margin-left:auto; font-size:12px; color:var(--st-muted);}
-  .tl-strip{display:flex; touch-action:none; user-select:none; -webkit-user-select:none;}
-  .tl-box{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; cursor:pointer;}
-  .tl-num{font-size:10px; color:var(--st-muted); height:14px; line-height:14px; overflow:visible; white-space:nowrap;}
-  .tl-cell{width:100%; height:22px; border:1px solid #9AA0AA; border-left-width:0; background:#fff;}
-  .tl-box:first-child .tl-cell{border-left-width:1px; border-radius:4px 0 0 4px;}
-  .tl-box:last-child .tl-cell{border-radius:0 4px 4px 0;}
-  .tl-box:hover .tl-cell{background:#EEF2F8;}
-  .tl-box.on .tl-cell{background:#8DB8E8; border-color:#5B8FCB;}
-  .tl-box.on .tl-num{color:var(--navy); font-weight:700;}
-  .tl-box.fut{cursor:default;} .tl-box.fut .tl-cell{background:#F4F4F2; border-color:#D5D5D0;} .tl-box.fut .tl-num{color:#C4C4C0;}
-  .tl-box.today .tl-num{color:var(--gold-dark, #8a6a34); font-weight:700;}
+  .tl-row{display:flex; align-items:stretch; gap:8px;}
+  .tl-nav{flex:0 0 44px; background:var(--navy); border:none; border-radius:10px; font-size:26px; line-height:1; color:#fff; cursor:pointer; font-family:inherit;}
+  .tl-nav:disabled{background:#D5D5D0; cursor:default;}
+  .tl-strip{flex:1; min-width:0; display:flex; gap:6px; touch-action:none; user-select:none; -webkit-user-select:none;}
+  .tl-box{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-height:58px; padding:6px 2px; border:1.5px solid #C9CDD4; border-radius:10px; background:#fff; cursor:pointer; text-align:center;}
+  .tl-box b{font-family:Oswald, sans-serif; font-size:20px; font-weight:600; color:var(--navy); line-height:1.1; white-space:nowrap;}
+  .tl-box small{font-size:11px; color:var(--st-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%;}
+  .tl-box:hover{border-color:#8DB8E8;}
+  .tl-box.on{background:#DCEBFB; border-color:#5B8FCB;}
+  .tl-box.today{box-shadow:inset 0 -3px 0 var(--gold);}
+  @media (max-width:600px){ .tl-nav{flex-basis:34px;} .tl-strip{gap:3px;} .tl-box{min-height:52px; border-radius:8px;} .tl-box b{font-size:16px;} .tl-box small{font-size:9px;} }
   .tl-help{font-size:11px; color:var(--st-muted); margin-top:5px;}
   .st-updated{font-size:12px; color:var(--st-muted); margin:6px 0 14px;}
   .st-tiles{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; margin-bottom:8px;}
@@ -314,13 +312,15 @@
     </div>
     <div class="st-timeline">
       <div class="tl-head">
-        <button class="tl-nav" id="tlPrev" aria-label="Forrige">‹</button>
         <span class="tl-title" id="tlTitle"></span>
-        <button class="tl-nav" id="tlNext" aria-label="Næste">›</button>
         <span class="tl-sel" id="tlSel"></span>
       </div>
-      <div class="tl-strip" id="tlStrip"></div>
-      <div class="tl-help">Tryk på et tal for at vælge den periode. Træk hen over flere for at vælge et stykke.</div>
+      <div class="tl-row">
+        <button class="tl-nav" id="tlPrev" aria-label="Tilbage">‹</button>
+        <div class="tl-strip" id="tlStrip"></div>
+        <button class="tl-nav" id="tlNext" aria-label="Frem">›</button>
+      </div>
+      <div class="tl-help">Tryk på et felt for at se det. Træk hen over flere felter for at vælge et stykke. Pilene rykker til siden.</div>
     </div>
     <p class="st-updated" id="stUpdated">Henter tal…</p>
     <div class="st-tiles" id="tiles"></div>
