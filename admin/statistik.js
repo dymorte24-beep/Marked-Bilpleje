@@ -2,8 +2,15 @@
 // TikTok-tallene fyldes i tiktok_dag/tiktok_videoer af en daglig planlagt opgave (Metricool -> Supabase).
 // Google-tallene fyldes i google_dag/google_soegeord af en daglig planlagt opgave (Search Console via Windsor.ai -> Supabase).
 // Google Ads-tallene fyldes i google_ads_dag/google_ads_soegeord af samme opgave (Google Ads via Windsor.ai -> Supabase).
-let days = 30;
+let days = 30;          // længden på den valgte periode (i dage)
 let statLoaded = false;
+// Valgt periode: enten "de sidste X dage" (chips) eller et udsnit valgt på tidslinjen.
+let pick = null;        // { start:Date, end:Date (ikke medregnet) } fra tidslinjen, ellers null
+let gran = localStorage.getItem('statGran') || 'dag'; // dag | uge | maaned: tidslinje + søjler
+let curStart, curEnd;   // den periode, der vises nu (end er ikke medregnet)
+const inCur = d => { const x = new Date(d); return x >= curStart && x < curEnd; };
+const MONTHS = ['jan','feb','mar','apr','maj','jun','jul','aug','sep','okt','nov','dec'];
+const MONTHS_LONG = ['januar','februar','marts','april','maj','juni','juli','august','september','oktober','november','december'];
 
 const fmt = n => (n ?? 0).toLocaleString('da-DK');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -28,18 +35,39 @@ function uniqVideos(rows){
 async function fetchAll(table, cols, since){
   let out = [], from = 0;
   while (true) {
-    const { data, error } = await db.from(table).select(cols).gte('created_at', since).order('created_at').range(from, from + 999);
+    const { data, error } = await db.from(table).select(cols).gte('created_at', since).lt('created_at', curEnd.toISOString()).order('created_at').range(from, from + 999);
     if (error) throw error;
     out = out.concat(data); if (data.length < 1000) break; from += 1000;
   }
   return out;
 }
 
-function dayList(n){
-  const list = []; const today = new Date(); today.setHours(12,0,0,0);
-  for (let i = n - 1; i >= 0; i--) list.push(dayKey(new Date(today.getTime() - i * 864e5)));
+function dayList(){
+  const list = [];
+  for (let d = new Date(curStart); d < curEnd; d = addDays(d, 1)) list.push(dayKey(d));
   return list;
 }
+// Lægger dagene sammen til uger eller måneder, når det er valgt.
+function group(points){
+  if (gran === 'dag') return points;
+  const out = [], idx = {};
+  points.forEach(p => {
+    const d = new Date(p.key + 'T12:00:00');
+    let k, label;
+    if (gran === 'uge') { const [y, w] = isoWeek(d); k = y + '-U' + w; label = 'Uge ' + w; }
+    else { k = d.getFullYear() + '-' + d.getMonth(); label = MONTHS[d.getMonth()] + (d.getFullYear() !== new Date().getFullYear() ? ' ' + String(d.getFullYear()).slice(2) : ''); }
+    if (!(k in idx)) { idx[k] = out.length; out.push({ key:p.key, label, value:0 }); }
+    out[idx[k]].value += p.value;
+  });
+  return out;
+}
+function isoWeek(d){
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const wd = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - wd);
+  const y = t.getUTCFullYear();
+  return [y, Math.ceil(((t - Date.UTC(y, 0, 1)) / 864e5 + 1) / 7)];
+}
+function weekMonday(y, w){ const j4 = new Date(y, 0, 4); return addDays(j4, -((j4.getDay() || 7) - 1) + (w - 1) * 7); }
 function perDay(rows, keys, field='created_at'){
   const m = Object.fromEntries(keys.map(k => [k, 0]));
   rows.forEach(r => { const k = dayKey(r[field]); if (k in m) m[k]++; });
@@ -47,7 +75,7 @@ function perDay(rows, keys, field='created_at'){
 }
 function splitPeriods(rows, startCur){
   const cur = [], prev = [];
-  rows.forEach(r => (new Date(r.created_at) >= startCur ? cur : prev).push(r));
+  rows.forEach(r => { const d = new Date(r.created_at); if (d >= curEnd) return; (d >= startCur ? cur : prev).push(r); });
   return { cur, prev };
 }
 // Hvornår vi begyndte at tælle hver ting. Hvis den forrige periode starter før det,
@@ -60,15 +88,28 @@ function delta(cur, prev, from){
     return `Ingen fuld sammenligning endnu (tælles fra ${shortDate(from)})`;
   }
   if (!prev && !cur) return '';
-  if (!prev) return `<span class="st-delta up">nyt</span> ift. forrige ${days} dage`;
+  if (!prev) return `<span class="st-delta up">nyt</span> ift. ${prevLabel()}`;
   const p = Math.round((cur - prev) / prev * 100);
-  return `<span class="st-delta ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</span> ift. forrige ${days} dage`;
+  return `<span class="st-delta ${p >= 0 ? 'up' : 'down'}">${p >= 0 ? '▲' : '▼'} ${Math.abs(p)}%</span> ift. ${prevLabel()}`;
 }
+
+function prevLabel(){ return days === 1 ? 'dagen før' : `de ${days} dage før`; }
+
+// Finder den periode, der skal vises. Fremtidige dage tæller ikke med, så "denne måned"
+// sammenlignes med lige så mange dage lige før.
+function setPeriod(){
+  const tomorrow = new Date(); tomorrow.setHours(0,0,0,0); tomorrow.setDate(tomorrow.getDate() + 1);
+  if (pick) { curStart = new Date(pick.start); curEnd = new Date(Math.min(pick.end, tomorrow)); }
+  else { curEnd = tomorrow; curStart = addDays(tomorrow, -days); }
+  days = Math.max(1, Math.round((curEnd - curStart) / 864e5));
+}
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 
 async function loadStatistik(){
   document.getElementById('stUpdated').textContent = 'Henter tal…';
-  const startCur = new Date(); startCur.setHours(0,0,0,0); startCur.setDate(startCur.getDate() - (days - 1));
-  const startPrev = new Date(startCur.getTime() - days * 864e5);
+  setPeriod(); renderTimeline();
+  const startCur = curStart;
+  const startPrev = addDays(startCur, -days);
   startPrevCur = startPrev;
   const sinceIso = startPrev.toISOString();
   try {
@@ -81,7 +122,7 @@ async function loadStatistik(){
       db.from('tiktok_videoer').select('*').order('udgivet', { ascending:false }).limit(60),
       db.from('google_dag').select('*').gte('dato', dayKey(startPrev)).order('dato'),
       db.from('google_soegeord').select('*').order('visninger', { ascending:false }).limit(15),
-      db.from('tiktok_videoer').select('url, udgivet, visninger, opdateret').gte('udgivet', sinceIso),
+      db.from('tiktok_videoer').select('url, udgivet, visninger, opdateret').gte('udgivet', sinceIso).lt('udgivet', curEnd.toISOString()),
       db.from('google_ads_dag').select('*').gte('dato', dayKey(startPrev)).order('dato'),
       db.from('google_ads_soegeord').select('*').order('visninger', { ascending:false }).limit(60)
     ]);
@@ -94,7 +135,8 @@ async function loadStatistik(){
     const LS = splitPeriods(searches.filter(r => r.ydelse === 'leasing-soeg'), startCur);
     const B = splitPeriods(searches.filter(isByknap), startCur);
     const tk = tkDays.data || [];
-    const tkCur = tk.filter(d => d.dato >= dayKey(startCur)), tkPrev = tk.filter(d => d.dato < dayKey(startCur));
+    const lastKey = dayKey(addDays(curEnd, -1));
+    const tkCur = tk.filter(d => d.dato >= dayKey(startCur) && d.dato <= lastKey), tkPrev = tk.filter(d => d.dato < dayKey(startCur));
     const sum = (a, f) => a.reduce((s, x) => s + (x[f] || 0), 0);
     const lastWith = (a, f) => { for (let i = a.length - 1; i >= 0; i--) if (a[i][f] != null) return a[i][f]; return null; };
 
@@ -102,18 +144,19 @@ async function loadStatistik(){
     const komplet = active.filter(s => s.tier === 'betalt').length;
     const ads = active.filter(s => s.ad_active).length;
     const g = gDays.data || [];
-    const gCur = g.filter(d => d.dato >= dayKey(startCur)), gPrev = g.filter(d => d.dato < dayKey(startCur));
+    const gCur = g.filter(d => d.dato >= dayKey(startCur) && d.dato <= lastKey), gPrev = g.filter(d => d.dato < dayKey(startCur));
     const avgPos = a => { const w = a.filter(d => d.position != null && d.visninger); const v = sum(w, 'visninger'); return v ? w.reduce((s, d) => s + d.position * d.visninger, 0) / v : null; };
     const gPos = avgPos(gCur), gPosPrev = avgPos(gPrev);
     // Metricool giver ikke daglige visninger for TikTok-kontoen (altid 0), men den giver
     // visninger pr. video. Derfor tæller vi visningerne på de videoer, der er lagt op i perioden.
     const tkVids = uniqVideos(tkPeriod.data);
-    const vidCur = tkVids.filter(v => new Date(v.udgivet) >= startCur), vidPrev = tkVids.filter(v => new Date(v.udgivet) < startCur);
+    const vidCur = tkVids.filter(v => inCur(v.udgivet)), vidPrev = tkVids.filter(v => new Date(v.udgivet) < startCur);
     const useVideos = sum(tk, 'visninger') === 0 && tkVids.length > 0;
     const tkViewsCur = useVideos ? sum(vidCur, 'visninger') : sum(tkCur, 'visninger');
     const tkViewsPrev = useVideos ? sum(vidPrev, 'visninger') : sum(tkPrev, 'visninger');
-    const followers = lastWith(tk, 'foelgere');
+    const followers = lastWith(tk.filter(d => d.dato <= dayKey(addDays(curEnd, -1))), 'foelgere');
     const followersPrev = lastWith(tkPrev, 'foelgere');
+
 
     // Besøg fra Google i dag (tælles af js/kilde.js: ét pr. besøg, gratis søgning + annonce)
     const gb = searches.filter(isGoogleBesoeg);
@@ -121,9 +164,9 @@ async function loadStatistik(){
     const gbToday = gb.filter(r => dayKey(r.created_at) === todayKey);
     const gbY = gb.filter(r => dayKey(r.created_at) === yKey).length;
     const gbAd = gbToday.filter(r => r.ydelse === 'google-annonce-besoeg').length;
-    const gbPeriod = gb.filter(r => new Date(r.created_at) >= startCur).length;
+    const gbPeriod = gb.filter(r => inCur(r.created_at)).length;
     const gbTile = { lbl:'Besøg fra Google i dag', val:gbToday.length, accent:true,
-      sub: gb.length ? `I går: ${fmt(gbY)} · sidste ${days} dage: ${fmt(gbPeriod)}${gbAd ? ` · ${gbAd} fra annoncer i dag` : ''}` : `Tælles fra ${shortDate(COUNT_START.googlebesoeg)}` };
+      sub: gb.length ? `I går: ${fmt(gbY)} · valgt periode: ${fmt(gbPeriod)}${gbAd ? ` · ${gbAd} fra annoncer i dag` : ''}` : `Tælles fra ${shortDate(COUNT_START.googlebesoeg)}` };
 
     document.getElementById('tiles').innerHTML = [
       { lbl:'Aktive bilplejere', val:active.length, sub:`${komplet} komplet · ${active.length - komplet} basis · ${ads} annonce${ads === 1 ? '' : 'r'}`, accent:true },
@@ -134,21 +177,21 @@ async function loadStatistik(){
       gbTile,
       { lbl:'Klik fra Google', val:sum(gCur, 'klik'), sub:g.length ? delta(sum(gCur, 'klik'), sum(gPrev, 'klik'), COUNT_START.google) : 'Venter på første tal' },
       { lbl:'Visninger på Google', val:sum(gCur, 'visninger'), sub:g.length ? delta(sum(gCur, 'visninger'), sum(gPrev, 'visninger'), COUNT_START.google) : 'Venter på første tal' },
-      { lbl:'Placering på Google', val:gPos != null ? Math.round(gPos) : '–', sub:gPos != null ? (gPosPrev != null ? `${gPos <= gPosPrev ? '<span class="st-delta up">▲ bedre</span>' : '<span class="st-delta down">▼ dårligere</span>'} end forrige ${days} dage (${Math.round(gPosPrev)})` : 'Gennemsnit. Lavere tal er bedre') : 'Venter på første tal' },
+      { lbl:'Placering på Google', val:gPos != null ? Math.round(gPos) : '–', sub:gPos != null ? (gPosPrev != null ? `${gPos <= gPosPrev ? '<span class="st-delta up">▲ bedre</span>' : '<span class="st-delta down">▼ dårligere</span>'} end ${prevLabel()} (${Math.round(gPosPrev)})` : 'Gennemsnit. Lavere tal er bedre') : 'Venter på første tal' },
       { lbl:'TikTok-visninger', val:tkViewsCur, sub:(tk.length || tkVids.length) ? (useVideos ? `på ${vidCur.length} videoer lagt op i perioden` : delta(tkViewsCur, tkViewsPrev)) : 'Venter på første tal', accent:true },
       { lbl:'TikTok-følgere', val:followers ?? 0, sub:followersPrev != null && followers != null ? `${followers - followersPrev >= 0 ? '+' : ''}${fmt(followers - followersPrev)} i perioden` : 'I alt', accent:true }
     ].map(t => `<div class="st-tile${t.accent ? ' st-accent' : ''}"><div class="st-lbl">${t.lbl}</div><div class="st-val">${typeof t.val === 'number' ? fmt(t.val) : t.val}</div><div class="st-sub">${t.sub || '&nbsp;'}</div></div>`).join('');
 
-    const keys = dayList(days);
-    barChart('chartViews', perDay(V.cur, keys), 'visninger', '#131D2E');
-    barChart('chartClicks', perDay(C.cur, keys), 'klik', '#B68B48');
+    const keys = dayList();
+    barChart('chartViews', group(perDay(V.cur, keys)), 'visninger', '#131D2E');
+    barChart('chartClicks', group(perDay(C.cur, keys)), 'klik', '#B68B48');
     const tkMap = {};
     if (useVideos) vidCur.forEach(v => { const k = dayKey(v.udgivet); tkMap[k] = (tkMap[k] || 0) + (v.visninger || 0); });
     else tkCur.forEach(d => tkMap[d.dato] = d.visninger || 0);
-    barChart('chartTiktok', keys.map(k => ({ key:k, value:tkMap[k] || 0 })), 'visninger', '#131D2E');
+    barChart('chartTiktok', group(keys.map(k => ({ key:k, value:tkMap[k] || 0 }))), 'visninger', '#131D2E');
 
     const gMap = Object.fromEntries(gCur.map(d => [d.dato, d.visninger || 0]));
-    barChart('chartGoogle', keys.map(k => ({ key:k, value:gMap[k] || 0 })), 'visninger', '#B68B48');
+    barChart('chartGoogle', group(keys.map(k => ({ key:k, value:gMap[k] || 0 }))), 'visninger', '#B68B48');
 
     // Bilplejer-tabel
     const vc = {}, cc = {};
@@ -184,7 +227,7 @@ async function loadStatistik(){
     hBars('kildeViewBars', kv, 'Ingen profilvisninger i perioden endnu.', 8);
 
     // Værksted-partnerpilot: besøg på /partner/<navn>/ (fra 16/12)
-    db.from('partner_besog').select('partner, qr, created_at').gte('created_at', startCur.toISOString()).then(({ data }) => {
+    db.from('partner_besog').select('partner, qr, created_at').gte('created_at', startCur.toISOString()).lt('created_at', curEnd.toISOString()).then(({ data }) => {
       const pc = {};
       (data || []).forEach(r => { const k = r.partner + (r.qr ? ' (via QR)' : ' (andet)'); pc[k] = (pc[k] || 0) + 1; });
       hBars('partnerBars', pc, 'Ingen besøg på partnersider i perioden endnu.', 12);
@@ -193,8 +236,8 @@ async function loadStatistik(){
     // Leasing-siden (findbilplejere.dk/leasing)
     const lsNb = await db.from('nyhedsbrev').select('interesser, tilmeldt_at, kilde').eq('kilde', 'leasing');
     const lsTilm = (lsNb.data || []).filter(r => (r.interesser || []).includes('leasing'));
-    const lsTilmCur = lsTilm.filter(r => new Date(r.tilmeldt_at) >= startCur).length;
-    const lsTilmPrev = lsTilm.filter(r => new Date(r.tilmeldt_at) < startCur && new Date(r.tilmeldt_at) >= new Date(startCur.getTime() - (Date.now() - startCur.getTime()))).length;
+    const lsTilmCur = lsTilm.filter(r => inCur(r.tilmeldt_at)).length;
+    const lsTilmPrev = lsTilm.filter(r => new Date(r.tilmeldt_at) < startCur && new Date(r.tilmeldt_at) >= startPrev).length;
     const lpC = C.cur.filter(r => r.kilde === 'Leasing-partner').length, lpCp = C.prev.filter(r => r.kilde === 'Leasing-partner').length;
     const lpV = V.cur.filter(r => r.kilde === 'Leasing-partner').length, lpVp = V.prev.filter(r => r.kilde === 'Leasing-partner').length;
     const lsTiles = document.getElementById('leasingTiles');
@@ -216,7 +259,7 @@ async function loadStatistik(){
 
     // Google-annoncer
     const ad = adDays.data || [];
-    const adCur = ad.filter(d => d.dato >= dayKey(startCur)), adPrev = ad.filter(d => d.dato < dayKey(startCur));
+    const adCur = ad.filter(d => d.dato >= dayKey(startCur) && d.dato <= lastKey), adPrev = ad.filter(d => d.dato < dayKey(startCur));
     const kr = n => (Math.round((n || 0) * 100) / 100).toLocaleString('da-DK', { minimumFractionDigits:0, maximumFractionDigits:2 }) + ' kr.';
     const adKlik = sum(adCur, 'klik'), adKr = sum(adCur, 'forbrug'), adVis = sum(adCur, 'visninger');
     const adKontakt = C.cur.filter(r => r.kilde === 'Google-annonce').length;
@@ -232,8 +275,8 @@ async function loadStatistik(){
     ].map(t => `<div class="st-tile${t.accent ? ' st-accent' : ''}"><div class="st-lbl">${t.lbl}</div><div class="st-val">${typeof t.val === 'number' ? fmt(t.val) : t.val}</div><div class="st-sub">${t.sub || '&nbsp;'}</div></div>`).join('');
     const adK = Object.fromEntries(adCur.map(d => [d.dato, d.klik || 0]));
     const adF = Object.fromEntries(adCur.map(d => [d.dato, Math.round(d.forbrug || 0)]));
-    barChart('chartAdsKlik', keys.map(k => ({ key:k, value:adK[k] || 0 })), 'klik', '#131D2E');
-    barChart('chartAdsKr', keys.map(k => ({ key:k, value:adF[k] || 0 })), 'kr.', '#B68B48');
+    barChart('chartAdsKlik', group(keys.map(k => ({ key:k, value:adK[k] || 0 }))), 'klik', '#131D2E');
+    barChart('chartAdsKr', group(keys.map(k => ({ key:k, value:adF[k] || 0 }))), 'kr.', '#B68B48');
     const adLast = ad.length ? ad.reduce((m, d) => d.opdateret > m ? d.opdateret : m, ad[0].opdateret) : null;
     document.getElementById('adsHint').textContent = adLast
       ? `Hentes automatisk fra Google Ads hver morgen · sidst ${new Date(adLast).toLocaleString('da-DK', { dateStyle:'short', timeStyle:'short' })}`
@@ -266,7 +309,8 @@ async function loadStatistik(){
       `<tr><td><a href="${esc(v.url)}" target="_blank" rel="noopener">${esc((v.beskrivelse || 'Video').slice(0, 60))}</a></td><td class="hide-sm">${v.udgivet ? new Date(v.udgivet).toLocaleDateString('da-DK') : '–'}</td><td class="st-num">${fmt(v.visninger)}</td><td class="st-num">${fmt(v.likes)}</td><td class="st-num hide-sm">${fmt(v.kommentarer)}</td><td class="st-num hide-sm">${fmt(v.delinger)}</td></tr>`
     ).join('') : '<tr><td colspan="6" class="st-empty">Ingen videoer hentet endnu.</td></tr>';
 
-    document.getElementById('stUpdated').textContent = `Opdateret ${new Date().toLocaleString('da-DK', { dateStyle:'short', timeStyle:'short' })} · viser de sidste ${days} dage`;
+    document.getElementById('stUpdated').textContent = `Opdateret ${new Date().toLocaleString('da-DK', { dateStyle:'short', timeStyle:'short' })} · viser ${periodText()}`;
+    document.querySelectorAll('#tab-stat h3').forEach(h => h.textContent = h.textContent.replace(/pr\. (dag|uge|måned)/, 'pr. ' + { dag:'dag', uge:'uge', maaned:'måned' }[gran]));
   } catch (e) {
     console.error(e);
     document.getElementById('stUpdated').textContent = 'Kunne ikke hente tallene. Prøv at trykke Opdater.';
@@ -284,7 +328,7 @@ function barChart(id, data, unit, color){
   const iw = W - padL, ih = H - padB - padT;
   const bw = iw / data.length, gap = Math.min(2, bw * 0.25);
   const y = v => padT + ih - v / top * ih;
-  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${unit} pr. dag">`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${unit} pr. ${{ dag:'dag', uge:'uge', maaned:'måned' }[gran]}">`;
   for (let v = 0; v <= top; v += step) {
     s += `<line x1="${padL}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#EEEDE9' : '#C9C8C2'}" stroke-width="1"/>`;
     s += `<text x="${padL - 6}" y="${y(v) + 4}" font-size="10" fill="#6B7280" text-anchor="end">${fmt(v)}</text>`;
@@ -296,7 +340,7 @@ function barChart(id, data, unit, color){
       const r = Math.min(4, w / 2, h);
       s += `<path d="M${x},${y(0)} V${y(d.value) + r} Q${x},${y(d.value)} ${x + r},${y(d.value)} H${x + w - r} Q${x + w},${y(d.value)} ${x + w},${y(d.value) + r} V${y(0)} Z" fill="${color}"/>`;
     }
-    if (i % every === 0 || i === data.length - 1 && data.length <= 8) s += `<text x="${x + w / 2}" y="${H - 6}" font-size="10" fill="#6B7280" text-anchor="middle">${shortDate(d.key)}</text>`;
+    if (i % every === 0 || i === data.length - 1 && data.length <= 8) s += `<text x="${x + w / 2}" y="${H - 6}" font-size="10" fill="#6B7280" text-anchor="middle">${d.label || shortDate(d.key)}</text>`;
     s += `<rect class="st-hit" data-i="${i}" x="${padL + i * bw}" y="${padT}" width="${bw}" height="${ih}" fill="transparent"/>`;
   });
   s += '</svg><div class="st-tip"></div>';
@@ -309,7 +353,7 @@ function barChart(id, data, unit, color){
   function show(e){
     const d = data[+e.target.dataset.i];
     const sc = svg.getBoundingClientRect().width / W;
-    tip.innerHTML = `${shortDate(d.key)}: <b>${fmt(d.value)}</b> ${unit}`;
+    tip.innerHTML = `${d.label || shortDate(d.key)}: <b>${fmt(d.value)}</b> ${unit}`;
     tip.style.left = ((padL + (+e.target.dataset.i + 0.5) * bw) * sc) + 'px';
     tip.style.top = (y(d.value) * sc) + 'px';
     tip.style.display = 'block';
@@ -332,10 +376,89 @@ function hBars(id, counts, emptyText, limit = 6){
 
 
 // ---------- Faner + periode ----------
+function setChip(b){ document.querySelectorAll('.st-chip[data-days]').forEach(x => x.classList.toggle('on', x === b)); }
 document.querySelectorAll('.st-chip[data-days]').forEach(b => b.onclick = () => {
-  document.querySelectorAll('.st-chip[data-days]').forEach(x => x.classList.toggle('on', x === b));
-  days = +b.dataset.days; loadStatistik();
+  setChip(b); pick = null; days = +b.dataset.days; tlAnchor = null; loadStatistik();
 });
+document.querySelectorAll('.st-segbtn').forEach(b => {
+  b.classList.toggle('on', b.dataset.gran === gran);
+  b.onclick = () => {
+    gran = b.dataset.gran; localStorage.setItem('statGran', gran);
+    document.querySelectorAll('.st-segbtn').forEach(x => x.classList.toggle('on', x === b));
+    tlView = null; tlAnchor = null; loadStatistik();
+  };
+});
+
+// ---------- Tidslinjen (1, 2, 3 … som i Power BI) ----------
+// Måneder: 1-12 i et år. Uger: uge 1-52/53 i et år. Dage: 1-31 i en måned.
+let tlView = null;   // { y, m } der vises på tidslinjen
+let tlAnchor = null; // første boks, når man trækker
+function fmtD(d){ return `${d.getDate()}/${d.getMonth() + 1}`; }
+function periodText(){
+  const last = addDays(curEnd, -1);
+  if (!pick) return `de sidste ${days} dage`;
+  if (+curStart === +last) return `${curStart.getDate()}. ${MONTHS_LONG[curStart.getMonth()]} ${curStart.getFullYear()}`;
+  return `${fmtD(curStart)}–${fmtD(last)} ${last.getFullYear()}`;
+}
+function tlItems(){
+  const { y, m } = tlView, items = [];
+  if (gran === 'maaned') for (let i = 1; i <= 12; i++) items.push({ n:i, start:new Date(y, i - 1, 1), end:new Date(y, i, 1), title:`${MONTHS_LONG[i - 1]} ${y}` });
+  else if (gran === 'uge') {
+    const weeks = isoWeek(new Date(y, 11, 28))[1];
+    for (let i = 1; i <= weeks; i++) { const s = weekMonday(y, i); items.push({ n:i, start:s, end:addDays(s, 7), title:`Uge ${i} · ${fmtD(s)}–${fmtD(addDays(s, 6))} ${addDays(s, 6).getFullYear()}` }); }
+  } else {
+    const dim = new Date(y, m + 1, 0).getDate();
+    for (let i = 1; i <= dim; i++) { const s = new Date(y, m, i); items.push({ n:i, start:s, end:addDays(s, 1), title:`${i}. ${MONTHS_LONG[m]} ${y}` }); }
+  }
+  return items;
+}
+function renderTimeline(){
+  const strip = document.getElementById('tlStrip'); if (!strip) return;
+  const now = new Date(), today0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if (!tlView) { const ref = addDays(curEnd, -1); tlView = { y:ref.getFullYear(), m:ref.getMonth() }; if (gran === 'uge') tlView.y = isoWeek(ref)[0]; }
+  const items = tlItems();
+  document.getElementById('tlTitle').textContent = gran === 'dag' ? `${MONTHS_LONG[tlView.m]} ${tlView.y}` : String(tlView.y);
+  document.getElementById('tlNext').disabled = gran === 'dag' ? (tlView.y > now.getFullYear() || tlView.y === now.getFullYear() && tlView.m >= now.getMonth()) : tlView.y >= now.getFullYear();
+  document.getElementById('tlSel').textContent = 'Valgt: ' + periodText();
+  const every = Math.max(1, Math.ceil(20 / Math.max(1, (strip.clientWidth || 600) / items.length)));
+  strip.innerHTML = items.map((it, i) => {
+    const fut = it.start > today0;
+    const on = curStart && it.start < curEnd && it.end > curStart;
+    const isToday = it.start <= today0 && it.end > today0;
+    const showNum = i % every === 0 || isToday || on && every > 1 && (i === 0 || !(items[i - 1].start < curEnd && items[i - 1].end > curStart));
+    return `<div class="tl-box${on ? ' on' : ''}${fut ? ' fut' : ''}${isToday ? ' today' : ''}" data-i="${i}" title="${it.title}"><div class="tl-num">${showNum ? it.n : ''}</div><div class="tl-cell"></div></div>`;
+  }).join('');
+  strip._items = items;
+}
+(function initTimeline(){
+  const strip = document.getElementById('tlStrip'); if (!strip) return;
+  const nav = dir => {
+    if (gran === 'dag') { const d = new Date(tlView.y, tlView.m + dir, 1); tlView = { y:d.getFullYear(), m:d.getMonth() }; }
+    else tlView.y += dir;
+    renderTimeline();
+  };
+  document.getElementById('tlPrev').onclick = () => nav(-1);
+  document.getElementById('tlNext').onclick = () => nav(1);
+  let dragging = false, a = null, b = null;
+  const boxAt = e => { const el = document.elementFromPoint(e.clientX, e.clientY); const bx = el && el.closest('.tl-box'); return bx && strip.contains(bx) && !bx.classList.contains('fut') ? +bx.dataset.i : null; };
+  const paint = () => strip.querySelectorAll('.tl-box').forEach(x => { const i = +x.dataset.i; x.classList.toggle('on', i >= Math.min(a, b) && i <= Math.max(a, b)); });
+  strip.addEventListener('pointerdown', e => {
+    const i = boxAt(e); if (i == null) return;
+    e.preventDefault();
+    a = e.shiftKey && tlAnchor && tlAnchor.items === strip._items ? tlAnchor.i : i; b = i; dragging = true; paint();
+  });
+  strip.addEventListener('pointermove', e => { if (!dragging) return; const i = boxAt(e); if (i != null && i !== b) { b = i; paint(); } });
+  const finish = () => {
+    if (!dragging) return; dragging = false;
+    const items = strip._items, lo = Math.min(a, b), hi = Math.max(a, b);
+    tlAnchor = { items, i:a };
+    pick = { start:items[lo].start, end:items[hi].end };
+    setChip(null); loadStatistik();
+  };
+  window.addEventListener('pointerup', finish);
+  window.addEventListener('pointercancel', () => { dragging = false; renderTimeline(); });
+  window.addEventListener('resize', () => { if (isStatTab()) renderTimeline(); });
+})();
 function isStatTab(){ return document.getElementById('tab-stat').style.display !== 'none'; }
 function showTab(name){
   document.getElementById('tab-admin').style.display = name === 'stat' ? 'none' : 'block';
