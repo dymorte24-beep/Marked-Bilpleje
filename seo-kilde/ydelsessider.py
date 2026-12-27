@@ -75,10 +75,10 @@ YDELSESSIDER = [
         "kort": "Polering af bil",
         "kraever": ["polering"],
         "kolonner": KOLONNER_LAK,
-        "titel": "Polering af bil på Fyn – find en bilplejer",
-        "beskrivelse": "Find polering af bil på Fyn. Se hvilke bilplejere i Odense og på Sydfyn der polerer bilen, fjerner ridser og mat lak og lægger coating på. Kontakt dem direkte. Gratis.",
-        "h1": "Polering af bil på Fyn",
-        "intro": "Er lakken blevet mat, eller har bilen fine ridser og swirls? En polering kan give den glansen tilbage. Her er bilplejerne på Fyn, der polerer biler, og hvad de ellers tilbyder. Du kontakter dem direkte, og det er gratis.",
+        "titel": "Bilpolering på Fyn – polering af bil",
+        "beskrivelse": "Find bilpolering og polering af bil på Fyn. Se hvilke bilplejere i Odense og på Sydfyn der polerer bilen, fjerner ridser og mat lak og lægger coating på. Kontakt dem direkte. Gratis.",
+        "h1": "Bilpolering og polering af bil på Fyn",
+        "intro": "Er lakken blevet mat, eller har bilen fine ridser og swirls? En bilpolering kan give den glansen tilbage. Her er bilplejerne på Fyn, der polerer biler, og hvad de ellers tilbyder. Du kontakter dem direkte, og det er gratis.",
         "sektioner": [
             ("Hvad gør en polering ved bilen?", """      <p>Ved en <strong>polering af bil</strong> sliber bilplejeren et meget tyndt lag af lakken med en maskine og poleringsmiddel. Så forsvinder fine ridser, swirls og mat lak, og farven bliver dyb og blank igen.</p>
       <p>Mange vælger at få lagt <strong>keramisk coating</strong> eller lakforsegling på bagefter. Det låser glansen fast og gør bilen lettere at holde ren. <a href="/guide/polering-eller-coating/">Læs forskellen på polering og coating</a>.</p>"""),

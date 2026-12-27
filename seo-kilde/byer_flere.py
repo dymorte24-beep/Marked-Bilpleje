@@ -54,17 +54,19 @@ def sider(YDELSER, FAQ_GRATIS):
 
     S["haderslev"] = {
         "navn": "Haderslev",
-        "titel": "Bilpleje i Haderslev – rengøring af bil, polering og coating",
-        "beskrivelse": "Find bilpleje i Haderslev, Vojens og Christiansfeld: rengøring af bil indvendig og udvendig, bilvask, polering og coating. Kontakt bilplejeren direkte. Gratis.",
+        "titel": "Bilpleje i Haderslev – rengøring af bil og keramisk coating",
+        "titel_kort": "Bilpleje Haderslev – rengøring og coating",
+        "beskrivelse": "Find bilpleje i Haderslev, Vojens og Christiansfeld: rengøring af bil indvendig og udvendig, bilvask, polering og keramisk coating. Kontakt bilplejeren direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Haderslev",
         "afstand_fra": ["Haderslev", "Vojens", "Christiansfeld", "Gram"],
         "intro": "Skal bilen gøres ren, poleres eller beskyttes? Her finder du bilplejere i Haderslev og omegn, også hvis du bor i Vojens, Christiansfeld eller Gram. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
-            ("Polering af bil og coating i Haderslev", """      <p>I Haderslev og omegn kører mange på både motorvej og landeveje mellem marker og skov. Det giver fine ridser, mat lak og snavs, der sætter sig hårdt fast. En <strong>polering af bilen</strong> giver lakken glansen tilbage, og en <strong>coating</strong> eller voks bagefter gør bilen meget lettere at holde ren. <a href="/guide/hvad-er-keramisk-coating/">Se hvad keramisk coating er</a>.</p>
+            ("Polering af bil og keramisk coating i Haderslev", """      <p>I Haderslev og omegn kører mange på både motorvej og landeveje mellem marker og skov. Det giver fine ridser, mat lak og snavs, der sætter sig hårdt fast. En <strong>polering af bilen</strong> giver lakken glansen tilbage, og en <strong>keramisk coating</strong> bagefter lægger et hårdt, glat lag på lakken. Så preller snavs og vand af, og bilen bliver meget lettere at holde ren. <a href="/guide/hvad-er-keramisk-coating/">Se hvad keramisk coating er</a>.</p>
       <p>Skal bilen bare være ren, så sig det, når du kontakter bilplejeren. En indvendig rengøring og en udvendig vask er en mindre opgave end en fuld behandling.</p>"""),
             ("Hvad kan en bilplejer i Haderslev hjælpe med?", YDELSER),
         ],
         "faq": faq_std("Haderslev") + [
+            ("Hvem laver keramisk coating i Haderslev?", "Se listen over bilplejere i Haderslev og omegn ovenfor. Står der coating under ydelserne, kan bilplejeren lægge keramisk coating på bilen. Kontakt dem direkte og spørg, hvilken coating de bruger."),
             ("Hvor længe holder en coating?", "Typisk fra et til flere år, afhængigt af produktet, og hvordan bilen bliver vasket bagefter. Spørg bilplejeren, hvor længe deres coating holder."),
             FAQ_GRATIS,
         ],

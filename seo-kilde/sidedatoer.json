@@ -135,14 +135,14 @@
   "ændret": "2026-12-21"
  },
  "/bilpleje/fyn/": {
-  "hash": "d6d1c22e51a8cb74",
+  "hash": "b7573a62384d0706",
   "udgivet": "2026-12-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/haderslev/": {
-  "hash": "5d55db698d8853b5",
+  "hash": "367dfe239da2c668",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/haderslev/aem-bilpleje/": {
   "hash": "a3f4c77b59467c2e",
@@ -245,9 +245,9 @@
   "ændret": "2026-12-21"
  },
  "/bilpleje/nordfyn/": {
-  "hash": "f10875a5f9b32181",
+  "hash": "6a3ced89a6dcc8e3",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/odder/": {
   "hash": "976b03c97d926438",
@@ -260,9 +260,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/odense/": {
-  "hash": "4dfb244078c63282",
+  "hash": "60a35a27e4927644",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/odense/ac-detailing/": {
   "hash": "94379b5d8a77ad3f",
@@ -285,14 +285,14 @@
   "ændret": "2026-12-26"
  },
  "/bilpleje/ostfyn/": {
-  "hash": "9d03b75738b2a5eb",
+  "hash": "56a489e8e2244f6f",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/ringe/": {
-  "hash": "713bfd12d19b9bb9",
+  "hash": "8123eb8405729f60",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/ringe/arslev-bilpleje/": {
   "hash": "c2f16bb706c67354",
@@ -300,9 +300,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/svendborg/": {
-  "hash": "20b93235b2e8fa9b",
+  "hash": "af408bd56adefb3b",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/svendborg/direkte-detailing/": {
   "hash": "5920783dc4220ba8",
@@ -315,9 +315,9 @@
   "ændret": "2026-12-26"
  },
  "/bilpleje/vestfyn/": {
-  "hash": "09840510d946143c",
+  "hash": "44dfedbb1ce67084",
   "udgivet": "2026-11-20",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/bilpleje/vinderup/": {
   "hash": "b1f06ff5a9667faa",
@@ -400,9 +400,9 @@
   "ændret": "2026-12-14"
  },
  "/keramisk-coating/fyn/": {
-  "hash": "8a8d0315e24065cf",
+  "hash": "83d8f5d02265c9eb",
   "udgivet": "2026-12-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/leasing/": {
   "hash": "e1c675e62302712d",
@@ -410,19 +410,19 @@
   "ændret": "2026-12-14"
  },
  "/polering-af-bil/fyn/": {
-  "hash": "fdc0dc052eed049e",
+  "hash": "ce93dc7425b95ef7",
   "udgivet": "2026-12-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/rengoering-af-bil/fyn/": {
-  "hash": "e8288e909400d992",
+  "hash": "f98209279a867d8c",
   "udgivet": "2026-12-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/rengoering-af-bil/odense/": {
-  "hash": "815ea1f24574fd4e",
+  "hash": "4993954b29618379",
   "udgivet": "2026-12-19",
-  "ændret": "2026-12-19"
+  "ændret": "2026-12-27"
  },
  "/tips": {
   "hash": "c60f2747d141a006",
