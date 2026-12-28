@@ -56,7 +56,8 @@ async function loadShops(){
     heroImageUrl: row.hero_image_url,
     cardImageUrl: row.card_image_url,
     coverageAreas: row.coverage_areas,
-    kunErhverv: row.kun_erhverv
+    kunErhverv: row.kun_erhverv,
+    phone: row.phone
   }));
   renderShops();
 }
@@ -99,6 +100,7 @@ function renderShops(list, originName, ads){
         </div>
         <div class="card-actions">
           ${shop.profileUrl ? `<a class="card-see-more" href="${shop.profileUrl}">Se mere</a>` : ''}
+          ${shop.phone ? `<a class="card-call" href="tel:${String(shop.phone).replace(/\s/g, '')}" onclick='trackContact(${JSON.stringify(shop.name).replace(/'/g, "&#39;")}, "phone")'>Ring</a>` : ''}
         </div>
       </div>
     </div>

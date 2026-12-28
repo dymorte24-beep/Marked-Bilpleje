@@ -281,6 +281,17 @@ section.search{
 }
 .card-see-more:hover{background:var(--gold-light);}
 .card-see-more:active{transform:scale(0.97);}
+/* Ring direkte fra kortet: et skridt færre for kunden. Logges som kontaktklik. */
+.card-call{
+  position:relative; z-index:2;
+  display:inline-flex; align-items:center;
+  padding:9px 18px; border-radius:20px;
+  border:1.5px solid var(--navy); background:var(--navy); color:var(--white);
+  font-size:13px; font-weight:700;
+  transition:opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+.card-call:hover{opacity:0.9;}
+.card-call:active{transform:scale(0.97);}
 .pill{
   font-size:11px; padding:3px 9px; border-radius:20px;
   background:var(--fog); color:var(--text-muted);

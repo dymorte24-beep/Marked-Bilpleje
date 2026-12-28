@@ -102,6 +102,7 @@ async function loadCity(){
         </div>
         <div class="card-actions">
           ${s.profile_url ? `<a class="card-see-more" href="/${s.profile_url}">Se mere</a>` : ''}
+          ${s.phone ? `<a class="card-call" href="tel:${String(s.phone).replace(/\s/g, '')}" onclick='trackContact(${JSON.stringify(s.name).replace(/'/g, "&#39;")}, "phone")'>Ring</a>` : ''}
         </div>
       </div>
     </div>
