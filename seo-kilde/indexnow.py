@@ -14,7 +14,7 @@ def fil_til_url(f):
     f = f.strip()
     if f == "index.html":
         return "/"
-    if f.endswith("/index.html") and f.split("/")[0] in ("bilpleje", "guide", "behandlinger", "leasing"):
+    if f.endswith("/index.html") and f.split("/")[0] in ("bilpleje", "guide", "behandlinger", "leasing", "rengoering-af-bil", "polering-af-bil", "keramisk-coating"):
         return "/" + f[: -len("index.html")]
     return None
 

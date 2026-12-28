@@ -75,8 +75,13 @@ function brødkrumme(s, url) {
 }
 
 // Titel på højst 60 tegn og beskrivelse på 140–155 tegn (Martins gennemgang, T11).
+// Anmeldelser vises kun i titel/beskrivelse, når profilen selv viser dem (komplet profil, synlige, mindst 5).
+function anm(s) {
+  return s.tier === 'betalt' && s.review_visible && s.review_count >= 5 && s.review_rating ? s : null;
+}
 function titel(s) {
   const muligheder = [`${s.name} – bilpleje i ${s.city} | FindBilplejere`, `${s.name} i ${s.city} | FindBilplejere`, `${s.name} | FindBilplejere`];
+  if (anm(s)) muligheder.unshift(`${s.name} – anmeldelser og bilpleje i ${s.city} | FindBilplejere`, `${s.name} i ${s.city} – anmeldelser | FindBilplejere`, `${s.name} – anmeldelser | FindBilplejere`);
   return muligheder.find(t => t.length <= 60) || muligheder[2];
 }
 function beskrivelse(s) {
@@ -90,7 +95,9 @@ function beskrivelse(s) {
     ' Kontakt bilplejeren direkte – gratis.',
   ];
   for (let n = Math.min(3, yd.length); n >= 0; n--) {
-    const start = n ? `${s.name} i ${s.city}: ${yd.slice(0, n).join(', ')}.` : `${s.name} er en bilplejer i ${s.city}.`;
+    const a = anm(s);
+    const anmTekst = a ? ` ${String(a.review_rating).replace('.', ',')} af 5 på ${a.review_source || 'Trustpilot'} (${a.review_count} anmeldelser).` : '';
+    const start = (n ? `${s.name} i ${s.city}: ${yd.slice(0, n).join(', ')}.` : `${s.name} er en bilplejer i ${s.city}.`) + anmTekst;
     for (const h of haler) {
       const t = start + h;
       if (t.length >= 140 && t.length <= 155) return t;
