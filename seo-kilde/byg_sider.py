@@ -434,8 +434,14 @@ def kort_html(r, afst_txt=None):
     if s.get("price_level") in PRISNIVEAU:
         tags.append(f'<span class="pill">{prisniveau_html(s["price_level"])} {PRISNIVEAU[s["price_level"]]}</span>')
     dele.append('        <div class="card-tags">' + "".join(tags) + "</div>")
+    knapper = []
     if url:
-        dele.append(f'        <div class="card-actions"><a class="card-see-more" href="{esc(url)}">Se mere</a></div>')
+        knapper.append(f'<a class="card-see-more" href="{esc(url)}">Se mere</a>')
+    tlf = re.sub(r"\s", "", s.get("phone") or "")
+    if tlf:
+        knapper.append(f'<a class="card-call" href="tel:{esc(tlf)}" onclick="trackContact({esc(json.dumps(s["name"]))}, \'phone\')">Ring</a>')
+    if knapper:
+        dele.append('        <div class="card-actions">' + "".join(knapper) + '</div>')
     dele.append("      </div>\n    </div>")
     return "\n".join(dele)
 
@@ -546,6 +552,12 @@ def byg_forside_byer():
         keys.sort(key=lambda k: BYER[k]["navn"].replace("Aa", "Å").translate(str.maketrans("ÆØÅ", "{|}")))  # dansk rækkefølge
         links = "".join(f'<li><a href="/bilpleje/{k}/">Bilpleje {esc(i_navn(BYER[k]))}</a></li>' for k in keys)
         blokke.append(f'<div class="byer-gruppe"><h3>{navne[ld]}</h3><ul>{links}</ul></div>')
+    # Søgesiderne pr. behandling (fx rengøring af bil på Fyn) får også et link herfra,
+    # så Google finder dem hurtigere.
+    ydelse_links = "".join(f'<li><a href="{ydelse_url(y)}">{esc(y["kort"])} {esc(y["praep"])} {esc(y["omraade_navn"])}</a></li>'
+                           for y in YDELSESSIDER)
+    if ydelse_links:
+        blokke.insert(0, f'<div class="byer-gruppe"><h3>Efter behandling</h3><ul>{ydelse_links}</ul></div>')
     html_ = "\n" + "\n".join(blokke) + "\n"
     sti = os.path.join(ROD, "index.html")
     tekst = open(sti, encoding="utf-8").read()

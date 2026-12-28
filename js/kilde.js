@@ -46,4 +46,17 @@
     }
   } catch (e) {}
   window.fbKilde = function(){ try { return sessionStorage.getItem(KEY) || 'Direkte'; } catch (e) { return null; } };
+  // Kontaktklik ("Ring" på kortene) på sider uden js/main.js. main.js har sin egen
+  // trackContact, som erstatter denne, hvor den er indlæst. Logges i butik_klik.
+  window.trackContact = function(shopName, method){
+    try {
+      if (typeof gtag === 'function') gtag('event', 'contact_click', { shop_name: shopName, method: method });
+      var k = 'sb_publishable_iG0iWu8szH_7-uwErdxN9g_pE9YGFWd';
+      fetch('https://xeosltdpvkcaudiijtge.supabase.co/rest/v1/butik_klik', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ butik: shopName, metode: method || null, kilde: window.fbKilde() })
+      }).catch(function(){});
+    } catch (e) {}
+  };
 })();
