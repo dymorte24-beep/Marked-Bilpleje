@@ -105,10 +105,10 @@ YDELSESSIDER = [
         "kort": "Keramisk coating",
         "kraever": ["coating"],
         "kolonner": KOLONNER_LAK,
-        "titel": "Keramisk coating på Fyn – find en bilplejer",
-        "beskrivelse": "Find keramisk coating af bil på Fyn. Se hvilke bilplejere i Odense og på Sydfyn der lægger coating på, og hvad de ellers tilbyder. Kontakt dem direkte. Gratis.",
-        "h1": "Keramisk coating på Fyn",
-        "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne på Fyn, der lægger coating på. Du kontakter dem direkte, og det er gratis.",
+        "titel": "Keramisk coating i Odense og på Fyn",
+        "beskrivelse": "Find keramisk coating af bil i Odense og på Fyn. Se hvilke bilplejere der lægger coating på, og hvad de ellers tilbyder. Kontakt dem direkte. Gratis.",
+        "h1": "Keramisk coating i Odense og på Fyn",
+        "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne i Odense og resten af Fyn, der lægger coating på bilen. Du kontakter dem direkte, og det er gratis.",
         "sektioner": [
             ("Hvad er keramisk coating?", """      <p><strong>Keramisk coating</strong> er en væske, som bilplejeren lægger på lakken, hvor den hærder op til et tyndt, hårdt lag. Vand og snavs har svært ved at sidde fast, så bilen bliver lettere at vaske og holder glansen længere end med voks.</p>
       <p>Før coatingen bliver lakken som regel renset og poleret, så ridser og mat lak ikke bliver låst fast under laget. <a href="/guide/hvad-er-keramisk-coating/">Læs mere om keramisk coating</a>.</p>"""),

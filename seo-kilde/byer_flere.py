@@ -92,9 +92,10 @@ def sider(YDELSER, FAQ_GRATIS):
 
     S["allerod"] = {
         "navn": "Allerød",
-        "titel": "Bilpleje i Allerød – rengøring af bil, polering og coating",
-        "beskrivelse": "Find bilpleje i Allerød, Lynge og Hillerød: rengøring af bil indvendig og udvendig, polering og keramisk coating. Kontakt bilplejeren direkte. Gratis.",
-        "h1": "Bilpleje og rengøring af bil i Allerød",
+        "titel": "Bilpleje i Allerød og Lillerød – rengøring af bil, polering og coating",
+        "titel_kort": "Bilpleje Allerød og Lillerød – rengøring",
+        "beskrivelse": "Find bilpleje i Allerød, Lillerød og Hillerød: rengøring af bil indvendig og udvendig, polering og keramisk coating. Kontakt bilplejeren direkte. Gratis.",
+        "h1": "Bilpleje og rengøring af bil i Allerød og Lillerød",
         "afstand_fra": ["Allerød", "Lynge", "Hillerød", "Farum"],
         "intro": "Skal bilen gøres ren, poleres eller coates? Her finder du bilplejere i Allerød og omegn, også hvis du bor i Lillerød, Blovstrød, Lynge eller Hillerød. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
