@@ -5,9 +5,9 @@
   "ændret": "2026-12-28"
  },
  "/behandlinger/": {
-  "hash": "bedb760bef3c8972",
+  "hash": "a1afa17c11a7875e",
   "udgivet": "2026-12-07",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/aabenraa/": {
   "hash": "cc1ccfbad99ece0f",
@@ -20,9 +20,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/aabybro/": {
-  "hash": "5aaf412bdadfde52",
+  "hash": "b485e48d2e87840d",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/aabybro/aabybro-bilpleje/": {
   "hash": "0a8eadb53d8616aa",
@@ -30,9 +30,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/aalborg/": {
-  "hash": "3556f108b31de840",
+  "hash": "35186b4e9069e189",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/aalborg/mycarcare/": {
   "hash": "f1e59c0b97f55d72",
@@ -40,9 +40,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/aarhus/": {
-  "hash": "ec3f7276265c3ee8",
+  "hash": "a3dc213357066521",
   "udgivet": "2026-11-26",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/aarhus/aarhus-detailing/": {
   "hash": "3efa61cdddaaccd9",
@@ -85,9 +85,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/birkerod/": {
-  "hash": "2420558544de77a6",
+  "hash": "3513ab4f751ccc5d",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/birkerod/carclean-aps/": {
   "hash": "32f6a185733dd4e9",
@@ -125,9 +125,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/farum/": {
-  "hash": "baf1873224dfee85",
+  "hash": "38c667aaa6da5ab5",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/farum/nsj-bilpleje/": {
   "hash": "f345f608f760139a",
@@ -160,9 +160,9 @@
   "ændret": "2026-12-20"
  },
  "/bilpleje/helsingor/": {
-  "hash": "80a9f04b63b7d247",
+  "hash": "5499e4b3a30f46a4",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/helsingor/ch-carcare/": {
   "hash": "0bc3c5633bef8a97",
@@ -185,9 +185,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/holbek/": {
-  "hash": "3d0ce98f29c79c72",
+  "hash": "4de4cda129d1520e",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/holbek/gg-autocare/": {
   "hash": "d971c904edca3d1d",
@@ -210,9 +210,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/kobenhavn/": {
-  "hash": "009681796bc1ed14",
+  "hash": "19b6f319bb0b3a6d",
   "udgivet": "2026-12-11",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/kobenhavn/carbon-dry-wash/": {
   "hash": "73bfda803bf83d30",
@@ -220,9 +220,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/koge/": {
-  "hash": "b178db44d472ccfd",
+  "hash": "0811b78b04eb4127",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/koge/koge-bilpleje-aps/": {
   "hash": "d9c1c63bb9128b94",
@@ -285,9 +285,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/ostfyn/": {
-  "hash": "775779936b825acc",
+  "hash": "7dbe5cb53621d310",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/ringe/": {
   "hash": "9ac868fa8c793e38",
@@ -300,9 +300,9 @@
   "ændret": "2026-12-14"
  },
  "/bilpleje/svendborg/": {
-  "hash": "4bd8f512cafe5b0a",
+  "hash": "2cd202ea1de75c31",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/svendborg/direkte-detailing/": {
   "hash": "efafbbb449067356",
@@ -315,9 +315,9 @@
   "ændret": "2026-12-28"
  },
  "/bilpleje/vestfyn/": {
-  "hash": "152c4665b1e747f2",
+  "hash": "704ac4074ba47ea1",
   "udgivet": "2026-11-20",
-  "ændret": "2026-12-28"
+  "ændret": "2026-12-29"
  },
  "/bilpleje/vinderup/": {
   "hash": "96e3ecdf062ffbb0",
@@ -330,9 +330,9 @@
   "ændret": "2026-12-28"
  },
  "/guide/": {
-  "hash": "72cf7724371c12e9",
+  "hash": "11597aacfc2b3f69",
   "udgivet": "2026-11-19",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-29"
  },
  "/guide/aflevering-af-leasingbil/": {
   "hash": "f9bc6900f476016c",
@@ -375,9 +375,9 @@
   "ændret": "2026-12-14"
  },
  "/guide/hvad-er-solfilm/": {
-  "hash": "8e094995af14057d",
+  "hash": "27f79284088054bf",
   "udgivet": "2026-12-07",
-  "ændret": "2026-12-14"
+  "ændret": "2026-12-29"
  },
  "/guide/klargoering-foer-salg/": {
   "hash": "6303fea48a11fdb7",

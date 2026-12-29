@@ -18,7 +18,7 @@ def sider(YDELSER, FAQ_GRATIS):
     S["aalborg"] = {
         "navn": "Aalborg",
         "titel": "Bilpleje i Aalborg – rengøring af bil, bilvask og polering",
-        "beskrivelse": "Find bilpleje og rengøring af bil i Aalborg og Nordjylland: indvendig rengøring, bilvask, polering og coating. Kontakt lokale bilplejere direkte. Gratis.",
+        "beskrivelse": "Find bilpleje og rengøring af bil i Aalborg, Nørresundby og Nordjylland: indvendig rengøring, bilvask, polering og coating. Kontakt dem direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Aalborg",
         "afstand_fra": ["Aalborg", "Nørresundby", "Svenstrup J", "Hals"],
         "intro": "Skal bilen gøres ren indvendigt eller udvendigt, poleres eller klargøres? Her finder du bilplejere i Aalborg og omegn, også hvis du bor i Nørresundby, Svenstrup eller Gistrup. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
@@ -112,6 +112,7 @@ def sider(YDELSER, FAQ_GRATIS):
     S["farum"] = {
         "navn": "Farum",
         "titel": "Bilpleje i Farum – rengøring af bil, mobil bilvask og indvendig rens",
+        "titel_kort": "Bilpleje Farum og Værløse – rengøring",
         "beskrivelse": "Find bilpleje i Farum, Værløse og Stenløse: rengøring af bil indvendig og udvendig, mobil bilpleje der kommer ud til dig. Kontakt bilplejeren direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Farum",
         "afstand_fra": ["Farum", "Værløse", "Stenløse", "Ballerup"],
@@ -133,7 +134,7 @@ def sider(YDELSER, FAQ_GRATIS):
         "beskrivelse": "Find bilpleje i Helsingør, Espergærde og Humlebæk: rengøring af bil indvendig og udvendig, bilvask, polering og coating. Kontakt bilplejeren direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Helsingør",
         "afstand_fra": ["Helsingør", "Espergærde", "Humlebæk", "Hornbæk"],
-        "intro": "Skal bilen gøres ren, vaskes eller poleres? Her finder du bilplejere i Helsingør og omegn, også hvis du bor i Espergærde, Snekkersten, Humlebæk eller Hornbæk. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
+        "intro": "Skal bilen gøres ren, vaskes eller poleres? Her finder du bilplejere i Helsingør og omegn, også hvis du bor i Espergærde, Snekkersten, Humlebæk, Hornbæk, Kokkedal eller Rungsted. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
             ("Bilvask og rengøring af bil ved Øresund", """      <p>Helsingør ligger helt ud til Øresund, og mange bor tæt på vandet. Den salte luft fra havet sætter sig på lak, fælge og blanke metaldele. En regelmæssig <strong>bilvask</strong> i hånden fjerner saltet, før det gør skade, og en coating eller voks gør det sværere for det at sætte sig fast.</p>
       <p>Flere bilplejere i Nordsjælland er mobile og kommer ud til dig, så du kan få bilen gjort ren både indvendigt og udvendigt uden at køre nogen steder.</p>"""),
@@ -166,10 +167,11 @@ def sider(YDELSER, FAQ_GRATIS):
     S["kobenhavn"] = {
         "navn": "København",
         "titel": "Bilpleje i København – rengøring af bil, mobil bilvask og polering",
-        "beskrivelse": "Find bilpleje i København, Valby, Søborg og Gentofte: rengøring af bil indvendig og udvendig, mobil bilvask og polering. Kontakt bilplejeren direkte. Gratis.",
-        "h1": "Bilpleje og rengøring af bil i København",
+        "titel_kort": "Bilpleje i København, Søborg og Lyngby",
+        "beskrivelse": "Find bilpleje i København, Søborg, Lyngby, Valby og Gentofte: rengøring af bil indvendig og udvendig, mobil bilvask og polering. Kontakt dem direkte. Gratis.",
+        "h1": "Bilpleje og rengøring af bil i København og Søborg",
         "afstand_fra": ["København", "Valby", "Søborg", "Hellerup"],
-        "intro": "Skal bilen gøres ren, men har du ikke selv et sted at vaske den? Her finder du bilplejere i København og omegn, også i Valby, Søborg, Hellerup og Gentofte. Flere kommer ud til dig. Kontakt bilplejeren direkte, gratis.",
+        "intro": "Skal bilen gøres ren, men har du ikke selv et sted at vaske den? Her finder du bilplejere i København og omegn, også i Søborg, Lyngby, Valby, Hellerup og Gentofte. Flere kommer ud til dig. Kontakt bilplejeren direkte, gratis.",
         "sektioner": [
             ("Mobil bilvask og rengøring af bil i København", """      <p>I København holder de fleste biler på gaden eller i en p-kælder, og der er sjældent mulighed for selv at vaske bilen. Derfor er <strong>mobil bilpleje</strong> populær: bilplejeren kommer ud, hvor bilen holder, og gør den ren indvendigt og udvendigt. Nogle bruger en vandfri metode, der kan bruges på gaden.</p>
       <p>Biler i byen får mere støv, sod og fuglesnavs end biler i en carport. En coating eller voks gør det lettere at holde lakken ren mellem vaskene.</p>"""),
@@ -184,8 +186,9 @@ def sider(YDELSER, FAQ_GRATIS):
     S["koge"] = {
         "navn": "Køge",
         "titel": "Bilpleje i Køge – rengøring af bil, polering og coating",
+        "titel_kort": "Bilpleje Køge og Solrød – rengøring af bil",
         "beskrivelse": "Find bilpleje i Køge, Solrød og Lille Skensved: rengøring af bil indvendig og udvendig, polering og coating. Kontakt lokale bilplejere direkte. Gratis.",
-        "h1": "Bilpleje og rengøring af bil i Køge",
+        "h1": "Bilpleje og rengøring af bil i Køge og Solrød",
         "afstand_fra": ["Køge", "Solrød Strand", "Lille Skensved", "Borup"],
         "intro": "Find en bilplejer til rengøring af bil, polering og coating i Køge og omegn, fx Solrød, Lille Skensved og Borup. Se hvad de tilbyder, og kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
@@ -219,6 +222,7 @@ def sider(YDELSER, FAQ_GRATIS):
     S["holbek"] = {
         "navn": "Holbæk",
         "titel": "Bilpleje i Holbæk – rengøring af bil indvendig, coating og ozon",
+        "titel_kort": "Bilpleje Holbæk – coating og ozonbehandling",
         "beskrivelse": "Find bilpleje i Holbæk og Odsherred: indvendig rengøring af bil, bilvask, polering, keramisk coating og ozonbehandling. Kontakt bilplejeren direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Holbæk",
         "afstand_fra": ["Holbæk", "Tølløse", "Jyderup", "Asnæs"],
