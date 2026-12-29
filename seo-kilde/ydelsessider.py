@@ -105,10 +105,10 @@ YDELSESSIDER = [
         "kort": "Keramisk coating",
         "kraever": ["coating"],
         "kolonner": KOLONNER_LAK,
-        "titel": "Keramisk coating i Odense og på Fyn",
-        "beskrivelse": "Find keramisk coating af bil i Odense og på Fyn. Se hvilke bilplejere der lægger coating på, og hvad de ellers tilbyder. Kontakt dem direkte. Gratis.",
-        "h1": "Keramisk coating i Odense og på Fyn",
-        "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne i Odense og resten af Fyn, der lægger coating på bilen. Du kontakter dem direkte, og det er gratis.",
+        "titel": "Keramisk coating på Fyn – find en bilplejer",
+        "beskrivelse": "Find keramisk coating af bil på Fyn, i Svendborg, Ringe og Odense. Se hvilke bilplejere der lægger coating på, og kontakt dem direkte. Gratis.",
+        "h1": "Keramisk coating på Fyn",
+        "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne på Fyn, der lægger coating på bilen. Du kontakter dem direkte, og det er gratis.",
         "sektioner": [
             ("Hvad er keramisk coating?", """      <p><strong>Keramisk coating</strong> er en væske, som bilplejeren lægger på lakken, hvor den hærder op til et tyndt, hårdt lag. Vand og snavs har svært ved at sidde fast, så bilen bliver lettere at vaske og holder glansen længere end med voks.</p>
       <p>Før coatingen bliver lakken som regel renset og poleret, så ridser og mat lak ikke bliver låst fast under laget. <a href="/guide/hvad-er-keramisk-coating/">Læs mere om keramisk coating</a>.</p>"""),
@@ -150,6 +150,66 @@ YDELSESSIDER = [
             FAQ_GRATIS,
         ],
         "guides": ["rengoering-af-bil", "vask-bilen-om-vinteren", "klargoering-foer-salg"],
+    },
+    {
+        "slug": "polering-af-bil",
+        "omraade": "fyn",
+        "by": "odense",
+        "omraade_navn": "Odense",
+        "praep": "i",
+        "kort": "Polering af bil",
+        "kraever": ["polering"],
+        "kolonner": KOLONNER_LAK,
+        "titel": "Polering af bil i Odense – bilpolering",
+        "beskrivelse": "Find polering af bil i Odense. Se hvilke bilplejere i Odense der polerer bilen, fjerner fine ridser og mat lak og lægger coating på. Kontakt dem direkte. Gratis.",
+        "h1": "Polering af bil i Odense",
+        "intro": "Er lakken blevet mat, eller har bilen fine ridser og swirls? En bilpolering kan give den glansen tilbage. Her er bilplejerne i Odense, der polerer biler, og hvad de ellers tilbyder. Du kontakter dem direkte, og det er gratis.",
+        "sektioner": [
+            ("Bilpolering i Odense: hvad sker der?", """      <p>Ved en <strong>polering af bil</strong> sliber bilplejeren et meget tyndt lag af lakken med en maskine og poleringsmiddel. Så forsvinder fine ridser, swirls og mat lak, og farven bliver dyb og blank igen.</p>
+      <p>Mange i Odense vælger at få lagt <strong>keramisk coating</strong> eller lakforsegling på bagefter, så glansen holder længere. <a href="/guide/polering-eller-coating/">Læs forskellen på polering og coating</a>.</p>"""),
+            ("Det skal du fortælle, når du kontakter en bilplejer", """      <ul>
+        <li>Hvilken bil det er, og hvilken farve den har.</li>
+        <li>Om du vil have fjernet ridser, eller bare have glansen tilbage.</li>
+        <li>Om du også vil have coating eller voks bagefter.</li>
+      </ul>"""),
+        ],
+        "faq": [
+            ("Hvem laver polering af bil i Odense?", "{har:polering} laver polering af bil i Odense."),
+            ("Kan polering fjerne ridser i lakken?", "Fine ridser og swirls i det øverste lag kan som regel poleres væk. Dybe ridser, hvor du kan mærke dem med neglen, kræver ofte en lakering. Bilplejeren kan se på bilen og sige, hvad der kan lade sig gøre."),
+            ("Kan en bilplejer komme ud til mig i Odense?", "{mobil}"),
+            FAQ_GRATIS,
+        ],
+        "guides": ["polering-eller-coating", "hvad-er-polering-af-bil", "klargoering-foer-salg"],
+    },
+    {
+        "slug": "keramisk-coating",
+        "omraade": "fyn",
+        "by": "odense",
+        "omraade_navn": "Odense",
+        "praep": "i",
+        "kort": "Keramisk coating",
+        "kraever": ["coating"],
+        "kolonner": KOLONNER_LAK,
+        "titel": "Keramisk coating i Odense – coating af bil",
+        "beskrivelse": "Find keramisk coating i Odense. Se hvilke bilplejere i Odense der lægger coating på bilen, og hvad de ellers tilbyder. Kontakt dem direkte. Gratis.",
+        "h1": "Keramisk coating i Odense",
+        "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne i Odense, der lægger coating på bilen. Du kontakter dem direkte, og det er gratis.",
+        "sektioner": [
+            ("Coating af bil i Odense", """      <p><strong>Keramisk coating</strong> er en væske, som bilplejeren lægger på lakken, hvor den hærder op til et tyndt, hårdt lag. Vand og snavs har svært ved at sidde fast, så bilen bliver lettere at vaske og holder glansen længere end med voks.</p>
+      <p>Før coatingen bliver lakken som regel renset og poleret, så ridser og mat lak ikke bliver låst fast under laget. <a href="/guide/hvad-er-keramisk-coating/">Læs mere om keramisk coating</a>.</p>"""),
+            ("Det skal du fortælle, når du kontakter en bilplejer", """      <ul>
+        <li>Hvilken bil det er, og om den er ny eller brugt.</li>
+        <li>Om lakken har ridser eller er mat, så den skal poleres først.</li>
+        <li>Om fælge og ruder også skal have coating.</li>
+      </ul>"""),
+        ],
+        "faq": [
+            ("Hvem laver keramisk coating i Odense?", "{har:coating} laver keramisk coating i Odense."),
+            ("Skal bilen poleres før coating?", "Som regel ja. Coatingen låser lakken fast, som den er, så ridser og mat lak bør poleres væk først. Bilplejeren ser på lakken og siger, om det er nødvendigt."),
+            ("Hvad er forskellen på coating og voks?", "Voks ligger oven på lakken og skal lægges på igen jævnligt. Keramisk coating hærder til et hårdere lag, der holder meget længere og beskytter bedre mod snavs og vejsalt."),
+            FAQ_GRATIS,
+        ],
+        "guides": ["hvad-er-keramisk-coating", "polering-eller-coating", "hvad-er-lakforsegling"],
     },
     {
         "slug": "bilpleje",
