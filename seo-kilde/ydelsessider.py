@@ -40,14 +40,15 @@ YDELSESSIDER = [
         # Bilplejeren skal have mindst én af disse i sine ydelser for at komme med.
         "kraever": ["indvendig", "udvendig", "sæde", "rens"],
         "kolonner": KOLONNER_RENGOERING,
-        "titel": "Rengøring af bil på Fyn – find en bilplejer",
-        "beskrivelse": "Find rengøring af bil på Fyn: indvendig rengøring, udvendig vask og sæderens. Se hvilke bilplejere i Odense, Svendborg og på Midtfyn der laver hvad, og kontakt dem direkte. Gratis.",
-        "h1": "Rengøring af bil på Fyn",
+        "titel": "Rengøring og klargøring af bil på Fyn",
+        "beskrivelse": "Find rengøring og klargøring af bil på Fyn: indvendig rengøring, udvendig vask og sæderens. Se hvem i Odense, Svendborg og på Midtfyn der laver hvad. Gratis.",
+        "h1": "Rengøring og klargøring af bil på Fyn",
         "intro": "Skal bilen gøres ren indvendigt, udvendigt eller begge dele? Her er bilplejerne på Fyn, der laver rengøring af bil, og hvad hver af dem tilbyder. Du kontakter dem direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
         "sektioner": [
             ("Indvendig eller udvendig rengøring af bilen?", """      <p><strong>Indvendig rengøring af bil</strong> er støvsugning, rens af plast, ruder og måtter, og ofte rens af sæder og tæpper. Det er det, de fleste søger efter, når bilen er blevet beskidt indeni efter børn, hund eller arbejde.</p>
       <p><strong>Udvendig rengøring</strong> er en skånsom håndvask af lak, fælge og ruder, så snavs og vejsalt kommer af uden ridser. Mange bilplejere kan lægge voks eller lakforsegling på bagefter, så bilen holder sig ren længere.</p>
       <p>Vil du have begge dele, så sig det, når du kontakter bilplejeren. <a href="/guide/rengoering-af-bil/">Læs vores guide til rengøring af bil</a>.</p>"""),
+            ("Klargøring af bil før salg eller aflevering", """      <p>En <strong>klargøring af bil</strong> er en grundig rengøring indvendigt og udvendigt, så bilen står så pænt som muligt. Mange får bilen klargjort, før den skal sælges, eller før en leasingbil skal afleveres. Bilplejerne herover, der laver både indvendig og udvendig rengøring, kan klargøre bilen. Sig, hvad bilen skal bruges til, når du kontakter dem. <a href="/guide/klargoering-foer-salg/">Se vores tjekliste til klargøring før salg</a>.</p>"""),
             ("Det skal du fortælle, når du kontakter en bilplejer", """      <ul>
         <li>Hvilken bil det er, og om det er en lille bil, en stationcar eller en SUV.</li>
         <li>Om det er indvendig, udvendig eller begge dele.</li>
@@ -105,8 +106,8 @@ YDELSESSIDER = [
         "kort": "Keramisk coating",
         "kraever": ["coating"],
         "kolonner": KOLONNER_LAK,
-        "titel": "Keramisk coating på Fyn – find en bilplejer",
-        "beskrivelse": "Find keramisk coating af bil på Fyn, i Svendborg, Ringe og Odense. Se hvilke bilplejere der lægger coating på, og kontakt dem direkte. Gratis.",
+        "titel": "Keramisk coating og lakforsegling på Fyn",
+        "beskrivelse": "Find keramisk coating og lakforsegling af bil på Fyn, i Svendborg, Ringe og Odense. Se hvilke bilplejere der lægger coating på, og kontakt dem direkte. Gratis.",
         "h1": "Keramisk coating på Fyn",
         "intro": "Keramisk coating er et hårdt, blankt lag, der beskytter lakken og gør bilen meget lettere at holde ren. Her er bilplejerne på Fyn, der lægger coating på bilen. Du kontakter dem direkte, og det er gratis.",
         "sektioner": [
@@ -121,6 +122,7 @@ YDELSESSIDER = [
         "faq": [
             ("Hvem laver keramisk coating på Fyn?", "{har:coating} laver keramisk coating på Fyn."),
             ("Skal bilen poleres før coating?", "Som regel ja. Coatingen låser lakken fast, som den er, så ridser og mat lak bør poleres væk først. Bilplejeren ser på lakken og siger, om det er nødvendigt."),
+            ("Hvem laver lakforsegling af bil på Fyn?", "{har:lakforsegling} laver lakforsegling eller voks på Fyn."),
             ("Hvad er forskellen på coating og voks?", "Voks ligger oven på lakken og skal lægges på igen jævnligt. Keramisk coating hærder til et hårdere lag, der holder meget længere og beskytter bedre mod snavs og vejsalt."),
             FAQ_GRATIS,
         ],
