@@ -98,6 +98,7 @@ BYER = {
     "svendborg": {
         "navn": "Svendborg",
         "titel": "Bilpleje i Svendborg – rengøring af bil, bilvask og polering på Sydfyn",
+        "titel_kort": "Bilpleje Svendborg og Sydfyn – rengøring",
         "beskrivelse": "Find bilpleje i Svendborg, Faaborg og på Sydfyn: rengøring af bil, indvendig rengøring, bilvask og polering. Kontakt lokale bilplejere direkte. Gratis.",
         "h1": "Bilpleje og rengøring af bil i Svendborg og på Sydfyn",
         "afstand_fra": ["Svendborg", "Faaborg", "Kværndrup", "Gudme"],
@@ -149,8 +150,8 @@ BYER["birkerod"] = {
     "navn": "Birkerød",
     "titel": "Bilpleje i Birkerød – rengøring af bil, polering og coating",
     "beskrivelse": "Find bilpleje i Birkerød og Nordsjælland: rengøring af bil indvendig og udvendig, polering og coating. Kontakt lokale bilplejere direkte. Gratis.",
-    "h1": "Bilpleje i Birkerød",
-    "intro": "Find en bilplejer i Birkerød og omegn, også hvis du bor i Bistrup, Høje Sandbjerg, Kajerød eller Bregnerød. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "h1": "Bilpleje og rengøring af bil i Birkerød",
+    "intro": "Find en bilplejer til rengøring af bil, polering og coating i Birkerød og omegn, også hvis du bor i Bistrup, Høje Sandbjerg, Kajerød eller Bregnerød. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Bilpleje i Birkerød og Nordsjælland", """      <p>Birkerød ligger midt i Nordsjælland mellem skov og sø, med Hillerødmotorvejen og Kongevejen lige ved siden af. Mange pendler ind mod København hver dag, og bilen holder ofte under træerne i villakvartererne. Det giver harpiks, blade og fuglesnavs på lakken om sommeren og vejsalt om vinteren.</p>
       <p>En bilplejer kan fjerne harpiks og pletter skånsomt, polere fine ridser væk og beskytte lakken med voks eller keramisk coating, så den holder sig pæn længere. Vi viser også bilplejere i nabobyerne, fx Farum, Allerød, Hørsholm og Lyngby, sorteret efter afstand.</p>"""),
@@ -175,9 +176,10 @@ BYER["birkerod"] = {
 BYER["aabybro"] = {
     "navn": "Aabybro",
     "titel": "Bilpleje i Aabybro – polering af bil, coating og rengøring",
-    "beskrivelse": "Find bilpleje i Aabybro og Jammerbugt: polering af bil, keramisk coating og indvendig rengøring af bil. Kontakt lokale bilplejere direkte, gratis.",
-    "h1": "Bilpleje i Aabybro",
-    "intro": "Find en bilplejer i Aabybro og omegn, fx Biersted, Gjøl, Brovst og Nørresundby. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "titel_kort": "Bilpleje Aabybro – polering og coating",
+    "beskrivelse": "Find bilpleje i Aabybro og Jammerbugt: polering, keramisk coating og indvendig rengøring af bil. Kontakt lokale bilplejere direkte, gratis.",
+    "h1": "Bilpleje, polering og keramisk coating i Aabybro",
+    "intro": "Find en bilplejer til polering, keramisk coating og rengøring af bil i Aabybro og omegn, fx Biersted, Gjøl, Brovst og Nørresundby. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Bilpleje i Aabybro og Jammerbugt", """      <p>Aabybro ligger i Jammerbugt Kommune, tæt på Limfjorden og ikke langt fra Vesterhavet. Vind fra havet, sand og vejsalt om vinteren slider på lak, fælge og undervogn, og mange kører dagligt ad landevejen eller motorvejen ind mod Aalborg.</p>
       <p>En bilplejer kan vaske salt og sand grundigt af, polere fine ridser væk og beskytte lakken med keramisk coating eller voks, så snavset ikke sætter sig så hårdt fast. Vi viser også bilplejere i Nordjylland omkring Aabybro, sorteret efter afstand.</p>"""),
@@ -207,10 +209,10 @@ BYER["vestfyn"] = {
     "origin": "aarup",
     "titel_kort": "Bilpleje i Middelfart, Assens og Aarup",
     "titel": "Bilpleje på Vestfyn – rengøring af bil i Middelfart, Assens og Aarup",
-    "beskrivelse": "Bilpleje, rengøring og polering af bil på Vestfyn: Middelfart, Assens, Aarup, Glamsbjerg og Vissenbjerg. Se afstand til nærmeste bilplejer. Gratis.",
+    "beskrivelse": "Bilpleje, rengøring og polering af bil på Vestfyn: Middelfart, Strib, Assens, Aarup, Glamsbjerg og Vissenbjerg. Se afstand til nærmeste bilplejer. Gratis.",
     "h1": "Bilpleje og rengøring af bil på Vestfyn",
     "afstand_fra": ["Middelfart", "Assens", "Aarup", "Glamsbjerg", "Vissenbjerg", "Haarby"],
-    "intro": "Skal bilen gøres ren eller poleres, og bor du i Middelfart, Assens, Aarup, Glamsbjerg, Vissenbjerg eller Haarby? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "intro": "Skal bilen gøres ren eller poleres, og bor du i Middelfart, Strib, Assens, Aarup, Glamsbjerg, Vissenbjerg eller Haarby? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Ærligt svar: få bilplejere på Vestfyn endnu", """      <p>Der er endnu ingen bilplejer med adresse på Vestfyn på FindBilplejere.dk. Derfor har vi samlet Middelfart, Assens og oplandet på én side i stedet for at lave en tom side for hver by. Tabellen ovenfor viser de nærmeste bilplejere fra din by, så du kan se, om turen er værd at tage, eller om du skal vælge en, der kommer ud til dig.</p>
       <p>Fra det meste af Vestfyn er der 20 til 40 km til bilplejerne i Odense og Årslev. Mange afleverer bilen om morgenen på vej til arbejde og henter den igen om eftermiddagen.</p>"""),
@@ -256,10 +258,10 @@ BYER["ostfyn"] = {
     "navn": "Østfyn",
     "praep": "på",
     "origin": "langeskov",
-    "titel_kort": "Rengøring af bil i Nyborg og Kerteminde",
+    "titel_kort": "Bilpleje Nyborg og Kerteminde – polering",
     "titel": "Bilpleje på Østfyn – rengøring og polering af bil i Nyborg og Kerteminde",
     "beskrivelse": "Bilpleje, rengøring af bil og polering af bil på Østfyn: Nyborg, Kerteminde, Munkebo, Langeskov og Ullerslev. Se nærmeste bilplejer. Gratis.",
-    "h1": "Bilpleje og rengøring af bil på Østfyn",
+    "h1": "Bilpleje og polering af bil i Nyborg og på Østfyn",
     "afstand_fra": ["Nyborg", "Kerteminde", "Munkebo", "Langeskov", "Ullerslev"],
     "intro": "Skal bilen gøres ren eller poleres, og bor du i Nyborg, Kerteminde, Munkebo, Langeskov eller Ullerslev? Her finder du de nærmeste bilplejere og hvor langt der er til dem. Kontakt bilplejeren direkte. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
@@ -283,10 +285,11 @@ BYER["aarhus"] = {
     "navn": "Aarhus",
     "titel_kort": "Bilpleje i Aarhus – rengøring og polering",
     "titel": "Bilpleje i Aarhus – rengøring af bil, polering og klargøring",
-    "beskrivelse": "Find bilpleje og autopleje i Aarhus: rengøring af bil, polering af bil, klargøring og coating i Aarhus, Brabrand og Højbjerg. Kontakt bilplejeren direkte. Gratis.",
+    "titel_kort": "Bilpleje Aarhus – polering og coating",
+    "beskrivelse": "Find bilpleje i Aarhus (Århus): polering af bil, keramisk coating, rengøring af bil og klargøring i Brabrand, Højbjerg og Risskov. Gratis.",
     "h1": "Bilpleje og rengøring af bil i Aarhus",
     "afstand_fra": ["Aarhus", "Brabrand", "Højbjerg", "Åbyhøj", "Risskov", "Tilst"],
-    "intro": "Søger du bilpleje, autopleje eller rengøring af bil i Aarhus? Her finder du bilplejere i Aarhus og omegn, fra Brabrand og Tilst i vest til Højbjerg i syd og Risskov i nord. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
+    "intro": "Søger du bilpleje, autopleje, polering eller keramisk coating i Aarhus (Århus)? Her finder du bilplejere i Aarhus og omegn, fra Brabrand og Tilst i vest til Højbjerg i syd og Risskov i nord. Se hvad de tilbyder, og kontakt bilplejeren direkte på telefon, mail eller hjemmeside. Det er gratis, og der er ingen mellemled.",
     "sektioner": [
         ("Bilpleje i hele Aarhus", """      <p>Aarhus er Danmarks næststørste by, og bilplejerne ligger spredt fra centrum til forstæderne. Nogle har værksted i erhvervsområderne i Brabrand og Højbjerg, andre er mobile og kommer ud til dig hjemme eller på arbejdspladsen. Vi viser altid de bilplejere, der ligger tættest på, så du ikke skal krydse byen.</p>
       <p>Bor du i midtbyen uden egen garage, kan en mobil bilplejer være en god løsning. De er markeret med "Kommer ud til dig" i listen.</p>"""),

@@ -1058,12 +1058,12 @@ def byg_guide_oversigt():
         for g in GUIDES if g.get("type") != "forklaring"
     )
     side = (
-        head("Guides til bilpleje og rengøring af bil",
+        head("Rengøring, vask og polering af bil – guides",
              "Gratis guides til bilejere: rengøring af bil, bilvask om vinteren, polering eller coating, klargøring af bil før salg og aflevering af leasingbil.", url,
              ekstra=jsonld(krumme_schema))
         + "</head>\n<body>\n\n" + NAV + "\n"
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
-        + "    <h1>Guides til bilpleje og rengøring af bil</h1>\n"
+        + "    <h1>Guides til rengøring, vask og polering af bil</h1>\n"
         + '    <p class="intro">Korte, ærlige guides til dig, der vil passe godt på bilen. Skrevet af FindBilplejere.dk ud fra hvad professionelle bilplejere anbefaler.</p>\n\n'
         + '    <div class="guide-kort-liste">\n' + kort + "\n    </div>\n\n"
         + '    <p class="seo-cta">Hvad er coating, polering og PPF? <a href="/behandlinger/">Se bilplejerens behandlinger forklaret</a>.</p>\n\n'
@@ -1096,13 +1096,13 @@ def byg_behandlinger():
              for i, g in enumerate(x for x in GUIDES if x.get("type") == "forklaring")]
     samling = {"@context": "https://schema.org", "@type": "ItemList", "name": "Bilplejerens behandlinger forklaret", "itemListElement": liste}
     side = (
-        head("Bilplejerens behandlinger forklaret",
+        head("Polering, coating og PPF på bil – forklaret",
              "Hvad er keramisk coating, polering, PPF, lakforsegling, foliering, lakrens, ozon og solfilm? Se hver behandling forklaret enkelt med animerede tegninger.",
              url, ekstra='<link rel="stylesheet" href="/css/forklaring.css">\n' + jsonld(samling) + jsonld(krumme_schema))
         + "</head>\n<body>\n\n" + NAV + "\n"
         + '<section class="seo-page">\n  <div class="wrap">\n    ' + krumme + "\n\n"
         + '    <p class="nb-eyebrow">Forklaret enkelt</p>\n'
-        + "    <h1>Hvad laver en bilplejer?</h1>\n"
+        + "    <h1>Polering, coating og PPF: hvad laver en bilplejer?</h1>\n"
         + '    <p class="intro">Coating, polering, PPF, lakrens? Her er bilplejerens behandlinger forklaret enkelt, med tegninger der viser, hvad der sker med bilen. Vælg den, du vil vide mere om.</p>\n\n'
         + '    <div class="beh-liste">\n' + "\n".join(kort) + "\n    </div>\n\n"
         + '    <div class="guide-cta">\n      <h2>Klar til at få det lavet?</h2>\n'

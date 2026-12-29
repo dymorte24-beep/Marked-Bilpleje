@@ -525,9 +525,9 @@ GUIDES = [
         "slug": "hvad-er-solfilm",
         "type": "forklaring",
         "kort": "Hvad er solfilm til bil?",
-        "titel": "Hvad er solfilm til bil? Tonede ruder",
+        "titel": "Solfilm til bil – rudetoning forklaret",
         "beskrivelse": "Hvad er solfilm til bilen, hvordan holder den varme og UV-lys ude, og hvilke ruder må tones? Forklaret enkelt med tegninger.",
-        "h1": "Hvad er solfilm til bil?",
+        "h1": "Solfilm til bil: hvad er rudetoning?",
         "intro": "Solfilm er en tynd, tonet film, der lægges på indersiden af bilens ruder. Den holder varme, blænding og UV-lys ude, gør bilen mere privat og beskytter sæder og plast mod at falme. Her er den enkle forklaring.",
         "brødtekst": """      <h2>Solfilm kort fortalt</h2>
       <ul>
