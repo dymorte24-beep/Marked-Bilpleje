@@ -782,6 +782,7 @@ def byg_guide(g):
         + f"      <p>{esc(g['cta'])}</p>\n"
         + '      <a href="/#search" class="btn-primary" style="display:inline-block; padding:12px 22px;">Find din bilplejer</a>\n    </div>\n\n'
         + by_blok
+        + "    <h2>Find en bilplejer efter behandling</h2>\n    " + ydelse_links() + "\n\n"
         + ("    <h2>Flere behandlinger forklaret</h2>\n" if forklaring else "    <h2>Flere guides</h2>\n") + "    " + guide_links(andre) + "\n"
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
     )
@@ -967,6 +968,7 @@ def byg_leasing():
         + LEASING_MAILBOKS
         + "    <h2>Klargøring af leasingbil før aflevering</h2>\n    <div class=\"seo-text\">\n" + L.SEO_TEKST + "\n    </div>\n\n"
         + f"    <h2>Ofte stillede spørgsmål om aflevering af leasingbil</h2>\n    {faq}\n\n"
+        + "    <h2>Find en bilplejer efter behandling</h2>\n    " + ydelse_links() + "\n\n"
         + "    <h2>Find bilpleje og rengøring af bil på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + "    <h2>Læs også</h2>\n    " + guide_links(["aflevering-af-leasingbil", "klargoering-foer-salg", "polering-eller-coating"]) + "\n\n"
         + '    <div class="ls-partner">\n'
@@ -1067,6 +1069,7 @@ def byg_guide_oversigt():
         + '    <p class="intro">Korte, ærlige guides til dig, der vil passe godt på bilen. Skrevet af FindBilplejere.dk ud fra hvad professionelle bilplejere anbefaler.</p>\n\n'
         + '    <div class="guide-kort-liste">\n' + kort + "\n    </div>\n\n"
         + '    <p class="seo-cta">Hvad er coating, polering og PPF? <a href="/behandlinger/">Se bilplejerens behandlinger forklaret</a>.</p>\n\n'
+        + "    <h2>Find en bilplejer efter behandling</h2>\n    " + ydelse_links() + "\n\n"
         + "    <h2>Find bilpleje og rengøring af bil på Fyn</h2>\n    " + by_links(None) + "\n\n"
         + '    <p class="seo-cta">Vil du have sæsontips på mail? <a href="/tips">Tilmeld dig gratis her</a>.</p>\n'
         + "  </div>\n</section>\n\n" + FOOTER + "\n</body>\n</html>\n"
