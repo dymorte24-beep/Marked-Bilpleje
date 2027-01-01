@@ -67,6 +67,9 @@ def sider(YDELSER, FAQ_GRATIS):
         ],
         "faq": faq_std("Haderslev") + [
             ("Hvem laver keramisk coating i Haderslev?", "Se listen over bilplejere i Haderslev og omegn ovenfor. Står der coating under ydelserne, kan bilplejeren lægge keramisk coating på bilen. Kontakt dem direkte og spørg, hvilken coating de bruger."),
+            ("Hvem laver polering af bil i Haderslev?", "Polering af bil i Haderslev får du hos de bilplejere på listen ovenfor, der har polering under ydelserne. En polering fjerner fine ridser og mat lak, så bilen bliver blank igen. Kontakt bilplejeren direkte og fortæl, hvad lakken trænger til."),
+            ("Kan jeg få poleret alufælge i Haderslev?", "Spørg bilplejeren. Mange bilplejere kan rense og polere alufælge, så de bliver blanke igen. Fælge med dybe skader eller buler skal typisk til en fælgreparatør."),
+            ("Kan jeg få min bil klargjort i Haderslev?", "Ja. En klargøring af bil er en grundig rengøring indvendigt og udvendigt, ofte før bilen skal sælges eller afleveres. Bilplejerne i Haderslev, der laver både indvendig og udvendig rengøring, kan klargøre bilen."),
             ("Hvor længe holder en coating?", "Typisk fra et til flere år, afhængigt af produktet, og hvordan bilen bliver vasket bagefter. Spørg bilplejeren, hvor længe deres coating holder."),
             FAQ_GRATIS,
         ],
@@ -233,7 +236,8 @@ def sider(YDELSER, FAQ_GRATIS):
             ("Hvad kan en bilplejer i Holbæk hjælpe med?", YDELSER),
         ],
         "faq": faq_std("Holbæk") + [
-            ("Kan man få keramisk coating i Holbæk?", "Ja. Der er bilplejere i Holbæk, som tilbyder polering og keramisk coating. Se ydelserne på den enkelte bilplejers profil."),
+            ("Hvem laver keramisk coating i Holbæk?", "Keramisk coating i Holbæk får du hos de bilplejere på listen ovenfor, der har coating under ydelserne. De fleste polerer lakken først, så ridser ikke bliver låst fast under coatingen. Se ydelserne på den enkelte bilplejers profil."),
+            ("Hvem laver ozonbehandling i Holbæk?", "Ozonbehandling i Holbæk fjerner lugt fra røg, dyr og mad i bilen, og du får den hos bilplejerne på listen ovenfor med ozonbehandling under ydelserne. Den laves ofte sammen med en indvendig rengøring af bilen."),
             FAQ_GRATIS,
         ],
     }
